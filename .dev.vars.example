@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `wrangler dev`. This is Cloudflare's always-pass Turnstile test secret.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# /admin login for local testing (set real values with `npx wrangler secret put` for production).
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=local-test-password-123
+# Or uncomment to open /admin on localhost without logging in (never set this in production).
+# ADMIN_DEV_BYPASS="true"

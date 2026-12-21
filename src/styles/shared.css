@@ -50,7 +50,10 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-card .section-kicker { color: #ded5ff; }
 .contact-card h2 { position: relative; z-index: 2; margin: 20px 0 15px; font: 700 clamp(44px, 6vw, 68px)/1 "Space Grotesk", sans-serif; letter-spacing: -4px; }
 .contact-card h2 span { color: #d8ff9d; }
-.contact-card > p { max-width: 440px; color: #e6e0ff; font-size: 14px; line-height: 1.8; }
+.contact-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 50px; align-items: start; padding-bottom: 90px; }
+.contact-intro { position: relative; z-index: 2; }
+.contact-intro > p { max-width: 440px; color: #e6e0ff; font-size: 14px; line-height: 1.8; }
+.contact-alt a { color: #d8ff9d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .button-white { margin-top: 12px; background: white; color: #4d38b5; }
 .button-white span { color: #7057ef; }
 .contact-decoration { position: absolute; top: -100px; right: 55px; color: #ffffff13; font-size: 390px; line-height: 1; }
@@ -60,6 +63,7 @@ h1, h2, h3, p { margin-top: 0; }
 .back-top, .copyright { color: #9290a2; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
 
 @media (max-width: 900px) {
+  .contact-card { grid-template-columns: 1fr; gap: 28px; }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
