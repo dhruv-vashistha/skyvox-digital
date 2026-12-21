@@ -9,12 +9,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cf-typegen": "wrangler types",
+    "check:worker": "tsc -p tsconfig.worker.json",
+    "db:migrate:local": "wrangler d1 migrations apply skyvox-leads --local",
+    "db:migrate:remote": "wrangler d1 migrations apply skyvox-leads --remote",
+    "preview:worker": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler d1 migrations apply skyvox-leads --remote && wrangler deploy"
   },
   "dependencies": {
     "astro": "^7.5.1"
   },
   "devDependencies": {
+    "typescript": "^5.9.3",
     "wrangler": "^4.173.1"
   },
   "allowScripts": {
