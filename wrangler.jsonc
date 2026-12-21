@@ -1,8 +1,31 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "skyvox-digital",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-12",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only these paths reach the Worker; everything else is served straight from ./dist.
+    "run_worker_first": ["/api/*", "/admin*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "skyvox-leads",
+      // Replace with the id printed by `npx wrangler d1 create skyvox-leads`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Where new-lead notifications go, and the address they come from.
+    // LEAD_NOTIFY_FROM must be on a domain onboarded to Cloudflare Email Sending.
+    "LEAD_NOTIFY_TO": "hello@skyvoxdigital.com",
+    "LEAD_NOTIFY_FROM": "website@skyvoxdigital.com"
+  },
+  // Uncomment once skyvoxdigital.com is onboarded to Cloudflare Email Sending.
+  // Until then leads are still saved to D1; only the notification email is skipped.
+  // "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
 }
