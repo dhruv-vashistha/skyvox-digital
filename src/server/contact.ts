@@ -1,23 +1,8 @@
 import type { Env } from "./env";
+import { BUDGETS, SERVICES } from "../lib/lead-options";
 
 const SOURCE = "website-contact-form";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-
-export const SERVICES = [
-  "Website Development",
-  "Digital Marketing",
-  "SEO & Growth",
-  "Automation",
-  "Not sure yet",
-] as const;
-
-export const BUDGETS = [
-  "Under ₹50,000",
-  "₹50,000 – ₹1,50,000",
-  "₹1,50,000 – ₹5,00,000",
-  "₹5,00,000+",
-  "Not sure yet",
-] as const;
 
 const LIMITS = { name: 120, email: 254, company: 160, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

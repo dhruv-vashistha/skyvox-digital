@@ -26,3 +26,7 @@ pnpm-debug.log*
 node_modules/
 .env
 .env.*
+
+# wrangler local state and secrets
+.wrangler/
+.dev.vars

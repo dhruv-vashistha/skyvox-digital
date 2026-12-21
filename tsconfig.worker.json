@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["worker-configuration.d.ts", "src/worker.ts", "src/server/**/*.ts"]
+  "include": ["worker-configuration.d.ts", "src/worker.ts", "src/server/**/*.ts", "src/lib/**/*.ts"]
 }
