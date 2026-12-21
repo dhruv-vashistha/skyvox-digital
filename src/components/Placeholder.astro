@@ -1,0 +1,17 @@
+---
+/**
+ * Marks content that is not real yet. Shows a visible "Placeholder" label.
+ * Remove the wrapper once the real content is in.
+ */
+type Props = { note?: string; inline?: boolean };
+const { note = "Replace with real content", inline = false } = Astro.props;
+---
+
+{inline ? (
+  <span class="placeholder-tag" title={note}>PLACEHOLDER</span>
+) : (
+  <div class="placeholder-box" data-placeholder>
+    <span class="placeholder-tag">PLACEHOLDER · {note}</span>
+    <slot />
+  </div>
+)}

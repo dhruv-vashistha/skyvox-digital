@@ -1,0 +1,39 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/services/", label: "Services" },
+  { href: "/work/", label: "Our work" },
+  { href: "/about/", label: "About" },
+];
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, "") || "/";
+  return h === "/" ? path === "/" : path === h || path.startsWith(h + "/");
+};
+---
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="SkyVoxDigital home">
+      <span class="brand-mark">S<span>.</span></span>
+      <span>skyvox<span class="brand-light">digital</span></span>
+    </a>
+
+    <div class="nav-links">
+      {links.map((l) => (
+        <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+    </div>
+
+    <a class="nav-cta" href="#contact" data-track="cta_click" data-track-label="Header: Let's talk">
+      Let's talk <span>↗</span>
+    </a>
+
+    <a class="mobile-cta" href="#contact" aria-label="Contact us" data-track="cta_click" data-track-label="Header: mobile">↗</a>
+  </nav>
+  <div class="mobile-links container" aria-label="Pages">
+    {links.map((l) => (
+      <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</a>
+    ))}
+  </div>
+</header>

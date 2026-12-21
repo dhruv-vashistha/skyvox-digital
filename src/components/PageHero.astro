@@ -1,0 +1,17 @@
+---
+type Props = { kicker: string; title: string; accent?: string; text?: string; crumbs?: { href: string; label: string }[] };
+const { kicker, title, accent, text, crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero container">
+  {crumbs.length > 0 && (
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      {crumbs.map((c) => <><span aria-hidden="true">/</span><a href={c.href}>{c.label}</a></>)}
+    </nav>
+  )}
+  <span class="section-kicker">{kicker}</span>
+  <h1>{title}{accent && <><br /><span class="gradient-text">{accent}</span></>}</h1>
+  {text && <p>{text}</p>}
+  <slot />
+</section>

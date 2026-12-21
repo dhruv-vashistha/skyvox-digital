@@ -1,0 +1,106 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import Placeholder from "../components/Placeholder.astro";
+import { team, testimonials } from "../data/proof";
+
+const values = [
+  { title: "Clear over clever", description: "We explain what we're doing and why, in plain language, at every step." },
+  { title: "Built to perform", description: "Good-looking work should also be fast, findable and easy to use." },
+  { title: "Measured, then improved", description: "We track what matters and keep refining after launch." },
+];
+---
+
+<Layout
+  title="About & team | SkyVoxDigital"
+  description="Meet SkyVoxDigital, a creative digital agency bringing design, development, marketing and automation together for growing businesses."
+>
+  <Header />
+  <main>
+    <PageHero
+      kicker="ABOUT US"
+      title="We believe digital"
+      accent="should do more."
+      text="SkyVoxDigital is a creative digital agency built around one simple idea: helping businesses make better moves online. We bring design, development, marketing and automation together to create digital experiences with purpose."
+      crumbs={[{ href: "/about/", label: "About" }]}
+    />
+
+    <section class="container story">
+      <Placeholder note="Your story: when and why SkyVoxDigital started, where you're based, who you work with">
+        <p>
+          Tell visitors how the agency began, what kind of clients you work with best and what makes your
+          approach different. Two or three short paragraphs work well here.
+        </p>
+      </Placeholder>
+    </section>
+
+    <section class="section container">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">WHAT WE STAND FOR</span>
+          <h2>How we work.</h2>
+        </div>
+      </div>
+      <div class="card-grid">
+        {values.map((v) => (
+          <article class="plain-card"><h3>{v.title}</h3><p>{v.description}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section class="muted-band" id="team">
+      <div class="section container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">THE TEAM</span>
+            <h2>The people<br /><span class="muted-heading">behind the work.</span></h2>
+          </div>
+          <p class="section-side-text">A small team of designers, developers and marketers.</p>
+        </div>
+        <Placeholder note="Add real names, roles, bios and photos in src/data/proof.ts">
+          <div class="card-grid">
+            {team.map((m) => (
+              <article class="plain-card">
+                {m.photo ? <img class="avatar" src={m.photo} alt={m.name} width="64" height="64" /> : <span class="avatar" aria-hidden="true">{m.initials}</span>}
+                <h3>{m.name}</h3>
+                <span class="role">{m.role}</span>
+                <p>{m.bio}</p>
+              </article>
+            ))}
+          </div>
+        </Placeholder>
+      </div>
+    </section>
+
+    <section class="section container" id="testimonials">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">KIND WORDS</span>
+          <h2>What clients<br /><span class="muted-heading">say about us.</span></h2>
+        </div>
+      </div>
+      <Placeholder note="Add real client testimonials in src/data/proof.ts">
+        <div class="card-grid">
+          {testimonials.map((t) => (
+            <figure class="plain-card quote-card">
+              <blockquote>{t.quote}</blockquote>
+              <figcaption><cite>{t.name}<span>{t.role}</span></cite></figcaption>
+            </figure>
+          ))}
+        </div>
+      </Placeholder>
+    </section>
+
+    <ContactCTA heading="Want to work" accent="with us?" source="About page" />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .story { max-width: 1160px; }
+  .story p { max-width: 700px; margin: 0; color: #77758a; font-size: 14px; line-height: 1.8; }
+  figure { margin: 0; }
+</style>

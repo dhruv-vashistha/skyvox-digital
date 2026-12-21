@@ -1,0 +1,53 @@
+---
+/**
+ * Analytics hooks. Turn providers on in src/config/site.ts.
+ * With every value empty, this renders only the tiny event helper below,
+ * which does nothing until a provider is present.
+ */
+import { analytics } from "../config/site";
+const { cloudflareToken, ga4Id, plausibleDomain } = analytics;
+---
+
+{cloudflareToken && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: cloudflareToken })}
+  ></script>
+)}
+
+{plausibleDomain && (
+  <script is:inline defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
+)}
+
+{ga4Id && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+    <script is:inline define:vars={{ ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", ga4Id);
+    </script>
+  </>
+)}
+
+<script is:inline>
+  // window.skyvoxTrack(name, props) sends a custom event to every analytics
+  // provider that is on. Links/buttons with data-track="name" call it on click.
+  window.skyvoxTrack = function (name, props) {
+    props = props || {};
+    if (typeof window.gtag === "function") window.gtag("event", name, props);
+    if (typeof window.plausible === "function") window.plausible(name, { props: props });
+    window.dispatchEvent(new CustomEvent("skyvox:track", { detail: { name: name, props: props } }));
+  };
+  document.addEventListener("click", function (e) {
+    var el = e.target instanceof Element ? e.target.closest("[data-track]") : null;
+    if (!el) return;
+    window.skyvoxTrack(el.getAttribute("data-track"), {
+      label: el.getAttribute("data-track-label") || (el.textContent || "").trim().slice(0, 80),
+      page: location.pathname,
+    });
+  });
+</script>

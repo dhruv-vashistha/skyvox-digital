@@ -1,0 +1,65 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContactCTA from "../../components/ContactCTA.astro";
+import { services } from "../../data/services";
+import { site } from "../../config/site";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: services.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: s.title,
+      url: new URL(`/services/${s.slug}/`, site.url).href,
+    })),
+  },
+];
+---
+
+<Layout
+  title="Services | SkyVoxDigital"
+  description="Website development, digital marketing, SEO and automation from SkyVoxDigital, a creative digital agency."
+  schema={schema}
+>
+  <Header />
+  <main>
+    <PageHero
+      kicker="WHAT WE DO"
+      title="Digital solutions."
+      accent="Real-world impact."
+      text="From the first idea to the final launch, we bring the right mix of creativity and technology to help your business move forward."
+      crumbs={[{ href: "/services/", label: "Services" }]}
+    />
+
+    <section class="container services-list">
+      <div class="service-grid">
+        {services.map((service) => (
+          <article class={`service-card ${service.color}`}>
+            <div class="service-top">
+              <span class="service-number">{service.number}</span>
+              <span class="service-icon">{service.icon}</span>
+            </div>
+            <h3><a href={`/services/${service.slug}/`} class="card-link">{service.title}</a></h3>
+            <p>{service.description}</p>
+            <div class="service-tags">
+              {service.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <ContactCTA heading="Not sure where" accent="to start?" text="Tell us what you're trying to achieve and we'll suggest the right mix of services." source="Services index" />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .services-list { padding-bottom: 40px; }
+</style>

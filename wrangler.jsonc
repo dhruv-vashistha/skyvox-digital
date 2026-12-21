@@ -3,6 +3,7 @@
   "name": "skyvox-digital",
   "compatibility_date": "2026-12-12",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   }
 }

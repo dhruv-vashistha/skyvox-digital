@@ -1,0 +1,42 @@
+/**
+ * Site-wide settings. Change these in one place.
+ *
+ * When the site moves to its own domain (e.g. https://skyvoxdigital.com),
+ * update `url` here AND `site` in astro.config.mjs so canonical links,
+ * social previews and the sitemap point at the right address.
+ */
+export const site = {
+  name: "SkyVoxDigital",
+  url: "https://skyvox-digital.dvas7337.workers.dev",
+  title: "SkyVoxDigital | Creative Digital Agency",
+  description:
+    "We build digital experiences, brands and growth systems for ambitious businesses.",
+  email: "hello@skyvoxdigital.com",
+  // Default social preview image (1200x630), served from /public.
+  ogImage: "/og-image.png",
+  locale: "en_GB",
+  // Social profiles. Leave empty until real ones exist; empty entries are skipped.
+  social: {
+    instagram: "",
+    linkedin: "",
+    x: "", // used for twitter:site, e.g. "@skyvoxdigital"
+  },
+};
+
+/**
+ * Analytics hooks. Every provider is off until you fill in its value.
+ * Nothing is loaded and no cookies are set while these are empty.
+ *
+ * - cloudflareToken: Cloudflare Web Analytics site token (cookie-free).
+ *   Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site.
+ * - ga4Id: Google Analytics 4 measurement id, e.g. "G-XXXXXXX".
+ * - plausibleDomain: domain registered in Plausible, e.g. "skyvoxdigital.com".
+ *
+ * Any link or button with a data-track="event-name" attribute sends that event
+ * to whichever providers are on (see src/components/Analytics.astro).
+ */
+export const analytics = {
+  cloudflareToken: "",
+  ga4Id: "",
+  plausibleDomain: "",
+};
