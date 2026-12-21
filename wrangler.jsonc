@@ -14,8 +14,7 @@
     {
       "binding": "DB",
       "database_name": "skyvox-leads",
-      // Replace with the id printed by `npx wrangler d1 create skyvox-leads`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ee23639d-6f03-41b7-ae1c-8f87604159a7",
       "migrations_dir": "migrations"
     }
   ],

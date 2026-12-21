@@ -1,9 +1,12 @@
 ---
 import { SERVICES, BUDGETS } from "../lib/lead-options";
 
-// Public Turnstile site key, set at build time. Falls back to Cloudflare's
-// "always passes" test key so local development works without setup.
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+// Turnstile site keys are public. Production uses the "skyvox-digital contact form" widget
+// (allowed on skyvox-digital.dvas7337.workers.dev and skyvoxdigital.com); `astro dev` uses
+// Cloudflare's "always passes" test key. PUBLIC_TURNSTILE_SITE_KEY overrides both.
+const PRODUCTION_SITE_KEY = "0x4AAAAAAG6BtnobDSAAy8PN";
+const TEST_SITE_KEY = "1x00000000000000000000AA";
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : PRODUCTION_SITE_KEY);
 
 // Optional: preselect a service (e.g. on that service's own page).
 const { service: preselect = "" } = Astro.props as { service?: string };
