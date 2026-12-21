@@ -29,11 +29,47 @@ const isActive = (href: string) => {
       Let's talk <span>↗</span>
     </a>
 
-    <a class="mobile-cta" href="#contact" aria-label="Contact us" data-track="cta_click" data-track-label="Header: mobile">↗</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
   </nav>
-  <div class="mobile-links container" aria-label="Pages">
-    {links.map((l) => (
-      <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</a>
-    ))}
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container mobile-menu-inner">
+      {links.map((l) => (
+        <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+      <a class="button button-primary mobile-menu-cta" href="#contact" data-track="cta_click" data-track-label="Mobile menu: Let's talk">Let's talk <span>↗</span></a>
+    </div>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector(".site-header");
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  if (header && toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      header.classList.toggle("menu-open", open);
+      menu.hidden = !open;
+    };
+
+    toggle.addEventListener("click", () => setOpen(menu.hidden));
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
