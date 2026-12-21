@@ -12,18 +12,22 @@ A hidden honeypot field and server-side validation filter out simple bots.
 ```sh
 cp .dev.vars.example .dev.vars        # Turnstile test secret (always passes)
 npm run db:migrate:local              # create the leads table locally
-npm run preview:worker                # build + wrangler dev on http://localhost:8787
+PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run preview:worker   # build + wrangler dev on :8787
 ```
+
+(`astro dev` picks the test site key automatically; a production build uses the real widget, which
+only works on the allowed hostnames, hence the override above.)
 
 Notification emails are simulated locally; wrangler prints them and saves them under `.wrangler/tmp/email`.
 
 ## One-time production setup
 
-1. Create the database and paste the printed id into `database_id` in `wrangler.jsonc`:
-   `npx wrangler d1 create skyvox-leads`
-2. Create a Turnstile widget (Cloudflare dashboard → Turnstile) for your site's hostname(s), then:
-   - build with the public site key: `PUBLIC_TURNSTILE_SITE_KEY=<site key>` (e.g. in `.env`)
-   - store the secret: `npx wrangler secret put TURNSTILE_SECRET_KEY`
+1. Done (Dec 2026): D1 database `skyvox-leads` (id in `wrangler.jsonc`) with migration 0001 applied.
+2. Done (Dec 2026): Turnstile widget "skyvox-digital contact form" (managed mode, free) for
+   `skyvox-digital.dvas7337.workers.dev` and `skyvoxdigital.com`. Its public site key is in
+   `src/components/ContactForm.astro`. Still to do at deploy time: store the widget's secret with
+   `npx wrangler secret put TURNSTILE_SECRET_KEY` (Cloudflare dashboard → Turnstile → widget → Settings).
+   Add any new hostname to the widget before the form is used there.
 3. Email notifications (optional, free): Cloudflare Email Sending is free on the Workers Free plan
    when it sends to a *verified destination address* in your own account, which is all a lead alert needs.
    - Add `skyvoxdigital.com` to Cloudflare (Free plan) and onboard it as a sending domain.
