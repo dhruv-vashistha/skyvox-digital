@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import Placeholder from "../components/Placeholder.astro";
+import { caseStudies } from "../data/proof";
+import { services } from "../data/services";
+
+const slugFor = (title: string) => services.find((s) => s.title === title)?.slug;
+---
+
+<Layout
+  title="Our work & case studies | SkyVoxDigital"
+  description="Case studies from SkyVoxDigital: websites, marketing, SEO and automation projects and the results they delivered."
+>
+  <Header />
+  <main>
+    <PageHero
+      kicker="OUR WORK"
+      title="Made to make"
+      accent="an impression."
+      text="A closer look at the challenges we've helped businesses solve, what we did and what changed."
+      crumbs={[{ href: "/work/", label: "Our work" }]}
+    />
+
+    <section class="container work-list">
+      <Placeholder note="Add real case studies in src/data/proof.ts (client, challenge, what you did, results)">
+        <div class="card-grid">
+          {caseStudies.map((c) => {
+            const slug = slugFor(c.service);
+            return (
+              <article class="plain-card">
+                <div class="case-visual" aria-hidden="true">✳</div>
+                <span class="case-meta">
+                  {c.client.toUpperCase()} · {slug ? <a href={`/services/${slug}/`}>{c.service.toUpperCase()}</a> : c.service.toUpperCase()}
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.summary}</p>
+                <div class="case-results">
+                  {c.results.map((r) => <div><strong>{r.value}</strong><span>{r.label}</span></div>)}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </Placeholder>
+      <p class="note">The concept designs on the home page are illustrative and not client projects.</p>
+    </section>
+
+    <ContactCTA heading="Your project" accent="could be next." source="Work page" />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .work-list { padding-bottom: 30px; }
+  .case-visual { display: grid; place-items: center; height: 170px; margin-bottom: 20px; border-radius: 11px; background: linear-gradient(135deg, #e9e4ff, #fbe5f1); color: #b6a6ff; font-size: 60px; }
+  .case-meta a:hover { color: #7057ef; }
+  .note { margin: 22px 0 0; color: #858397; font-size: 13px; font-style: italic; }
+</style>

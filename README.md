@@ -1,20 +1,35 @@
 # SkyVox Digital
 
-Marketing site for SkyVox Digital, built with [Astro](https://astro.build) and served as static assets from a Cloudflare Worker.
+Marketing site for SkyVox Digital, built with [Astro](https://astro.build) and served from a Cloudflare Worker. Static pages come from `./dist`; the Worker (`src/worker.ts`) handles only `/api/*` (contact form) and `/admin*` (leads inbox).
+
+## Pages
+
+| Route | File |
+| --- | --- |
+| `/` | `src/pages/index.astro` |
+| `/services/` and `/services/<slug>/` | `src/pages/services/` (content in `src/data/services.ts`) |
+| `/about/` (team, testimonials) | `src/pages/about.astro` |
+| `/work/` (case studies) | `src/pages/work.astro` |
+| `/sitemap.xml`, `/robots.txt` | `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts` |
+| `/admin` | `src/server/admin.ts` (see `docs/admin-setup.md`) |
+
+Site name, URL, email, social links and analytics switches live in `src/config/site.ts`.
+Placeholder content still to replace is listed in `CONTENT-TODO.md`.
+The contact form is set up as described in `docs/contact-form.md`.
+
+## SEO and analytics
+
+- Every page gets a title, description, canonical URL, Open Graph and X/Twitter tags and JSON-LD from `src/layouts/Layout.astro`. Pass `title`, `description` and `image` props to override.
+- The default social preview image is `public/og-image.png` (1200×630).
+- Analytics are off until a value is set in `src/config/site.ts`. Add `data-track="event_name"` to any link or button to send a click event. Successful contact form submissions send `lead_submitted`.
 
 ## Commands
 
-| Command           | What it does                                  |
-| :---------------- | :-------------------------------------------- |
-| `npm install`     | Install dependencies                          |
-| `npm run dev`     | Start the local dev server at `localhost:4321` |
-| `npm run build`   | Build the site into `./dist/`                 |
-| `npm run preview` | Preview the production build locally          |
-| `npx wrangler deploy` | Deploy `./dist` to Cloudflare Workers     |
-
-## Structure
-
-- `src/pages/index.astro`: the home page (content and styles)
-- `src/layouts/Layout.astro`: shared HTML shell, fonts and global styles
-- `public/`: static files copied as-is (favicon)
-- `wrangler.jsonc`: Cloudflare Worker configuration
+| Command | What it does |
+| :--- | :--- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start the local dev server at `localhost:4321` |
+| `npm run build` | Build the site into `./dist/` |
+| `npm run preview:worker` | Build and run the full Worker locally |
+| `npm run check:worker` | Type-check the Worker code |
+| `npm run deploy` | Build, apply D1 migrations and deploy to Cloudflare |

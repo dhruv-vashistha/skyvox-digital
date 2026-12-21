@@ -1,0 +1,34 @@
+---
+import { services } from "../data/services";
+import { site } from "../config/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="/">
+        <span class="brand-mark">S<span>.</span></span>
+        <span>skyvox<span class="brand-light">digital</span></span>
+      </a>
+      <p class="footer-tag">Creative thinking. Digital possibilities.</p>
+    </div>
+    <nav aria-label="Services">
+      <span class="footer-title">SERVICES</span>
+      {services.map((s) => <a href={`/services/${s.slug}/`}>{s.title}</a>)}
+    </nav>
+    <nav aria-label="Company">
+      <span class="footer-title">COMPANY</span>
+      <a href="/about/">About &amp; team</a>
+      <a href="/work/">Case studies</a>
+      <a href="/about/#testimonials">Testimonials</a>
+    </nav>
+    <div>
+      <span class="footer-title">CONTACT</span>
+      <a href={`mailto:${site.email}`} data-track="email_click" data-track-label="Footer email">{site.email}</a>
+    </div>
+  </div>
+  <div class="footer container">
+    <span class="copyright">© {new Date().getFullYear()} SkyVoxDigital</span>
+    <a href="#" class="back-top">BACK TO TOP ↑</a>
+  </div>
+</footer>

@@ -1,0 +1,36 @@
+---
+import ContactForm from "./ContactForm.astro";
+import { site } from "../config/site";
+type Props = {
+  heading?: string;
+  accent?: string;
+  text?: string;
+  /** Label sent with the email-link click event. */
+  source?: string;
+  /** Preselect this service in the form (must match a value in src/lib/lead-options.ts). */
+  service?: string;
+};
+const {
+  heading = "Let's make",
+  accent = "something happen.",
+  text = "Have an idea, a business to grow or a challenge to solve? Tell us a little about it and we'll reply within one working day.",
+  source = "Contact section",
+  service,
+} = Astro.props;
+---
+
+<section class="contact-section container" id="contact">
+  <div class="contact-card">
+    <div class="contact-decoration" aria-hidden="true">✳</div>
+    <div class="contact-intro">
+      <span class="section-kicker">HAVE A PROJECT IN MIND?</span>
+      <h2>{heading}<br /><span>{accent}</span></h2>
+      <p>{text}</p>
+      <p class="contact-alt">
+        Prefer email? <a href={`mailto:${site.email}`} data-track="email_click" data-track-label={source}>{site.email}</a>
+      </p>
+    </div>
+    <ContactForm service={service} />
+    <div class="contact-foot"><span>SKYVOXDIGITAL</span><span>YOUR NEXT CHAPTER STARTS HERE.</span></div>
+  </div>
+</section>

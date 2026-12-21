@@ -4,6 +4,9 @@ import { SERVICES, BUDGETS } from "../lib/lead-options";
 // Public Turnstile site key, set at build time. Falls back to Cloudflare's
 // "always passes" test key so local development works without setup.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+
+// Optional: preselect a service (e.g. on that service's own page).
+const { service: preselect = "" } = Astro.props as { service?: string };
 ---
 
 <form class="contact-form" action="/api/contact" method="post" novalidate data-contact-form>
@@ -31,7 +34,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000000000000
       <span>What do you need?</span>
       <select name="service">
         <option value="">Choose a service</option>
-        {SERVICES.map((s) => <option value={s}>{s}</option>)}
+        {SERVICES.map((s) => <option value={s} selected={s === preselect}>{s}</option>)}
       </select>
       <small class="field-error" data-error-for="service"></small>
     </label>
@@ -95,7 +98,9 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x0000000000000000
         };
 
         if (res.ok && data.ok) {
+          const service = (form.elements.namedItem("service") as HTMLSelectElement | null)?.value ?? "";
           form.reset();
+          (window as unknown as { skyvoxTrack?: (n: string, p?: object) => void }).skyvoxTrack?.("lead_submitted", { service, page: location.pathname });
           showStatus("Thanks! We've got your message and will reply within one working day.", "success");
         } else {
           for (const [name, message] of Object.entries(data.fields ?? {})) {
