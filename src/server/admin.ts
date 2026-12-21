@@ -1,18 +1,21 @@
 // Internal admin area: /admin (leads inbox UI) and /api/admin/* (JSON API).
-// Every route here requires a valid Cloudflare Access login (see access.ts).
+// Every route except the login page needs a signed-in session (see session.ts).
 // Built so Clients and Projects can be added later as more sections and tables.
 
-import { verifyAccess } from "./access";
-import { adminPage } from "./admin-page";
+import { adminPage, loginPage } from "./admin-page";
+import {
+  checkCredentials,
+  clearSessionCookie,
+  createSessionCookie,
+  loginConfigured,
+  verifySession,
+  type SessionEnv,
+} from "./session";
 
 /** What /admin needs from the Worker env. The shared Env in env.ts satisfies this. */
-export interface AdminEnv {
+export interface AdminEnv extends SessionEnv {
   DB?: D1Database;
-  /** Your Zero Trust team domain, e.g. "skyvox.cloudflareaccess.com". */
-  ACCESS_TEAM_DOMAIN?: string;
-  /** Application Audience (AUD) tag of the Access application that covers /admin. */
-  ACCESS_AUD?: string;
-  /** Set to "true" in .dev.vars only, to skip the login check on localhost. */
+  /** Set to "true" in .dev.vars only, to skip the login on localhost. */
   ADMIN_DEV_BYPASS?: string;
 }
 
@@ -26,6 +29,9 @@ const NO_STORE = {
   "Referrer-Policy": "same-origin",
 };
 
+const PAGE_CSP =
+  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
@@ -33,39 +39,75 @@ function json(data: unknown, status = 200): Response {
   });
 }
 
+function html(body: string, status = 200, extra: Record<string, string> = {}): Response {
+  return new Response(body, {
+    status,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": PAGE_CSP, ...NO_STORE, ...extra },
+  });
+}
+
+function redirect(to: string, cookie?: string): Response {
+  const headers: Record<string, string> = { Location: to, ...NO_STORE };
+  if (cookie) headers["Set-Cookie"] = cookie;
+  return new Response(null, { status: 303, headers });
+}
+
 function isStatus(value: unknown): value is LeadStatus {
   return typeof value === "string" && (LEAD_STATUSES as readonly string[]).includes(value);
+}
+
+async function currentUser(request: Request, env: AdminEnv): Promise<{ email: string } | null> {
+  if (env.ADMIN_DEV_BYPASS === "true" && new URL(request.url).hostname === "localhost") {
+    return { email: "dev@localhost" };
+  }
+  return verifySession(request, env);
 }
 
 export async function handleAdmin(request: Request, env: AdminEnv): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
+  const sameOrigin = request.headers.get("Origin") === url.origin;
 
-  const user = await verifyAccess(request, env);
+  if (path === "/admin/login") {
+    if (request.method === "GET") {
+      if (await currentUser(request, env)) return redirect("/admin");
+      return html(loginPage(loginConfigured(env) ? "" : "Login isn't set up yet. Add the ADMIN_EMAIL and ADMIN_PASSWORD secrets to the Worker."));
+    }
+    if (request.method === "POST") {
+      if (!sameOrigin) return html(loginPage("Please try again from the login page."), 403);
+      const form = await request.formData().catch(() => null);
+      const email = String(form?.get("email") ?? "").slice(0, 200);
+      const password = String(form?.get("password") ?? "").slice(0, 200);
+      if (await checkCredentials(env, email, password)) {
+        return redirect("/admin", await createSessionCookie(request, env));
+      }
+      // Slow down guessing.
+      await new Promise((r) => setTimeout(r, 1500));
+      return html(loginPage("Wrong email or password."), 401);
+    }
+    return json({ error: "Method not allowed" }, 405);
+  }
+
+  if (path === "/admin/logout" && request.method === "POST") {
+    if (!sameOrigin) return json({ error: "Bad origin" }, 403);
+    return redirect("/admin/login", clearSessionCookie(request));
+  }
+
+  const user = await currentUser(request, env);
   if (!user) {
-    return new Response("Not authorised. Sign in through Cloudflare Access to use the admin area.", {
-      status: 403,
-      headers: { "Content-Type": "text/plain; charset=utf-8", ...NO_STORE },
-    });
+    if (path.startsWith("/api/admin/")) return json({ error: "Signed out. Reload the page to sign in again." }, 401);
+    return redirect("/admin/login");
   }
 
   if (path === "/admin" && request.method === "GET") {
-    return new Response(adminPage(user.email), {
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Content-Security-Policy":
-          "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-        ...NO_STORE,
-      },
-    });
+    return html(adminPage(user.email));
   }
 
   if (!path.startsWith("/api/admin/")) return json({ error: "Not found" }, 404);
 
   // Writes must come from the admin page itself.
   if (request.method !== "GET") {
-    const origin = request.headers.get("Origin");
-    if (origin !== url.origin) return json({ error: "Bad origin" }, 403);
+    if (!sameOrigin) return json({ error: "Bad origin" }, 403);
     if (!request.headers.get("Content-Type")?.includes("application/json")) {
       return json({ error: "Expected JSON" }, 415);
     }

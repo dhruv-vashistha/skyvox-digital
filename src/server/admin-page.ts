@@ -37,6 +37,7 @@ export function adminPage(email: string): string {
   .nav-item.active { background: var(--brand-soft); color: var(--brand); }
   .nav-item .soon { font-size: 11px; border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
   .who { margin-top: auto; font-size: 12px; color: var(--muted); padding: 10px; word-break: break-all; }
+  .signout { margin-top: 8px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; color: var(--ink); }
   main { padding: 28px 32px; min-width: 0; }
   h1 { font-family: "Space Grotesk", sans-serif; font-size: 28px; margin: 0 0 4px; }
   .sub { color: var(--muted); margin: 0 0 22px; }
@@ -97,7 +98,9 @@ export function adminPage(email: string): string {
   <a class="nav-item active" href="/admin" aria-current="page">Leads</a>
   <span class="nav-item">Clients <span class="soon">Soon</span></span>
   <span class="nav-item">Projects <span class="soon">Soon</span></span>
-  <div class="who">Signed in as<br />${escapeHtml(email)}</div>
+  <div class="who">Signed in as<br />${escapeHtml(email)}
+    <form method="post" action="/admin/logout"><button class="signout" type="submit">Sign out</button></form>
+  </div>
 </aside>
 <main>
   <h1>Leads</h1>
@@ -145,6 +148,7 @@ export function adminPage(email: string): string {
   async function api(path, options) {
     const res = await fetch(path, { credentials: "same-origin", ...options });
     const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { location.href = "/admin/login"; throw new Error(data.error); }
     if (!res.ok) throw new Error(data.error || "Request failed (" + res.status + ")");
     return data;
   }
@@ -275,6 +279,47 @@ export function adminPage(email: string): string {
   load();
 })();
 </script>
+</body>
+</html>`;
+}
+
+export function loginPage(error = ""): string {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Sign in | SkyVox Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+    font-family: "DM Sans", system-ui, sans-serif; color: #17172b; background: #fafaff; }
+  form { width: 100%; max-width: 380px; background: #fff; border: 1px solid #e7e6f3; border-radius: 14px; padding: 28px; }
+  .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 22px; margin-bottom: 18px; }
+  .brand span { color: #7057ef; }
+  h1 { font-size: 20px; margin: 0 0 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  input { width: 100%; font: inherit; border: 1px solid #e7e6f3; border-radius: 8px; padding: 10px 12px; }
+  input:focus { outline: 2px solid #7057ef; outline-offset: -1px; }
+  button { width: 100%; margin-top: 20px; font: inherit; font-weight: 600; color: #fff; background: #17172b; border: 0; border-radius: 8px; padding: 11px; cursor: pointer; }
+  .error { background: #fff0f0; color: #b42318; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+<form method="post" action="/admin/login">
+  <div class="brand">skyvox<span>.</span>admin</div>
+  <h1>Sign in</h1>
+  ${error ? `<div class="error" role="alert">${escapeHtml(error)}</div>` : ""}
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="username" required autofocus />
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required />
+  <button type="submit">Sign in</button>
+</form>
 </body>
 </html>`;
 }

@@ -8,9 +8,9 @@ export interface Env {
   LEAD_NOTIFY_FROM?: string;
   /** Secret: `npx wrangler secret put TURNSTILE_SECRET_KEY`. */
   TURNSTILE_SECRET_KEY?: string;
-  /** /admin login (see docs/admin-setup.md). /admin stays locked until both are set. */
-  ACCESS_TEAM_DOMAIN?: string;
-  ACCESS_AUD?: string;
-  /** Local only: "true" in .dev.vars skips the /admin login check on localhost. */
+  /** Secrets for the /admin login (see docs/admin-setup.md). /admin stays locked until both are set. */
+  ADMIN_EMAIL?: string;
+  ADMIN_PASSWORD?: string;
+  /** Local only: "true" in .dev.vars skips the /admin login on localhost. */
   ADMIN_DEV_BYPASS?: string;
 }
