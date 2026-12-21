@@ -44,8 +44,8 @@ Put this in `.dev.vars` (git-ignored) to skip the login check on `localhost` onl
 ADMIN_DEV_BYPASS="true"
 ```
 
-Then `npm run build`, `npx wrangler d1 migrations apply skyvox-leads --local`,
-`npx wrangler dev`, and open http://localhost:8787/admin.
+Then `npm run db:migrate:local` and `npm run preview:worker`,
+and open http://localhost:8787/admin.
 
 ## API
 
