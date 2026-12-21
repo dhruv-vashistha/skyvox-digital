@@ -24,8 +24,9 @@
     "LEAD_NOTIFY_TO": "hello@skyvoxdigital.com",
     "LEAD_NOTIFY_FROM": "website@skyvoxdigital.com"
   },
-  // Uncomment once skyvoxdigital.com is onboarded to Cloudflare Email Sending.
-  // Until then leads are still saved to D1; only the notification email is skipped.
+  // Uncomment once skyvoxdigital.com is onboarded to Cloudflare Email Sending and LEAD_NOTIFY_TO is a
+  // verified destination address (free on the Workers Free plan). Until then leads are still saved to D1;
+  // only the notification email is skipped.
   // "send_email": [{ "name": "EMAIL" }],
   "observability": { "enabled": true }
 }
