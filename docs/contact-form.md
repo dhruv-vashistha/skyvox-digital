@@ -5,6 +5,7 @@ Everything here runs on Cloudflare free tiers (Workers Free, D1 free, Turnstile 
 The contact section posts to `POST /api/contact`, handled by the Worker in `src/worker.ts`
 (`src/server/contact.ts`). Each enquiry is checked with Cloudflare Turnstile, saved to the D1
 table `leads` (`migrations/0001_create_leads.sql`) and, when email is set up, emailed to the agency.
+It can also log each enquiry in a Google Sheet and email the team: see `docs/enquiry-alerts.md`.
 A hidden honeypot field and server-side validation filter out simple bots.
 
 ## Local development

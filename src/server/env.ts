@@ -6,6 +6,9 @@ export interface Env {
   EMAIL?: SendEmail;
   LEAD_NOTIFY_TO?: string;
   LEAD_NOTIFY_FROM?: string;
+  /** Secrets for the Google Sheet log and alert (see docs/enquiry-alerts.md). Off until both are set. */
+  LEAD_WEBHOOK_URL?: string;
+  LEAD_WEBHOOK_SECRET?: string;
   /** Secret: `npx wrangler secret put TURNSTILE_SECRET_KEY`. */
   TURNSTILE_SECRET_KEY?: string;
   /** Secrets for the /admin login (see docs/admin-setup.md). /admin stays locked until both are set. */

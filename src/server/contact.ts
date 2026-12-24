@@ -1,4 +1,5 @@
 import type { Env } from "./env";
+import { sendLeadToSheet } from "./lead-webhook";
 import { BUDGETS, SERVICES } from "../lib/lead-options";
 
 const SOURCE = "website-contact-form";
@@ -178,10 +179,15 @@ export async function handleContact(request: Request, env: Env, ctx?: ExecutionC
     return json({ ok: false, error: "Something went wrong saving your message. Please email us instead." }, 500);
   }
 
-  // The lead is safely stored; a failed notification email must not fail the request.
-  const notification = notifyAgency(env, lead, id).catch((err) => console.error("Lead notification email failed", err));
-  if (ctx) ctx.waitUntil(notification);
-  else await notification;
+  // The lead is safely stored; a failed alert must not fail the request.
+  const alerts = Promise.all([
+    notifyAgency(env, lead, id).catch((err) => console.error("Lead notification email failed", err)),
+    id === null
+      ? undefined
+      : sendLeadToSheet(env, { id, ...lead }).catch((err) => console.error(`Sheet alert failed for lead #${id}`, err)),
+  ]);
+  if (ctx) ctx.waitUntil(alerts);
+  else await alerts;
 
   return json({ ok: true });
 }
