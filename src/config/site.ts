@@ -12,6 +12,11 @@ export const site = {
   description:
     "We build digital experiences, brands and growth systems for ambitious businesses.",
   email: "hello@skyvoxdigital.com",
+  // WhatsApp chat button on every page. Digits only, with country code. Leave number empty to hide it.
+  whatsapp: {
+    number: "919220928475",
+    message: "Hi SkyVoxDigital, I found you through your website and would like to know more.",
+  },
   // Default social preview image (1200x630), served from /public.
   ogImage: "/og-image.png",
   locale: "en_GB",

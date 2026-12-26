@@ -1,6 +1,7 @@
 ---
 import "../styles/shared.css";
 import Analytics from "../components/Analytics.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
 import { site } from "../config/site";
 
 type Props = {
@@ -87,6 +88,7 @@ const jsonLd = [
   </head>
   <body>
     <slot />
+    <WhatsAppButton />
   </body>
 </html>
 
