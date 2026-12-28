@@ -1,6 +1,7 @@
 import type { Env } from "./server/env";
 import { handleContact } from "./server/contact";
 import { handleAdmin } from "./server/admin";
+import { handlePortal } from "./server/portal";
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
@@ -12,6 +13,10 @@ export default {
 
     if (pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/api/admin/")) {
       return handleAdmin(request, env);
+    }
+
+    if (pathname === "/client" || pathname.startsWith("/client/") || pathname.startsWith("/api/client/")) {
+      return handlePortal(request, env);
     }
 
     if (pathname.startsWith("/api/")) {
