@@ -2,8 +2,8 @@
 
 `/admin` is the internal leads inbox. It lists enquiries saved by the website
 contact form (D1 table `leads`) and lets the team set each lead's status
-(new, contacted, won, lost) and keep notes. Clients and Projects are shown as
-"Soon" in the sidebar and will be added as their own sections and tables.
+(new, contacted, won, lost) and keep notes. Clients and Client schedules are
+covered in `client-area.md`. Projects is shown as "Soon" in the sidebar.
 
 Code: `src/server/admin.ts` (routes and API), `src/server/admin-page.ts` (pages),
 `src/server/session.ts` (login). `src/worker.ts` sends `/admin`, `/admin/*`

@@ -1,8 +1,11 @@
 // Internal admin area: /admin (leads inbox UI) and /api/admin/* (JSON API).
 // Every route except the login page needs a signed-in session (see session.ts).
-// Built so Clients and Projects can be added later as more sections and tables.
+// Clients and their lead schedules live in admin-clients.ts.
 
 import { adminPage, loginPage } from "./admin-page";
+import { handleAdminClients } from "./admin-clients";
+import { clientsPage, schedulesPage } from "./admin-clients-page";
+import { html, json, redirect } from "./http";
 import {
   checkCredentials,
   clearSessionCookie,
@@ -21,36 +24,6 @@ export interface AdminEnv extends SessionEnv {
 
 export const LEAD_STATUSES = ["new", "contacted", "won", "lost"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
-
-const NO_STORE = {
-  "Cache-Control": "no-store",
-  "X-Robots-Tag": "noindex, nofollow",
-  "X-Frame-Options": "DENY",
-  "Referrer-Policy": "same-origin",
-};
-
-const PAGE_CSP =
-  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
-
-function json(data: unknown, status = 200): Response {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json; charset=utf-8", ...NO_STORE },
-  });
-}
-
-function html(body: string, status = 200, extra: Record<string, string> = {}): Response {
-  return new Response(body, {
-    status,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": PAGE_CSP, ...NO_STORE, ...extra },
-  });
-}
-
-function redirect(to: string, cookie?: string): Response {
-  const headers: Record<string, string> = { Location: to, ...NO_STORE };
-  if (cookie) headers["Set-Cookie"] = cookie;
-  return new Response(null, { status: 303, headers });
-}
 
 function isStatus(value: unknown): value is LeadStatus {
   return typeof value === "string" && (LEAD_STATUSES as readonly string[]).includes(value);
@@ -102,6 +75,8 @@ export async function handleAdmin(request: Request, env: AdminEnv): Promise<Resp
   if (path === "/admin" && request.method === "GET") {
     return html(adminPage(user.email));
   }
+  if (path === "/admin/clients" && request.method === "GET") return html(clientsPage(user.email));
+  if (path === "/admin/schedules" && request.method === "GET") return html(schedulesPage(user.email));
 
   if (!path.startsWith("/api/admin/")) return json({ error: "Not found" }, 404);
 
@@ -123,6 +98,9 @@ export async function handleAdmin(request: Request, env: AdminEnv): Promise<Resp
   if (match && request.method === "PATCH") {
     return updateLead(env, Number(match[1]), request);
   }
+
+  const clientsResponse = await handleAdminClients(request, env.DB, path);
+  if (clientsResponse) return clientsResponse;
 
   return json({ error: "Not found" }, 404);
 }

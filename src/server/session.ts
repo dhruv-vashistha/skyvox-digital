@@ -23,12 +23,12 @@ async function hmacKey(password: string): Promise<CryptoKey> {
   return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
 }
 
-function toHex(buf: ArrayBuffer): string {
+export function toHex(buf: ArrayBuffer): string {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /** Constant-time string comparison (both sides are hashed first so lengths match). */
-async function safeEqual(a: string, b: string): Promise<boolean> {
+export async function safeEqual(a: string, b: string): Promise<boolean> {
   const [ha, hb] = await Promise.all([
     crypto.subtle.digest("SHA-256", enc.encode(a)),
     crypto.subtle.digest("SHA-256", enc.encode(b)),
@@ -52,7 +52,7 @@ export async function checkCredentials(env: SessionEnv, email: string, password:
   return emailOk && passOk;
 }
 
-function readCookie(request: Request, name: string): string | null {
+export function readCookie(request: Request, name: string): string | null {
   const header = request.headers.get("Cookie") || "";
   for (const part of header.split(/;\s*/)) {
     const i = part.indexOf("=");
@@ -61,9 +61,9 @@ function readCookie(request: Request, name: string): string | null {
   return null;
 }
 
-function cookieAttrs(request: Request): string {
+export function cookieAttrs(request: Request, sameSite: "Strict" | "Lax" = "Strict"): string {
   const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
-  return `Path=/; HttpOnly; SameSite=Strict${secure}`;
+  return `Path=/; HttpOnly; SameSite=${sameSite}${secure}`;
 }
 
 export async function createSessionCookie(request: Request, env: SessionEnv): Promise<string> {

@@ -1,22 +1,11 @@
-// HTML for /admin. Served by the Worker only after the Access check, so it never
-// ships as a public static file. All lead data is inserted with textContent.
+// HTML for /admin. Served by the Worker only after the login check, so it never
+// ships as a public static file. All data is inserted with textContent.
 
-function escapeHtml(s: string): string {
+export function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
-export function adminPage(email: string): string {
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Leads | SkyVox Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-<style>
+const ADMIN_CSS = `
   :root {
     --ink: #17172b; --muted: #6b6b85; --line: #e7e6f3; --bg: #fafaff; --card: #fff;
     --brand: #7057ef; --brand-soft: #efecff;
@@ -79,47 +68,44 @@ export function adminPage(email: string): string {
   .saved { font-size: 13px; color: var(--muted); }
   .empty { padding: 40px 20px; text-align: center; color: var(--muted); }
   .error { background: #fff0f0; color: #b42318; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .btn.light { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+  .btn.small { padding: 5px 11px; font-size: 13px; }
+  .field { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: var(--card); }
+  .note { background: var(--brand-soft); border-radius: 8px; padding: 12px 14px; font-size: 14px; margin: 14px 0; }
+  .note code { font-size: 14px; font-weight: 600; word-break: break-all; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .pill.todo { color: var(--contacted); background: var(--contacted-bg); }
+  .pill.late { color: #b42318; background: #fff0f0; }
+  .pill.ready { color: var(--won); background: var(--won-bg); }
+  .pill.sent { color: var(--new); background: var(--new-bg); }
+  .pill.cancelled, .pill.disabled { color: var(--lost); background: var(--lost-bg); }
+  .pill.active { color: var(--won); background: var(--won-bg); }
+  .wide .layout { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); }
+  .wide .detail { position: static; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .wide td:nth-child(3) { min-width: 260px; }
+  .wide td:nth-child(4) { min-width: 180px; }
+  .wide td:nth-child(5) { min-width: 150px; }
+  th { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--brand); }
   .hidden { display: none !important; }
   @media (max-width: 960px) {
-    body { grid-template-columns: 1fr; }
+    body { grid-template-columns: minmax(0, 1fr); align-content: start; }
     aside { flex-direction: row; align-items: center; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; overflow-x: auto; }
     .brand { padding: 0 10px 0 0; }
     .who { display: none; }
     main { padding: 20px 16px; }
-    .layout { grid-template-columns: 1fr; }
+    .layout, .wide .layout { grid-template-columns: minmax(0, 1fr); }
     .detail { position: static; }
     .search { margin-left: 0; width: 100%; }
   }
-</style>
-</head>
-<body>
-<aside>
-  <div class="brand">skyvox<span>.</span>admin</div>
-  <a class="nav-item active" href="/admin" aria-current="page">Leads</a>
-  <span class="nav-item">Clients <span class="soon">Soon</span></span>
-  <span class="nav-item">Projects <span class="soon">Soon</span></span>
-  <div class="who">Signed in as<br />${escapeHtml(email)}
-    <form method="post" action="/admin/logout"><button class="signout" type="submit">Sign out</button></form>
-  </div>
-</aside>
-<main>
-  <h1>Leads</h1>
-  <p class="sub">Enquiries from the website contact form.</p>
-  <div id="error" class="error hidden" role="alert"></div>
-  <div class="toolbar">
-    <div class="filters" id="filters"></div>
-    <input class="search" id="search" type="search" placeholder="Search name, email, company…" aria-label="Search leads" />
-  </div>
-  <div class="layout">
-    <div class="list" id="list" aria-live="polite"><div class="empty">Loading…</div></div>
-    <section class="detail" id="detail"><div class="empty">Select a lead to see the details.</div></section>
-  </div>
-</main>
-<script>
-(() => {
-  const STATUSES = ["new", "contacted", "won", "lost"];
-  const FILTERS = ["all", ...STATUSES];
-  const state = { filter: "all", q: "", leads: [], counts: {}, selectedId: null };
+`;
+
+/** Browser helpers shared by the admin and client area scripts. Signed-out calls go to loginPath. */
+export const pageHelpers = (loginPath: string) => String.raw`
   const $ = (id) => document.getElementById(id);
 
   function el(tag, attrs = {}, ...children) {
@@ -148,11 +134,88 @@ export function adminPage(email: string): string {
   async function api(path, options) {
     const res = await fetch(path, { credentials: "same-origin", ...options });
     const data = await res.json().catch(() => ({}));
-    if (res.status === 401) { location.href = "/admin/login"; throw new Error(data.error); }
+    if (res.status === 401) { location.href = "${loginPath}"; throw new Error(data.error); }
     if (!res.ok) throw new Error(data.error || "Request failed (" + res.status + ")");
     return data;
   }
 
+  function send(path, method, body) {
+    return api(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  }
+`;
+
+const NAV = [
+  { id: "leads", href: "/admin", label: "Leads" },
+  { id: "clients", href: "/admin/clients", label: "Clients" },
+  { id: "schedules", href: "/admin/schedules", label: "Client schedules" },
+] as const;
+
+/** The frame around every admin page: head, sidebar and the page's own script. */
+export function adminShell(page: {
+  section: (typeof NAV)[number]["id"];
+  title: string;
+  email: string;
+  body: string;
+  script: string;
+  wide?: boolean;
+}): string {
+  const nav = NAV.map(
+    (n) =>
+      `<a class="nav-item${n.id === page.section ? " active" : ""}" href="${n.href}"${n.id === page.section ? ' aria-current="page"' : ""}>${n.label}</a>`,
+  ).join("\n  ");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>${page.title} | SkyVox Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>${ADMIN_CSS}</style>
+</head>
+<body>
+<aside>
+  <div class="brand">skyvox<span>.</span>admin</div>
+  ${nav}
+  <span class="nav-item">Projects <span class="soon">Soon</span></span>
+  <div class="who">Signed in as<br />${escapeHtml(page.email)}
+    <form method="post" action="/admin/logout"><button class="signout" type="submit">Sign out</button></form>
+  </div>
+</aside>
+<main${page.wide ? ' class="wide"' : ""}>
+${page.body}</main>
+<script>
+(() => {
+${pageHelpers("/admin/login")}
+${page.script}})();
+</script>
+</body>
+</html>`;
+}
+
+export function adminPage(email: string): string {
+  return adminShell({ section: "leads", title: "Leads", email, body: LEADS_BODY, script: LEADS_SCRIPT });
+}
+
+const LEADS_BODY = `  <h1>Leads</h1>
+  <p class="sub">Enquiries from the website contact form.</p>
+  <div id="error" class="error hidden" role="alert"></div>
+  <div class="toolbar">
+    <div class="filters" id="filters"></div>
+    <input class="search" id="search" type="search" placeholder="Search name, email, company…" aria-label="Search leads" />
+  </div>
+  <div class="layout">
+    <div class="list" id="list" aria-live="polite"><div class="empty">Loading…</div></div>
+    <section class="detail" id="detail"><div class="empty">Select a lead to see the details.</div></section>
+  </div>
+`;
+
+const LEADS_SCRIPT = String.raw`
+  const STATUSES = ["new", "contacted", "won", "lost"];
+  const FILTERS = ["all", ...STATUSES];
+  const state = { filter: "all", q: "", leads: [], counts: {}, selectedId: null };
   async function load() {
     const params = new URLSearchParams();
     if (state.filter !== "all") params.set("status", state.filter);
@@ -277,11 +340,7 @@ export function adminPage(email: string): string {
   });
 
   load();
-})();
-</script>
-</body>
-</html>`;
-}
+`;
 
 export function loginPage(error = ""): string {
   return `<!doctype html>
