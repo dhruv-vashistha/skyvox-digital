@@ -4,7 +4,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import PageHero from "../../components/PageHero.astro";
 import ContactCTA from "../../components/ContactCTA.astro";
-import { services } from "../../data/services";
+import { services, servicesIndex } from "../../content";
 import { site } from "../../config/site";
 
 const schema = [
@@ -22,17 +22,18 @@ const schema = [
 ---
 
 <Layout
-  title="Services | SkyVoxDigital"
-  description="Website development, digital marketing, SEO and automation from SkyVoxDigital, a creative digital agency."
+  title={servicesIndex.seo.title}
+  description={servicesIndex.seo.description}
   schema={schema}
 >
   <Header />
   <main>
     <PageHero
       kicker="WHAT WE DO"
-      title="Digital solutions."
-      accent="Real-world impact."
-      text="From the first idea to the final launch, we bring the right mix of creativity and technology to help your business move forward."
+      title={servicesIndex.hero.title}
+      accent={servicesIndex.hero.accent}
+      text={servicesIndex.hero.text}
+      photo={servicesIndex.hero.photo}
       crumbs={[{ href: "/services/", label: "Services" }]}
     />
 
@@ -45,9 +46,9 @@ const schema = [
               <span class="service-icon">{service.icon}</span>
             </div>
             <h3><a href={`/services/${service.slug}/`} class="card-link">{service.title}</a></h3>
-            <p>{service.description}</p>
+            <p>{service.page.card.description}</p>
             <div class="service-tags">
-              {service.tags.map((tag) => <span>{tag}</span>)}
+              {service.page.card.tags.map((tag) => <span>{tag}</span>)}
             </div>
             <span class="service-arrow" aria-hidden="true">↗</span>
           </article>

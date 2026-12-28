@@ -1,0 +1,21 @@
+---
+/** A photo chosen in admin. Renders nothing when none is chosen. */
+import { photos } from "../content";
+type Props = { id: string; class?: string; sizes?: string; eager?: boolean };
+const { id, class: className, sizes = "(max-width: 650px) 100vw, 400px", eager = false } = Astro.props;
+const photo = photos[id];
+---
+
+{photo && (
+  <img
+    class={className}
+    src={`/photos/${id}.${photo.ext}`}
+    srcset={`/photos/${id}-small.${photo.ext} 640w, /photos/${id}.${photo.ext} ${photo.width}w`}
+    sizes={sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={photo.alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+)}

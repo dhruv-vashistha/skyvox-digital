@@ -91,6 +91,45 @@ const ADMIN_CSS = `
   th { font-size: 12px; color: var(--muted); white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
   td input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--brand); }
+  .page-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; padding: 11px 14px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-weight: 600; cursor: pointer; }
+  .page-link:last-child { border-bottom: 0; }
+  .page-link.sub-page { padding-left: 32px; font-weight: 500; }
+  .page-link:hover { background: #fbfbfe; }
+  .page-link[aria-current="true"] { background: var(--brand-soft); color: var(--brand); }
+  .page-link .pill, .part .pill { margin-left: 4px; text-transform: none; white-space: nowrap; }
+  .publish-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .publish-bar .state { flex: 1; min-width: 220px; font-size: 14px; }
+  .btn.brand-btn { background: var(--brand); }
+  .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .page-head h2 { margin: 0; font-size: 22px; }
+  details.part { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
+  details.part > summary { display: flex; align-items: center; gap: 8px; padding: 14px 18px; font-weight: 600; cursor: pointer; }
+  details.part > summary::before { content: "▸"; color: var(--muted); }
+  details.part[open] > summary::before { content: "▾"; }
+  .part-body { padding: 0 18px 18px; }
+  .part .field.short { min-height: 0; }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+  .check input { width: 18px; height: 18px; accent-color: var(--brand); }
+  fieldset { margin: 14px 0 0; padding: 0; border: 0; }
+  legend { padding: 0; font-size: 13px; font-weight: 600; }
+  .entry { margin-top: 10px; padding: 4px 14px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+  .entry-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .entry-head div { display: flex; gap: 6px; }
+  .slot { display: flex; align-items: center; gap: 12px; }
+  .slot img, .slot .none { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+  .slot .none { display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+  .save-bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0; background: var(--bg); }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .photo-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .photo-card img { display: block; width: 100%; height: 130px; object-fit: cover; }
+  .photo-card .inner { padding: 10px 12px 12px; }
+  .photo-card label { margin-top: 8px; }
+  button.photo-card { padding: 0; cursor: pointer; text-align: left; }
+  dialog { width: min(860px, calc(100vw - 32px)); max-height: 85vh; padding: 20px; border: 0; border-radius: 14px; }
+  dialog::backdrop { background: #17172b88; }
+  .upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .upload { display: inline-block; margin: 0; cursor: pointer; }
+  .upload:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
   .hidden { display: none !important; }
   @media (max-width: 960px) {
     body { grid-template-columns: minmax(0, 1fr); align-content: start; }
@@ -148,6 +187,8 @@ const NAV = [
   { id: "leads", href: "/admin", label: "Leads" },
   { id: "clients", href: "/admin/clients", label: "Clients" },
   { id: "schedules", href: "/admin/schedules", label: "Client schedules" },
+  { id: "website", href: "/admin/website", label: "Website pages" },
+  { id: "photos", href: "/admin/photos", label: "Photos" },
 ] as const;
 
 /** The frame around every admin page: head, sidebar and the page's own script. */

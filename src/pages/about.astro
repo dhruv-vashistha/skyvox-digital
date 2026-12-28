@@ -5,94 +5,94 @@ import Footer from "../components/Footer.astro";
 import PageHero from "../components/PageHero.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import Placeholder from "../components/Placeholder.astro";
-import { team, testimonials } from "../data/proof";
+import Photo from "../components/Photo.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { about, paragraphs } from "../content";
+import { sampleTeam } from "../data/proof";
 
-const values = [
-  { title: "Clear over clever", description: "We explain what we're doing and why, in plain language, at every step." },
-  { title: "Built to perform", description: "Good-looking work should also be fast, findable and easy to use." },
-  { title: "Measured, then improved", description: "We track what matters and keep refining after launch." },
-];
+const { hero, story, values, team } = about;
+const members = team.members.length ? team.members : sampleTeam;
+const TeamWrapper = team.members.length ? Fragment : Placeholder;
+const initials = (name: string) => name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
 ---
 
 <Layout
-  title="About & team | SkyVoxDigital"
-  description="Meet SkyVoxDigital, a creative digital agency bringing design, development, marketing and automation together for growing businesses."
+  title={about.seo.title}
+  description={about.seo.description}
 >
   <Header />
   <main>
     <PageHero
       kicker="ABOUT US"
-      title="We believe digital"
-      accent="should do more."
-      text="SkyVoxDigital is a creative digital agency built around one simple idea: helping businesses make better moves online. We bring design, development, marketing and automation together to create digital experiences with purpose."
+      title={hero.title}
+      accent={hero.accent}
+      text={hero.text}
+      photo={hero.photo}
       crumbs={[{ href: "/about/", label: "About" }]}
     />
 
-    <section class="container story">
-      <Placeholder note="Your story: when and why SkyVoxDigital started, where you're based, who you work with">
-        <p>
-          Tell visitors how the agency began, what kind of clients you work with best and what makes your
-          approach different. Two or three short paragraphs work well here.
-        </p>
-      </Placeholder>
-    </section>
+    {!story.hidden && (
+      <section class="container story">
+        {story.text ? (
+          <div class:list={["story-real", { "with-photo": story.photo }]}>
+            <div>{paragraphs(story.text).map((p) => <p>{p}</p>)}</div>
+            {story.photo && <Photo id={story.photo} class="story-photo" sizes="(max-width: 900px) 100vw, 480px" />}
+          </div>
+        ) : (
+          <Placeholder note="Our story">
+            <p>
+              Tell visitors how the agency began, what kind of clients you work with best and what makes your
+              approach different. Two or three short paragraphs work well here.
+            </p>
+          </Placeholder>
+        )}
+      </section>
+    )}
 
-    <section class="section container">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">WHAT WE STAND FOR</span>
-          <h2>How we work.</h2>
-        </div>
-      </div>
-      <div class="card-grid">
-        {values.map((v) => (
-          <article class="plain-card"><h3>{v.title}</h3><p>{v.description}</p></article>
-        ))}
-      </div>
-    </section>
-
-    <section class="muted-band" id="team">
-      <div class="section container">
+    {!values.hidden && (
+      <section class="section container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">THE TEAM</span>
-            <h2>The people<br /><span class="muted-heading">behind the work.</span></h2>
+            <span class="section-kicker">WHAT WE STAND FOR</span>
+            <h2>{values.heading}</h2>
           </div>
-          <p class="section-side-text">A small team of designers, developers and marketers.</p>
         </div>
-        <Placeholder note="Add real names, roles, bios and photos in src/data/proof.ts">
-          <div class="card-grid">
-            {team.map((m) => (
-              <article class="plain-card">
-                {m.photo ? <img class="avatar" src={m.photo} alt={m.name} width="64" height="64" /> : <span class="avatar" aria-hidden="true">{m.initials}</span>}
-                <h3>{m.name}</h3>
-                <span class="role">{m.role}</span>
-                <p>{m.bio}</p>
-              </article>
-            ))}
-          </div>
-        </Placeholder>
-      </div>
-    </section>
-
-    <section class="section container" id="testimonials">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">KIND WORDS</span>
-          <h2>What clients<br /><span class="muted-heading">say about us.</span></h2>
-        </div>
-      </div>
-      <Placeholder note="Add real client testimonials in src/data/proof.ts">
         <div class="card-grid">
-          {testimonials.map((t) => (
-            <figure class="plain-card quote-card">
-              <blockquote>{t.quote}</blockquote>
-              <figcaption><cite>{t.name}<span>{t.role}</span></cite></figcaption>
-            </figure>
+          {values.items.map((v) => (
+            <article class="plain-card"><h3>{v.title}</h3><p>{v.description}</p></article>
           ))}
         </div>
-      </Placeholder>
-    </section>
+      </section>
+    )}
+
+    {!team.hidden && (
+      <section class="muted-band" id="team">
+        <div class="section container">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">THE TEAM</span>
+              <h2>{team.heading}<br /><span class="muted-heading">{team.heading2}</span></h2>
+            </div>
+            <p class="section-side-text">{team.text}</p>
+          </div>
+          <TeamWrapper {...(team.members.length ? {} : { note: "Names, roles, bios and photos" })}>
+            <div class="card-grid">
+              {members.map((m) => (
+                <article class="plain-card">
+                  {m.photo ? <Photo id={m.photo} class="avatar" sizes="64px" /> : <span class="avatar" aria-hidden="true">{initials(m.name)}</span>}
+                  <h3>{m.name}</h3>
+                  {m.role && <span class="role">{m.role}</span>}
+                  {m.bio && <p>{m.bio}</p>}
+                  {m.linkedin && <a class="text-link member-link" href={m.linkedin} target="_blank" rel="noopener">LinkedIn <span>↗</span></a>}
+                </article>
+              ))}
+            </div>
+          </TeamWrapper>
+        </div>
+      </section>
+    )}
+
+    <Testimonials kicker="KIND WORDS" heading="What clients" heading2="say about us." />
 
     <ContactCTA heading="Want to work" accent="with us?" source="About page" />
   </main>
@@ -102,5 +102,8 @@ const values = [
 <style>
   .story { max-width: 1160px; }
   .story p { max-width: 700px; margin: 0; color: #77758a; font-size: 15px; line-height: 1.8; }
-  figure { margin: 0; }
+  .story-real p + p { margin-top: 16px; }
+  .with-photo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
+  .member-link { display: inline-block; margin-top: 14px; }
+  @media (max-width: 900px) { .with-photo { grid-template-columns: 1fr; gap: 28px; } }
 </style>

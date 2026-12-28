@@ -1,6 +1,6 @@
 # SkyVox Digital
 
-Marketing site for SkyVox Digital, built with [Astro](https://astro.build) and served from a Cloudflare Worker. Static pages come from `./dist`; the Worker (`src/worker.ts`) handles only `/api/*` (contact form), `/admin*` (leads inbox, clients) and `/client*` (client area).
+Marketing site for SkyVox Digital, built with [Astro](https://astro.build) and served from a Cloudflare Worker. Static pages come from `./dist`; the Worker (`src/worker.ts`) handles only `/api/*` (contact form, content for builds), `/admin*` (leads inbox, clients, website editor) and `/client*` (client area).
 
 ## Pages
 
@@ -14,7 +14,8 @@ Marketing site for SkyVox Digital, built with [Astro](https://astro.build) and s
 | `/admin` | `src/server/admin.ts` (see `docs/admin-setup.md`) |
 | `/client` | `src/server/portal.ts` (see `docs/client-area.md`) |
 
-Site name, URL, email, social links and analytics switches live in `src/config/site.ts`.
+Text and photos are edited in **Admin → Website pages** and **Admin → Photos** (see `docs/site-content.md`). The originals are in `src/content/schema.ts` and `src/data/services.ts`.
+Site name, URL and analytics switches live in `src/config/site.ts`.
 Placeholder content still to replace is listed in `CONTENT-TODO.md`.
 The contact form is set up as described in `docs/contact-form.md`.
 

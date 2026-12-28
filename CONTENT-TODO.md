@@ -1,18 +1,22 @@
 # Content still needed
 
-Everything below shows on the site with an orange **PLACEHOLDER** label until it's replaced.
+These show on the site with an orange **PLACEHOLDER** label until they're filled in. The label
+goes away by itself. In **Admin → Website pages**, pages that need something say "to fill".
+A section can also be hidden until its content is ready.
 
-| What | Where it shows | Where to edit |
-| --- | --- | --- |
-| Team names, roles, short bios, photos | /about/ (Team) | `src/data/proof.ts` → `team` (photos go in `public/team/`) |
-| Agency story (when/why you started, where you're based, who you work with) | /about/ | `src/pages/about.astro` |
-| 2–3 client testimonials (quote, name, role, company) and permission to use them | Home, /about/ | `src/data/proof.ts` → `testimonials` |
-| Case studies (client, challenge, what you did, 2 result numbers) | /work/, each service page | `src/data/proof.ts` → `caseStudies` |
-| Pricing or "from" prices and typical timelines per service | Each service page | `src/data/services.ts` → `placeholderPricing` |
-| Social profile links (Instagram, LinkedIn, X) | Search results data, X cards | `src/config/site.ts` → `social` |
-| Analytics account (Cloudflare Web Analytics token, GA4 id or Plausible domain) | All pages | `src/config/site.ts` → `analytics` |
-| Final domain, if moving off workers.dev | Canonical links, sitemap, social previews | `src/config/site.ts` → `url` and `astro.config.mjs` → `site` |
+| What | Where to edit in Admin → Website pages |
+| --- | --- |
+| Team names, roles, short bios, photos | About → Team |
+| Agency story (when/why you started, where you're based, who you work with) | About → Your story |
+| 2–3 client testimonials, with permission to use them | On every page → Client testimonials |
+| Case studies (client, challenge, what you did, results) | Our work → Case studies |
+| Price and timeline for each service | Each service → Price and timeline |
 
-Service page copy in `src/data/services.ts` (intros, deliverables, FAQs) is a first draft. Please review it.
+No label, but still worth doing:
 
-When an item is done, remove its `<Placeholder>` wrapper (or set `placeholder: false` in the data).
+| What | Where |
+| --- | --- |
+| Social profile links | On every page → Contact details |
+| Review the service page texts, which are a first draft | Each service |
+| Analytics account (Cloudflare Web Analytics token, GA4 id or Plausible domain) | `src/config/site.ts` → `analytics` |
+| Final domain, if moving off workers.dev | `src/config/site.ts` → `url` and `astro.config.mjs` → `site` |

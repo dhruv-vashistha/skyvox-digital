@@ -1,6 +1,7 @@
 ---
 import ContactForm from "./ContactForm.astro";
-import { site } from "../config/site";
+import { everywhere } from "../content";
+const { contact, cta } = everywhere;
 type Props = {
   heading?: string;
   accent?: string;
@@ -13,7 +14,7 @@ type Props = {
 const {
   heading = "Let's make",
   accent = "something happen.",
-  text = "Have an idea, a business to grow or a challenge to solve? Tell us a little about it and we'll reply within one working day.",
+  text = cta.text,
   source = "Contact section",
   service,
 } = Astro.props;
@@ -23,14 +24,14 @@ const {
   <div class="contact-card">
     <div class="contact-decoration" aria-hidden="true">✳</div>
     <div class="contact-intro">
-      <span class="section-kicker">HAVE A PROJECT IN MIND?</span>
+      <span class="section-kicker">{cta.kicker}</span>
       <h2>{heading}<br /><span>{accent}</span></h2>
       <p>{text}</p>
       <p class="contact-alt">
-        Prefer email? <a href={`mailto:${site.email}`} data-track="email_click" data-track-label={source}>{site.email}</a>
+        Prefer email? <a href={`mailto:${contact.email}`} data-track="email_click" data-track-label={source}>{contact.email}</a>
       </p>
     </div>
     <ContactForm service={service} />
-    <div class="contact-foot"><span>SKYVOXDIGITAL</span><span>YOUR NEXT CHAPTER STARTS HERE.</span></div>
+    <div class="contact-foot"><span>SKYVOXDIGITAL</span><span>{cta.foot}</span></div>
   </div>
 </section>

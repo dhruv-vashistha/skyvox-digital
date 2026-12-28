@@ -1,6 +1,7 @@
 ---
-type Props = { kicker: string; title: string; accent?: string; text?: string; crumbs?: { href: string; label: string }[] };
-const { kicker, title, accent, text, crumbs = [] } = Astro.props;
+import Photo from "./Photo.astro";
+type Props = { kicker: string; title: string; accent?: string; text?: string; photo?: string; crumbs?: { href: string; label: string }[] };
+const { kicker, title, accent, text, photo, crumbs = [] } = Astro.props;
 ---
 
 <section class="page-hero container">
@@ -14,4 +15,5 @@ const { kicker, title, accent, text, crumbs = [] } = Astro.props;
   <h1>{title}{accent && <><br /><span class="gradient-text">{accent}</span></>}</h1>
   {text && <p>{text}</p>}
   <slot />
+  {photo && <Photo id={photo} class="page-photo" sizes="(max-width: 1208px) 100vw, 1160px" eager />}
 </section>
