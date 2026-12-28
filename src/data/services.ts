@@ -1,10 +1,8 @@
 /**
- * Service content used by the home page cards and the /services pages.
+ * The original service content. Edits made in Admin > Website go on top of it, so
+ * pages must read services from src/content/index.ts, not from here.
  *
- * Copy here is a first draft written from the original home page. Review it
- * and replace anything that doesn't match how SkyVoxDigital actually works.
- * Fields named `placeholder*` are shown on the site with a "Placeholder" label
- * until real content is added.
+ * `title` can't be edited in admin: the contact form and case studies refer to it.
  */
 export type Service = {
   slug: string;
@@ -20,8 +18,6 @@ export type Service = {
   idealFor: string[];
   deliverables: { title: string; description: string }[];
   faqs: { question: string; answer: string }[];
-  /** Shown as a placeholder until real pricing / timelines are confirmed. */
-  placeholderPricing: string;
 };
 
 export const services: Service[] = [
@@ -53,7 +49,6 @@ export const services: Service[] = [
       { question: "Can you work with our existing brand?", answer: "Yes. We can work within your current brand guidelines or help refresh them as part of the project." },
       { question: "Will the site work on phones?", answer: "Every site we build is designed mobile-first and tested on phones, tablets and desktops." },
     ],
-    placeholderPricing: "Typical timeline and starting price to be confirmed.",
   },
   {
     slug: "digital-marketing",
@@ -83,7 +78,6 @@ export const services: Service[] = [
       { question: "Which platforms do you cover?", answer: "We focus on the channels where your audience actually spends time, and we'll recommend which ones to prioritise." },
       { question: "Do you run paid ads?", answer: "Campaign work can include paid social and search ads, planned around a budget you're comfortable with." },
     ],
-    placeholderPricing: "Monthly retainer and campaign pricing to be confirmed.",
   },
   {
     slug: "seo-growth",
@@ -113,7 +107,6 @@ export const services: Service[] = [
       { question: "How long does SEO take?", answer: "Technical fixes can help quickly, while content-led growth usually builds over several months." },
       { question: "Do you guarantee rankings?", answer: "No one can honestly guarantee rankings. We focus on the work that moves the numbers and report on it openly." },
     ],
-    placeholderPricing: "Audit price and monthly SEO pricing to be confirmed.",
   },
   {
     slug: "automation",
@@ -143,8 +136,5 @@ export const services: Service[] = [
       { question: "Do we need to change our tools?", answer: "Usually not. We start with the tools you already use and connect them." },
       { question: "Is our data safe?", answer: "We design automations with access kept to what each step needs, and we document what connects to what." },
     ],
-    placeholderPricing: "Project pricing to be confirmed.",
   },
 ];
-
-export const getService = (slug: string) => services.find((s) => s.slug === slug);

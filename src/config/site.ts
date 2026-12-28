@@ -20,11 +20,11 @@ export const site = {
   // Default social preview image (1200x630), served from /public.
   ogImage: "/og-image.png",
   locale: "en_GB",
-  // Social profiles. Leave empty until real ones exist; empty entries are skipped.
+  // Email, WhatsApp and social links are the originals: Admin > Website > On every page overrides them.
   social: {
     instagram: "",
     linkedin: "",
-    x: "", // used for twitter:site, e.g. "@skyvoxdigital"
+    x: "",
   },
 };
 

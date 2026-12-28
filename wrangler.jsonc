@@ -18,6 +18,8 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Website photos added in /admin/photos (docs/site-content.md).
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "84d304039f044edc9995a34fb8ada0a8" }],
   "vars": {
     // Where new-lead notifications go, and the address they come from.
     // LEAD_NOTIFY_FROM must be on a domain onboarded to Cloudflare Email Sending.

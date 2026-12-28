@@ -1,9 +1,11 @@
 // Internal admin area: /admin (leads inbox UI) and /api/admin/* (JSON API).
 // Every route except the login page needs a signed-in session (see session.ts).
-// Clients and their lead schedules live in admin-clients.ts.
+// Clients and their lead schedules live in admin-clients.ts, website text and photos in site-content.ts.
 
 import { adminPage, loginPage } from "./admin-page";
 import { handleAdminClients } from "./admin-clients";
+import { handleAdminSite, type SiteEnv } from "./site-content";
+import { photosPage, websitePage } from "./admin-site-page";
 import { clientsPage, schedulesPage } from "./admin-clients-page";
 import { html, json, redirect } from "./http";
 import {
@@ -16,8 +18,7 @@ import {
 } from "./session";
 
 /** What /admin needs from the Worker env. The shared Env in env.ts satisfies this. */
-export interface AdminEnv extends SessionEnv {
-  DB?: D1Database;
+export interface AdminEnv extends SessionEnv, SiteEnv {
   /** Set to "true" in .dev.vars only, to skip the login on localhost. */
   ADMIN_DEV_BYPASS?: string;
 }
@@ -78,13 +79,18 @@ export async function handleAdmin(request: Request, env: AdminEnv): Promise<Resp
   if (path === "/admin/clients" && request.method === "GET") return html(clientsPage(user.email));
   if (path === "/admin/schedules" && request.method === "GET") return html(schedulesPage(user.email));
 
+  if (path === "/admin/website" && request.method === "GET") return html(websitePage(user.email));
+  if (path === "/admin/photos" && request.method === "GET") return html(photosPage(user.email));
+
   if (!path.startsWith("/api/admin/")) return json({ error: "Not found" }, 404);
 
   // Writes must come from the admin page itself.
   if (request.method !== "GET") {
     if (!sameOrigin) return json({ error: "Bad origin" }, 403);
-    if (!request.headers.get("Content-Type")?.includes("application/json")) {
-      return json({ error: "Expected JSON" }, 415);
+    // Photos arrive as form data. Everything else is JSON.
+    const type = path === "/api/admin/photos" ? "multipart/form-data" : "application/json";
+    if (!request.headers.get("Content-Type")?.includes(type)) {
+      return json({ error: `Expected ${type}` }, 415);
     }
   }
 
@@ -101,6 +107,9 @@ export async function handleAdmin(request: Request, env: AdminEnv): Promise<Resp
 
   const clientsResponse = await handleAdminClients(request, env.DB, path);
   if (clientsResponse) return clientsResponse;
+
+  const siteResponse = await handleAdminSite(request, env, path);
+  if (siteResponse) return siteResponse;
 
   return json({ error: "Not found" }, 404);
 }

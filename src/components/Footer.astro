@@ -1,6 +1,11 @@
 ---
-import { services } from "../data/services";
-import { site } from "../config/site";
+import { everywhere, services } from "../content";
+const { contact, footer, testimonials } = everywhere;
+const social = [
+  { href: contact.instagram, label: "Instagram" },
+  { href: contact.linkedin, label: "LinkedIn" },
+  { href: contact.x, label: "X" },
+].filter((s) => s.href);
 ---
 
 <footer class="site-footer">
@@ -10,7 +15,7 @@ import { site } from "../config/site";
         <span class="brand-mark">S<span>.</span></span>
         <span>skyvox<span class="brand-light">digital</span></span>
       </a>
-      <p class="footer-tag">Creative thinking. Digital possibilities.</p>
+      <p class="footer-tag">{footer.tagline}</p>
     </div>
     <nav aria-label="Services">
       <span class="footer-title">SERVICES</span>
@@ -20,12 +25,13 @@ import { site } from "../config/site";
       <span class="footer-title">COMPANY</span>
       <a href="/about/">About &amp; team</a>
       <a href="/work/">Case studies</a>
-      <a href="/about/#testimonials">Testimonials</a>
+      {!testimonials.hidden && <a href="/about/#testimonials">Testimonials</a>}
       <a href="/client">Client login</a>
     </nav>
     <div>
       <span class="footer-title">CONTACT</span>
-      <a href={`mailto:${site.email}`} data-track="email_click" data-track-label="Footer email">{site.email}</a>
+      <a href={`mailto:${contact.email}`} data-track="email_click" data-track-label="Footer email">{contact.email}</a>
+      {social.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
     </div>
   </div>
   <div class="footer container">

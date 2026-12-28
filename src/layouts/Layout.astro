@@ -3,6 +3,7 @@ import "../styles/shared.css";
 import Analytics from "../components/Analytics.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import { site } from "../config/site";
+import { everywhere } from "../content";
 
 type Props = {
   title?: string;
@@ -29,7 +30,9 @@ const {
 const base = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, base).href;
 const imageUrl = new URL(image, base).href;
-const sameAs = Object.values(site.social).filter((v) => v.startsWith("http"));
+const { contact } = everywhere;
+const sameAs = [contact.instagram, contact.linkedin, contact.x].filter(Boolean);
+const xHandle = contact.x.match(/^https:\/\/(?:www\.)?(?:x|twitter)\.com\/(\w+)/)?.[1];
 
 const jsonLd = [
   {
@@ -37,7 +40,7 @@ const jsonLd = [
     "@type": "ProfessionalService",
     name: site.name,
     url: new URL("/", base).href,
-    email: site.email,
+    email: contact.email,
     description: site.description,
     image: imageUrl,
     ...(sameAs.length ? { sameAs } : {}),
@@ -71,12 +74,12 @@ const jsonLd = [
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}: ${description}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    {site.social.x && <meta name="twitter:site" content={site.social.x} />}
+    {xHandle && <meta name="twitter:site" content={`@${xHandle}`} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

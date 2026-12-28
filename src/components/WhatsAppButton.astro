@@ -1,6 +1,6 @@
 ---
-import { site } from "../config/site";
-const { number, message } = site.whatsapp;
+import { everywhere } from "../content";
+const { whatsapp: number, whatsappMessage: message } = everywhere.contact;
 const href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 ---
 

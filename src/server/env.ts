@@ -2,6 +2,8 @@
 export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  /** Website photos added in /admin/photos. */
+  PHOTOS: KVNamespace;
   /** Cloudflare Email Sending binding. Optional until the domain is onboarded. */
   EMAIL?: SendEmail;
   LEAD_NOTIFY_TO?: string;
@@ -11,6 +13,8 @@ export interface Env {
   LEAD_WEBHOOK_SECRET?: string;
   /** Secret: `npx wrangler secret put TURNSTILE_SECRET_KEY`. */
   TURNSTILE_SECRET_KEY?: string;
+  /** Secret: deploy hook that rebuilds the site on Publish (see docs/site-content.md). */
+  DEPLOY_HOOK_URL?: string;
   /** Secrets for the /admin login (see docs/admin-setup.md). /admin stays locked until both are set. */
   ADMIN_EMAIL?: string;
   ADMIN_PASSWORD?: string;
