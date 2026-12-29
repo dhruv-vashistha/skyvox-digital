@@ -68,9 +68,10 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       </div>
 
       <div class="form-done" tabindex="-1" data-form-done hidden>
-        <span class="tick" aria-hidden="true">✓</span>
-        <h3>Welcome to SkyVox. Let's build something great together.</h3>
-        <p>Thank you for reaching out. From this moment, your business has a team behind it. We'll message you on WhatsApp in about 1 hour to plan your free consultation, and we look forward to a great future together.</p>
+        <span class="party" aria-hidden="true" data-party>🎉</span>
+        <h3>Thanks for contacting us!</h3>
+        <p class="future">Here's to a great future together.</p>
+        <p>We'll WhatsApp you in about 1 hour.</p>
       </div>
     </form>
   </dialog>
@@ -201,6 +202,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
           form.classList.add("sent");
           done.hidden = false;
           done.focus({ preventScroll: true });
+          celebrate();
           return;
         }
         const fields = data.fields ?? {};
@@ -238,6 +240,28 @@ const { service: preselect = "" } = Astro.props as { service?: string };
         next();
       }),
     );
+
+    /** A short burst of confetti from the emoji. Plain elements moved by CSS, so there is nothing extra to load. */
+    const celebrate = () => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const from = find("[data-party]").getBoundingClientRect();
+      const burst = document.createElement("div");
+      burst.className = "confetti";
+      burst.setAttribute("aria-hidden", "true");
+      burst.style.left = `${from.left + from.width / 2}px`;
+      burst.style.top = `${from.top + from.height / 2}px`;
+      const colours = ["#a93a75", "#ff9a66", "#ffc06e", "#7a3fb0", "#1f9aa8"];
+      const reach = Math.min(innerWidth * 0.45, 340);
+      for (let i = 0; i < 44; i++) {
+        const piece = document.createElement("i");
+        const angle = Math.random() * Math.PI * 2;
+        const distance = reach * (0.35 + Math.random() * 0.65);
+        piece.style.cssText = `--x:${Math.cos(angle) * distance}px;--y:${Math.sin(angle) * distance * 0.7 - 60}px;--turn:${Math.random() * 900 - 450}deg;background:${colours[i % colours.length]};animation-delay:${Math.random() * 0.12}s`;
+        burst.append(piece);
+      }
+      dialog.append(burst);
+      setTimeout(() => burst.remove(), 2200);
+    };
 
     // ---------- Pop-up ----------
     const startAgain = () => {
@@ -335,9 +359,18 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   .form-done { align-self: center; padding-bottom: 30px; text-align: center; outline: none; }
   .form-done h3 { margin: 18px 0 8px; font-size: 28px; line-height: 1.15; letter-spacing: -.5px; text-wrap: balance; }
   .form-done p { max-width: 400px; margin: 0 auto; color: #5f4a6e; font-size: 17px; line-height: 1.5; }
-  .tick { display: inline-grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #2f7a3c; color: white; font-size: 34px; animation: pop .35s ease-out; }
+  .form-done .future { margin-bottom: 14px; color: #2a1246; font-size: 20px; font-weight: 600; }
+  .party { display: inline-block; font-size: 76px; line-height: 1; animation: party .7s cubic-bezier(.2, 1.4, .4, 1); }
+  :global(.confetti) { position: fixed; z-index: 5; pointer-events: none; }
+  :global(.confetti i) { position: absolute; width: 9px; height: 14px; border-radius: 2px; opacity: 0; animation: confetti 1.8s cubic-bezier(.15, .8, .4, 1); }
 
   @keyframes step-in { from { opacity: 0; transform: translateX(24px); } }
+  @keyframes party { from { opacity: 0; transform: scale(.2) rotate(-35deg); } }
+  @keyframes confetti {
+    0% { opacity: 1; transform: none; }
+    55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--turn)); }
+    100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 170px)) rotate(calc(var(--turn) * 1.6)); }
+  }
   @keyframes pop { from { opacity: 0; transform: scale(.94); } }
 
   @media (max-width: 640px) {
