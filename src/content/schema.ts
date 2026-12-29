@@ -155,7 +155,7 @@ const home = {
     heading: text("Heading", "A new agency,"),
     highlight: text("Heading, coloured words", "run by two partners"),
     text: longText("Text", "We are new, and we would rather show you than promise you. You talk directly to the people doing the work."),
-    text2: longText("Text, second paragraph", "We never promise a number of leads. We promise the work, and a clear report of the enquiries it brings."),
+    text2: longText("Text, second paragraph", "That is why everyone starts with a free check: you see how we work before you pay for anything."),
     photo: photo("Photo", "Replaces the artwork beside the text. A photo of both partners works best."),
     hidden: hide,
   }),
