@@ -5,6 +5,7 @@ import { LEAD_FIELDS, leadFieldError } from "../lib/lead-fields";
 const SOURCE = "website-contact-form";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
+/** What is saved. The form asks for no personal name, email or budget; older enquiries have them. */
 type Lead = {
   name: string;
   email: string;
@@ -25,31 +26,34 @@ function field(form: FormData, key: string): string {
 
 /** Validates the submitted form. Returns the cleaned lead or field-level errors. */
 export function parseLead(form: FormData): { lead: Lead } | { errors: Record<string, string> } {
-  const name = field(form, "name");
-  const email = field(form, "email");
-  const phone = field(form, "phone");
-  const company = field(form, "company");
-  const service = field(form, "service");
-  const budget = field(form, "budget");
-  const message = field(form, "message");
   const errors: Record<string, string> = {};
   for (const key of LEAD_FIELDS) {
     const error = leadFieldError(key, field(form, key));
     if (error) errors[key] = error;
   }
-
   if (Object.keys(errors).length) return { errors };
+
+  const phone = field(form, "phone");
   return {
     lead: {
-      name,
-      email,
-      company: company || null,
-      service: service || null,
-      budget: budget || null,
-      // Kept in the message so the inbox, the sheet and the alert email all show it.
-      message: phone ? `WhatsApp: ${phone}\n\n${message}` : message,
+      // The inbox, the sheet and the alerts all title an enquiry by its name.
+      name: field(form, "company"),
+      email: "",
+      company: null,
+      service: field(form, "service"),
+      budget: null,
+      // Kept in the message so the inbox, the sheet and the alert email all show them.
+      message: [`WhatsApp: ${phone}`, `Location: ${field(form, "location").replace(/\s+/g, " ")}`, `Reply: ${whatsappChat(phone)}`].join("\n"),
     },
   };
+}
+
+/** Link that opens a WhatsApp chat. A number without a country code is taken as Indian. */
+function whatsappChat(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (phone.startsWith("+")) return `https://wa.me/${digits}`;
+  const local = digits.replace(/^0+/, "");
+  return `https://wa.me/${local.length === 10 ? "91" : ""}${local}`;
 }
 
 async function verifyTurnstile(token: string, secret: string, ip: string | null): Promise<boolean> {
@@ -78,11 +82,8 @@ async function notifyAgency(env: Env, lead: Lead, id: number | null): Promise<vo
   if (!env.EMAIL || !env.LEAD_NOTIFY_TO || !env.LEAD_NOTIFY_FROM) return;
 
   const rows: [string, string | null][] = [
-    ["Name", lead.name],
-    ["Email", lead.email],
-    ["Company", lead.company],
+    ["Business", lead.name],
     ["Service", lead.service],
-    ["Budget", lead.budget],
   ];
   const text = [
     `New enquiry from the website${id ? ` (lead #${id})` : ""}`,
@@ -106,7 +107,6 @@ async function notifyAgency(env: Env, lead: Lead, id: number | null): Promise<vo
   await env.EMAIL.send({
     from: { email: env.LEAD_NOTIFY_FROM, name: "Skyvox Digital website" },
     to: env.LEAD_NOTIFY_TO,
-    replyTo: { email: lead.email, name: lead.name },
     subject: `New enquiry: ${lead.name}${lead.service ? ` – ${lead.service}` : ""}`,
     text,
     html,
@@ -143,7 +143,7 @@ export async function handleContact(request: Request, env: Env, ctx?: ExecutionC
 
   if (!env.TURNSTILE_SECRET_KEY) {
     console.error("TURNSTILE_SECRET_KEY is not set; rejecting contact form submission.");
-    return json({ ok: false, error: "The form isn't available right now. Please email us instead." }, 503);
+    return json({ ok: false, error: "The form isn't available right now. Please message us on WhatsApp instead." }, 503);
   }
 
   const token = field(form, "cf-turnstile-response");
@@ -166,7 +166,7 @@ export async function handleContact(request: Request, env: Env, ctx?: ExecutionC
     id = row?.id ?? null;
   } catch (err) {
     console.error("Failed to save lead", err);
-    return json({ ok: false, error: "Something went wrong saving your message. Please email us instead." }, 500);
+    return json({ ok: false, error: "Something went wrong saving your message. Please message us on WhatsApp instead." }, 500);
   }
 
   // The lead is safely stored; a failed alert must not fail the request.

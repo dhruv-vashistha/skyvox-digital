@@ -28,8 +28,8 @@ const everywhere = {
     "Contact box",
     {
       kicker: text("Small heading", "Have something in mind?"),
-      text: longText("Text", "Have an idea, a business to grow or a challenge to solve? Tell us a little about it and we'll reply within one working day."),
-      foot: text("Bottom line", "We reply within one working day"),
+      text: longText("Text", "Have an idea, a business to grow or a challenge to solve? Answer four quick questions and we'll get back to you in around 1 hour."),
+      foot: text("Bottom line", "We reply in around 1 hour"),
     },
     { hint: "The dark box with the enquiry form at the end of every page." },
   ),
@@ -52,7 +52,7 @@ const home = {
   hero: section("Top of the page", {
     headline: text("Headline", "Marketing for businesses known for quality."),
     text: longText("Text", "Websites, videos and Google presence for studios, clinics, property firms and high-end home services."),
-    button: text("Button", "Get a free check"),
+    button: text("Button", "Book a free consultation"),
     whatsappButton: text("WhatsApp button", "WhatsApp us"),
     photo: photo("Photo", "Replaces the street picture. A wide photo works best."),
   }),
@@ -96,9 +96,9 @@ const home = {
   process: section("How it works", {
     heading: text("Heading", "How it works."),
     heading2: text("Heading, second line", "Four simple steps."),
-    text: longText("Text", "Start with a free check. You decide after you have seen it."),
+    text: longText("Text", "Start with a free consultation. You decide after we have talked."),
     steps: list("Steps", "step", "title", { title: text("Name"), description: longText("Text", "", { max: 300 }) }, [
-      { title: "Free check", description: "We send a short recording of the first thing we would fix online." },
+      { title: "Free consultation", description: "We talk about your business and the first thing we would fix online." },
       { title: "Plan", description: "We agree what to build, the price and the dates in writing." },
       { title: "Build", description: "Your page, Google profile and enquiry sheet are set up in 4 weeks." },
       { title: "Monthly report", description: "One page showing the enquiries that came in, good or bad." },
@@ -156,7 +156,7 @@ const home = {
     heading: text("Heading", "A new agency,"),
     highlight: text("Heading, coloured words", "run by two partners"),
     text: longText("Text", "We are new, and we would rather show you than promise you. You talk directly to the people doing the work."),
-    text2: longText("Text, second paragraph", "That is why everyone starts with a free check: you see how we work before you pay for anything."),
+    text2: longText("Text, second paragraph", "That is why everyone starts with a free consultation: you see how we work before you pay for anything."),
     photo: photo("Photo", "Replaces the partner cards beside the text."),
     hidden: hide,
   }),
@@ -177,14 +177,14 @@ const home = {
       { question: "How soon will I show up on Google?", answer: "Fixes to your Google profile and page can help quickly. Local SEO usually builds over several months, which is why it is part of the monthly work." },
       { question: "Can I take only one service?", answer: "Yes. Websites, marketing, SEO and automation are each available on their own. Tell us what you need in the form." },
       { question: "What do you need from me?", answer: "Your services and prices, photos of your own work, the areas you cover, and access to your Google Business Profile if you have one." },
-      { question: "What is the free check?", answer: "We look at how customers find and contact you online, then send a short recording of the first thing we would fix. It's free, and there is no obligation." },
+      { question: "What is the free consultation?", answer: "We look at how customers find and contact you online, then talk you through the first thing we would fix. It's free, and there is no obligation." },
     ]),
     hidden: hide,
   }),
   contact: section("Contact box on this page", {
     heading: text("Heading", "Get your"),
-    accent: text("Heading, coloured line", "free check."),
-    text: longText("Text", "Tell us your business name, city and WhatsApp number. We'll send a short recording of the first thing we would fix. We reply within one working day."),
+    accent: text("Heading, coloured line", "free consultation."),
+    text: longText("Text", "Tell us what you need, your business name, location and WhatsApp number. We'll get back to you in around 1 hour."),
   }),
   seo: seo(site.title, site.description),
 };

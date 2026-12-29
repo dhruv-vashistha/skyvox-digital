@@ -3,7 +3,7 @@
  * The enquiry form, asked one question at a time. It sits in the contact section, and any link to
  * #contact opens the same form as a pop-up. Without JavaScript every question shows at once.
  */
-import { SERVICES, BUDGETS } from "../lib/lead-options";
+import { SERVICES } from "../lib/lead-options";
 
 // Turnstile site keys are public. Production uses the "skyvox-digital contact form" widget
 // (allowed on skyvox-digital.dvas7337.workers.dev and skyvoxdigital.com); `astro dev` uses
@@ -17,7 +17,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
 ---
 
 <div class="form-slot">
-  <dialog class="form-dialog" open aria-label="Send an enquiry" data-form-dialog>
+  <dialog class="form-dialog" open aria-label="Book a free consultation" data-form-dialog>
     <form class="contact-form" action="/api/contact" method="post" novalidate data-contact-form>
       <div class="form-top">
         <button class="form-back" type="button" data-form-back hidden>← Back</button>
@@ -29,8 +29,8 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       {preselect ? (
         <input type="hidden" name="service" value={preselect} />
       ) : (
-        <fieldset class="step current" data-step="service" data-optional>
-          <legend>What do you need help with?</legend>
+        <fieldset class="step current" data-step="service">
+          <legend>What do you need?</legend>
           <div class="choices">
             {SERVICES.map((s) => <label class="choice"><input type="radio" name="service" value={s} /><span>{s}</span></label>)}
           </div>
@@ -38,42 +38,22 @@ const { service: preselect = "" } = Astro.props as { service?: string };
         </fieldset>
       )}
 
-      <div class:list={["step", { current: preselect }]} data-step="name">
-        <label for="lead-name">What's your name?</label>
-        <input id="lead-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="Your name" required maxlength="120" />
-        <small class="field-error" role="alert" data-error-for="name"></small>
-      </div>
-
-      <div class="step" data-step="email">
-        <label for="lead-email"><span data-hello></span>What's your email?</label>
-        <input id="lead-email" name="email" type="email" autocomplete="email" enterkeyhint="next" placeholder="you@business.com" required maxlength="254" />
-        <small class="field-error" role="alert" data-error-for="email"></small>
-      </div>
-
-      <div class="step" data-step="phone" data-optional>
-        <label for="lead-phone">And your WhatsApp number?</label>
-        <input id="lead-phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="+91" maxlength="25" />
-        <small class="field-error" role="alert" data-error-for="phone"></small>
-      </div>
-
-      <div class="step" data-step="company" data-optional>
-        <label for="lead-company">What's your business called?</label>
-        <input id="lead-company" name="company" type="text" autocomplete="organization" enterkeyhint="next" placeholder="Business name" maxlength="160" />
+      <div class:list={["step", { current: preselect }]} data-step="company">
+        <label for="lead-company">What's your business name?</label>
+        <input id="lead-company" name="company" type="text" autocomplete="organization" enterkeyhint="next" placeholder="Business name" required maxlength="160" />
         <small class="field-error" role="alert" data-error-for="company"></small>
       </div>
 
-      <fieldset class="step" data-step="budget" data-optional>
-        <legend>What budget do you have in mind?</legend>
-        <div class="choices">
-          {BUDGETS.map((b) => <label class="choice"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}
-        </div>
-        <small class="field-error" role="alert" data-error-for="budget"></small>
-      </fieldset>
+      <div class="step" data-step="location">
+        <label for="lead-location">Where is your business?</label>
+        <input id="lead-location" name="location" type="text" autocomplete="address-level2" enterkeyhint="next" placeholder="City or area" required maxlength="160" />
+        <small class="field-error" role="alert" data-error-for="location"></small>
+      </div>
 
-      <div class="step" data-step="message">
-        <label for="lead-message">Last one: which city are you in, and what do you want more of?</label>
-        <textarea id="lead-message" name="message" rows="3" placeholder="Delhi, more bookings for my clinic" required minlength="10" maxlength="5000"></textarea>
-        <small class="field-error" role="alert" data-error-for="message"></small>
+      <div class="step" data-step="phone">
+        <label for="lead-phone">What's your WhatsApp number?</label>
+        <input id="lead-phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="send" placeholder="98765 43210" required maxlength="25" />
+        <small class="field-error" role="alert" data-error-for="phone"></small>
         <div class="human-check" data-turnstile={siteKey}></div>
       </div>
 
@@ -83,14 +63,14 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       </label>
 
       <div class="form-actions">
-        <button class="form-submit" type="submit"><b data-form-next>Send enquiry</b> <span aria-hidden="true">→</span></button>
+        <button class="form-submit" type="submit"><b data-form-next>Send</b> <span aria-hidden="true">→</span></button>
         <p class="form-status" role="status" aria-live="polite" data-form-status></p>
       </div>
 
       <div class="form-done" tabindex="-1" data-form-done hidden>
         <span class="tick" aria-hidden="true">✓</span>
-        <h3>Thanks<span data-thanks></span>!</h3>
-        <p>We've got your message and will reply within one working day.</p>
+        <h3>Welcome to SkyVox. Let's build something great together.</h3>
+        <p>Thank you for reaching out. From this moment, your business has a team behind it. We'll message you on WhatsApp in about 1 hour to plan your free consultation, and we look forward to a great future together.</p>
       </div>
     </form>
   </dialog>
@@ -117,7 +97,6 @@ const { service: preselect = "" } = Astro.props as { service?: string };
 
     const fieldOf = (step: HTMLElement) => step.dataset.step as LeadField;
     const answer = (name: string) => String(new FormData(form).get(name) ?? "").trim();
-    const firstName = () => answer("name").split(/\s+/)[0].slice(0, 30);
 
     const showStatus = (text: string, kind: "error" | "" = "") => {
       status.textContent = text;
@@ -133,15 +112,9 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       });
     };
 
-    const updateButton = () => {
-      const step = steps[current];
-      const last = current === steps.length - 1;
-      find("[data-form-next]").textContent = last ? "Send enquiry" : "optional" in step.dataset && !answer(fieldOf(step)) ? "Skip" : "Next";
-    };
-
     const focusStep = () => {
       const step = steps[current];
-      const field = step.querySelector<HTMLElement>("input:checked") ?? step.querySelector<HTMLElement>("input, textarea");
+      const field = step.querySelector<HTMLElement>("input:checked") ?? step.querySelector<HTMLElement>("input");
       field?.focus({ preventScroll: !dialog.matches(":modal") });
     };
 
@@ -151,9 +124,8 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       back.hidden = index === 0;
       find("[data-form-count]").textContent = `${index + 1} of ${steps.length}`;
       find("[data-form-bar]").style.transform = `scaleX(${(index + 1) / steps.length})`;
-      find("[data-hello]").textContent = firstName() ? `Nice to meet you, ${firstName()}. ` : "";
       showStatus("");
-      updateButton();
+      find("[data-form-next]").textContent = index === steps.length - 1 ? "Send" : "Next";
       if (index === steps.length - 1) renderCheck();
       if (focus) focusStep();
     };
@@ -169,7 +141,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       if (!sendWhenChecked) return;
       sendWhenChecked = false;
       button.disabled = false;
-      showStatus("The security check didn't load. Please try again, or message us on WhatsApp or email.", "error");
+      showStatus("The security check didn't load. Please try again, or message us on WhatsApp.", "error");
     };
 
     const loadCheck = () => {
@@ -207,7 +179,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       setError(name, error);
       if (error) return focusStep();
       if (current < steps.length - 1) return show(current + 1);
-      // The check usually finishes while the last answer is typed. If not, send as soon as it does.
+      // The check usually finishes while the last answers are typed. If not, send as soon as it does.
       button.disabled = true;
       if (token) return void send();
       sendWhenChecked = true;
@@ -225,7 +197,6 @@ const { service: preselect = "" } = Astro.props as { service?: string };
         const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> };
         if (res.ok && data.ok) {
           page.skyvoxTrack?.("lead_submitted", { service: answer("service"), page: location.pathname });
-          find("[data-thanks]").textContent = firstName() ? `, ${firstName()}` : "";
           form.reset();
           form.classList.add("sent");
           done.hidden = false;
@@ -236,7 +207,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
         const wrong = steps.findIndex((step) => fields[fieldOf(step)]);
         if (wrong >= 0) show(wrong);
         for (const [name, message] of Object.entries(fields)) setError(name, message);
-        showStatus(wrong >= 0 ? "" : (data.error ?? "Something went wrong. Please try again or email us."), "error");
+        showStatus(wrong >= 0 ? "" : (data.error ?? "Something went wrong. Please try again or message us on WhatsApp."), "error");
       } catch {
         showStatus("We couldn't reach the server. Please check your connection and try again.", "error");
       } finally {
@@ -257,10 +228,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       show(current - 1);
     });
     form.addEventListener("focusin", loadCheck, { once: true });
-    form.addEventListener("input", (event) => {
-      setError((event.target as HTMLInputElement).name, "");
-      updateButton();
-    });
+    form.addEventListener("input", (event) => setError((event.target as HTMLInputElement).name, ""));
     // Tapping a choice answers and moves on. Arrow keys only move the selection; Enter confirms it.
     form.querySelectorAll<HTMLElement>(".choice").forEach((choice) =>
       choice.addEventListener("click", (event) => {
@@ -270,9 +238,6 @@ const { service: preselect = "" } = Astro.props as { service?: string };
         next();
       }),
     );
-    find<HTMLTextAreaElement>("textarea").addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) form.requestSubmit();
-    });
 
     // ---------- Pop-up ----------
     const startAgain = () => {
@@ -338,11 +303,10 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   }
   .stepped .step.current { animation: step-in .25s ease-out; }
 
-  input, textarea { width: 100%; padding: 15px 16px; border: 2px solid #e8cdb9; border-radius: 14px; background: #fff5ec; color: #2a1246; font: inherit; font-size: 18px; }
-  input::placeholder, textarea::placeholder { color: #846f90; }
-  textarea { resize: vertical; min-height: 100px; }
-  input:focus, textarea:focus { outline: 3px solid #a93a7540; border-color: #a93a75; }
-  input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #c93550; }
+  input { width: 100%; padding: 15px 16px; border: 2px solid #e8cdb9; border-radius: 14px; background: #fff5ec; color: #2a1246; font: inherit; font-size: 18px; }
+  input::placeholder { color: #846f90; }
+  input:focus { outline: 3px solid #a93a7540; border-color: #a93a75; }
+  input[aria-invalid="true"] { border-color: #c93550; }
 
   .choices { display: flex; flex-wrap: wrap; gap: 10px; }
   .choice { position: relative; cursor: pointer; }
@@ -369,8 +333,8 @@ const { service: preselect = "" } = Astro.props as { service?: string };
 
   .sent .step, .sent .form-actions, .sent .form-back, .sent .form-count, .sent .form-bar { display: none !important; }
   .form-done { align-self: center; padding-bottom: 30px; text-align: center; outline: none; }
-  .form-done h3 { margin: 18px 0 8px; font-size: 30px; letter-spacing: -.5px; }
-  .form-done p { max-width: 320px; margin: 0 auto; color: #5f4a6e; font-size: 17px; line-height: 1.5; }
+  .form-done h3 { margin: 18px 0 8px; font-size: 28px; line-height: 1.15; letter-spacing: -.5px; text-wrap: balance; }
+  .form-done p { max-width: 400px; margin: 0 auto; color: #5f4a6e; font-size: 17px; line-height: 1.5; }
   .tick { display: inline-grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #2f7a3c; color: white; font-size: 34px; animation: pop .35s ease-out; }
 
   @keyframes step-in { from { opacity: 0; transform: translateX(24px); } }
