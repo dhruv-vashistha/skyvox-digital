@@ -1,0 +1,127 @@
+---
+// The home page picture: a street of premium local businesses at dusk, with enquiries coming in.
+// Drawn wider than most screens and centred, so phones see the middle shops.
+// Everything is drawn in the page itself, so there is no image to download. The movement is
+// CSS only, and stops while the street is off screen or when someone prefers less motion.
+import { shops } from "../lib/shops";
+const W = 280;
+const far = Array.from({ length: 37 }, (_, i) => ({ x: i * 68, h: 90 + ((i * 67) % 120), i }));
+const enquiries = [
+  { shop: 2, y: 226, w: 226, text: "Living room redesign" },
+  { shop: 3, y: 196, w: 206, text: "Site visit, Sunday" },
+  { shop: 4, y: 226, w: 214, text: "Check-up, 5:30 pm" },
+  { shop: 5, y: 196, w: 214, text: "Bridal make-up trial" },
+  { shop: 6, y: 226, w: 224, text: "Deep clean, Saturday" },
+];
+---
+
+<div class="street" role="img" aria-label="Illustration: a street of businesses in the evening, from interiors and properties to a dental clinic, a salon and home cleaning, each getting new enquiries">
+  <svg viewBox="0 150 2520 550" aria-hidden="true">
+    <circle cx="1570" cy="330" r="92" fill="#ffd79a" />
+    {far.map(({ x, h, i }) => (
+      <g>
+        <rect x={x - 5} y={430 - h} width="70" height={h + 180} fill="#7a2f73" />
+        {[0, 1, 2].map((k) => <rect x={x + 8 + k * 16} y={446 - h} width="8" height="12" fill="#ffc98a" opacity={(i + k) % 3 ? 0.75 : 0.15} />)}
+      </g>
+    ))}
+    {shops.map((s, i) => {
+      const up = i % 2 ? 60 : 95;
+      return (
+        <g transform={`translate(${i * W + 5} 0)`}>
+          <rect y={330 - up} width="270" height={300 + up} fill="#3a1a5c" />
+          <rect x="230" y={330 - up} width="40" height={300 + up} fill="#2a1246" />
+          <rect x="-6" y={322 - up} width="282" height="12" fill="#55287a" />
+          {[24, 106, 188].map((x, k) => (
+            <>
+              <rect x={x} y={352 - up} width="54" height={up - 34} rx="3" fill={(i + k) % 3 ? "#ffcf85" : "#5a2f80"} />
+              <path d={`M${x + 27} ${352 - up}v${up - 34}`} stroke="#3a1a5c" stroke-width="4" />
+            </>
+          ))}
+          <rect x="12" y="414" width="178" height="146" fill="#fff5ec" />
+          <svg x="12" y="414" width="178" height="146" viewBox="0 0 184 124" preserveAspectRatio="xMidYMax slice" set:html={s.inside} />
+          <path d="M12 414h178v24H12z" fill="#1b1444" opacity=".16" />
+          <rect x="12" y="414" width="178" height="146" fill="none" stroke="#2a1246" stroke-width="5" />
+          <rect x="200" y="414" width="58" height="190" fill="#ffbf73" />
+          <path d="M200 414h58v190z" fill="#fff" opacity=".22" />
+          <circle cx="248" cy="515" r="4" fill="#3a1a5c" />
+          <rect class="lights" x="9" y="411" width="252" height="193" fill="#1b1036" style={`animation-delay: ${(0.3 + ((i * 4) % 9) * 0.16).toFixed(2)}s`} />
+          <rect x="6" y="336" width="258" height="50" rx="5" fill={s.color} />
+          <text x="135" y="370" font-family="Outfit, sans-serif" font-weight="700" font-size="25" text-anchor="middle" fill="#fff" set:html={s.sign} />
+          <path d="M0 386h270l12 34H-12z" fill={s.color} />
+          <path d="M0 386h270l12 34H-12z" fill="#1b1444" opacity=".22" />
+          {[1, 3, 5].map((k) => <path d={`M${k * 38.6} 386h38.6l${(k - 2.5) * 1.7 + 1.7} 34h-42z`} fill="#fff" opacity=".16" />)}
+          <rect y="560" width="194" height="44" fill="#2a1246" />
+        </g>
+      );
+    })}
+    <rect y="604" width="2520" height="100" fill="#1b1444" />
+    <rect y="604" width="2520" height="12" fill="#55287a" />
+    {shops.map((_, i) => <path d={`M${i * W + 17} 616h176l40 84H${i * W - 26}z`} fill="#ffe3b0" opacity=".14" />)}
+  </svg>
+  <svg class="rider" viewBox="0 150 2520 550" aria-hidden="true">
+    <g transform="translate(1190 560)">
+      <path d="M44 24L52-14" stroke="#2f8f9d" stroke-width="24" stroke-linecap="round" />
+      <path d="M56-14L78 6L100-4" stroke="#237a88" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <circle cx="62" cy="-42" r="13" fill="#e8b48c" /><path d="M46-40a17 17 0 0 1 33-7l1 5H62l-3 10q-12 0-13-8z" fill="#fff" />
+      <circle cx="24" cy="70" r="22" fill="#0f0a2a" /><circle cx="118" cy="70" r="22" fill="#0f0a2a" />
+      <circle cx="24" cy="70" r="9" fill="#cbb8e8" /><circle cx="118" cy="70" r="9" fill="#cbb8e8" />
+      <path d="M10 52q4-24 34-24h22v20h22l10-52h12l16 66H20z" fill="#ffb067" />
+      <path d="M36 14h40v14H36z" fill="#2a1246" />
+      <path d="M46 22L80 26L76 56h12" stroke="#1b1444" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M92-6h24" stroke="#cbb8e8" stroke-width="6" stroke-linecap="round" />
+      <circle cx="110" cy="10" r="8" fill="#fff3cf" />
+    </g>
+  </svg>
+  <svg viewBox="0 150 2520 550" aria-hidden="true">
+    {enquiries.map((e, i) => (
+      <g transform={`translate(${e.shop * W + 140 - e.w / 2} ${e.y})`}>
+        <g class="enquiry" style={`animation-delay: ${i * 1.8 - 7}s`}>
+          <path d={`M16 0h${e.w - 32}a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H52L34 90V70H16A16 16 0 0 1 0 54V16A16 16 0 0 1 16 0z`} fill="#fff" />
+          <circle cx="32" cy="35" r="15" fill="#1f9d4d" />
+          <path d="M25 35l5 6 10-11" stroke="#fff" stroke-width="3.5" fill="none" />
+          <text x="58" y="31" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#2a1246">New enquiry</text>
+          <text x="58" y="52" font-family="Outfit, sans-serif" font-size="16" fill="#5a4470">{e.text}</text>
+        </g>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .street { position: relative; height: clamp(420px, 34vw, 503px); overflow: hidden; }
+  .street > svg { position: absolute; left: 50%; bottom: 0; display: block; width: auto; height: 100%; min-width: 100%; transform: translateX(-50%); }
+  /* Wider than the drawing at normal size: scale it up to reach both edges. */
+  @media (min-width: 2290px) {
+    .street { height: auto; aspect-ratio: 2520 / 550; }
+  }
+
+  /* The shops light up one after another when the page opens. */
+  .lights { opacity: 0; animation: lights 1s ease-out backwards; }
+  @keyframes lights { 0%, 30% { opacity: .78; } 40% { opacity: .3; } 50% { opacity: .6; } 100% { opacity: 0; } }
+
+  /* Enquiries pop up in turn: three or so show at any moment. */
+  .enquiry { transform-box: fill-box; transform-origin: 34px 100%; animation: enquiry 9s infinite both; }
+  @keyframes enquiry {
+    0% { opacity: 0; transform: scale(.6); }
+    4% { opacity: 1; transform: scale(1.05); }
+    6%, 62% { opacity: 1; transform: none; }
+    67%, 100% { opacity: 0; transform: translateY(-12px); }
+  }
+
+  .street > .rider { animation: ride 17s linear infinite; }
+  @keyframes ride {
+    from { transform: translateX(calc(-50% - 50vw - 170px)); }
+    75%, to { transform: translateX(calc(-50% + 50vw + 170px)); }
+  }
+
+  .street.away * { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .lights, .enquiry, .street > .rider { animation: none; }
+    g:nth-child(even) > .enquiry { opacity: 0; }
+  }
+</style>
+
+<script>
+  const street = document.querySelector(".street");
+  if (street) new IntersectionObserver(([entry]) => street.classList.toggle("away", !entry.isIntersecting)).observe(street);
+</script>
