@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
+import { hasCases } from "../content";
 import { services } from "../data/services";
 
 // Static pages to list. Add new pages here when you create them.
-const staticPaths = ["/", "/services/", "/about/", "/work/"];
+const staticPaths = ["/", "/services/", "/about/", ...(hasCases ? ["/work/"] : [])];
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [...staticPaths, ...services.map((s) => `/services/${s.slug}/`)];

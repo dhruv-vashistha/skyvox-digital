@@ -25,6 +25,9 @@ and neither are photos that aren't used in published content.
 Everything editable is defined in `src/content/schema.ts`; the admin form is made from it.
 Add the field there with its original text, then use it in the page through `src/content`.
 Renaming a page, section or field key drops what was stored under the old name.
+A section with `needs` stays off the site while that field is empty. Our work is left out of the menu,
+footer and sitemap until it has a case study.
+
 A new page needs an entry in `PAGES` and its own file in `src/pages`.
 
 Service names are fixed because the contact form and case studies refer to them.

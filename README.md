@@ -16,7 +16,7 @@ Marketing site for SkyVox Digital, built with [Astro](https://astro.build) and s
 
 Text and photos are edited in **Admin → Website pages** and **Admin → Photos** (see `docs/site-content.md`). The originals are in `src/content/schema.ts` and `src/data/services.ts`.
 Site name, URL and analytics switches live in `src/config/site.ts`.
-Placeholder content still to replace is listed in `CONTENT-TODO.md`.
+Content still to add is listed in `CONTENT-TODO.md`. Empty sections stay off the site.
 The contact form is set up as described in `docs/contact-form.md`.
 
 ## SEO and analytics

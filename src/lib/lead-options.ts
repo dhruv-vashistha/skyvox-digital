@@ -8,9 +8,8 @@ export const SERVICES = [
 ] as const;
 
 export const BUDGETS = [
-  "Under ₹50,000",
-  "₹50,000 – ₹1,50,000",
-  "₹1,50,000 – ₹5,00,000",
-  "₹5,00,000+",
+  "Under ₹15,000",
+  "₹15,000 – ₹30,000",
+  "Above ₹30,000",
   "Not sure yet",
 ] as const;

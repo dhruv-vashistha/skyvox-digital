@@ -1,13 +1,11 @@
 ---
-import { everywhere } from "../content";
-const { whatsapp: number, whatsappMessage: message } = everywhere.contact;
-const href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+import { whatsappLink } from "../content";
 ---
 
-{number && (
+{whatsappLink && (
   <a
     class="whatsapp-button"
-    href={href}
+    href={whatsappLink}
     target="_blank"
     rel="noopener"
     aria-label="Chat on WhatsApp (opens in a new tab)"

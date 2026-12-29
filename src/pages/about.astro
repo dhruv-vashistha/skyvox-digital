@@ -4,15 +4,11 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PageHero from "../components/PageHero.astro";
 import ContactCTA from "../components/ContactCTA.astro";
-import Placeholder from "../components/Placeholder.astro";
 import Photo from "../components/Photo.astro";
 import Testimonials from "../components/Testimonials.astro";
 import { about, paragraphs } from "../content";
-import { sampleTeam } from "../data/proof";
 
 const { hero, story, values, team } = about;
-const members = team.members.length ? team.members : sampleTeam;
-const TeamWrapper = team.members.length ? Fragment : Placeholder;
 const initials = (name: string) => name.split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
 ---
 
@@ -31,21 +27,12 @@ const initials = (name: string) => name.split(/\s+/).slice(0, 2).map((word) => w
       crumbs={[{ href: "/about/", label: "About" }]}
     />
 
-    {!story.hidden && (
+    {story.text && !story.hidden && (
       <section class="container story">
-        {story.text ? (
           <div class:list={["story-real", { "with-photo": story.photo }]}>
             <div>{paragraphs(story.text).map((p) => <p>{p}</p>)}</div>
             {story.photo && <Photo id={story.photo} class="story-photo" sizes="(max-width: 900px) 100vw, 480px" />}
           </div>
-        ) : (
-          <Placeholder note="Our story">
-            <p>
-              Tell visitors how the agency began, what kind of clients you work with best and what makes your
-              approach different. Two or three short paragraphs work well here.
-            </p>
-          </Placeholder>
-        )}
       </section>
     )}
 
@@ -65,7 +52,7 @@ const initials = (name: string) => name.split(/\s+/).slice(0, 2).map((word) => w
       </section>
     )}
 
-    {!team.hidden && (
+    {team.members.length > 0 && !team.hidden && (
       <section class="muted-band" id="team">
         <div class="section container">
           <div class="section-heading">
@@ -75,9 +62,8 @@ const initials = (name: string) => name.split(/\s+/).slice(0, 2).map((word) => w
             </div>
             <p class="section-side-text">{team.text}</p>
           </div>
-          <TeamWrapper {...(team.members.length ? {} : { note: "Names, roles, bios and photos" })}>
             <div class="card-grid">
-              {members.map((m) => (
+              {team.members.map((m) => (
                 <article class="plain-card">
                   {m.photo ? <Photo id={m.photo} class="avatar" sizes="64px" /> : <span class="avatar" aria-hidden="true">{initials(m.name)}</span>}
                   <h3>{m.name}</h3>
@@ -87,7 +73,6 @@ const initials = (name: string) => name.split(/\s+/).slice(0, 2).map((word) => w
                 </article>
               ))}
             </div>
-          </TeamWrapper>
         </div>
       </section>
     )}

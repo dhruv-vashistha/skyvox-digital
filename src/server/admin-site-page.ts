@@ -298,7 +298,7 @@ const WEBSITE_SCRIPT = String.raw`
   // ---- Pages and sections
   function sectionPills(id) {
     return [
-      needsContent(id) ? el("span", { class: "pill todo" }, "Shows a placeholder") : null,
+      needsContent(id) ? el("span", { class: "pill todo" }, "Empty, not on the site") : null,
       work[id] ? el("span", { class: "pill late" }, "Not saved")
         : sections[id].unpublished ? el("span", { class: "pill sent" }, "Not published") : null,
     ].filter(Boolean);
@@ -318,7 +318,7 @@ const WEBSITE_SCRIPT = String.raw`
           if (window.matchMedia("(max-width: 960px)").matches) $("editor").scrollIntoView({ behavior: "smooth" });
         },
       }, p.title, waiting ? el("span", { class: "pill sent" }, "Edited")
-        : todo ? el("span", { class: "pill todo", title: "Sections that still show a placeholder" }, todo + " to fill") : "");
+        : todo ? el("span", { class: "pill todo", title: "Empty sections. They stay off the site until you fill them in." }, todo + " to fill") : "");
     }));
   }
 

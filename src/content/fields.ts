@@ -39,7 +39,7 @@ export type ValuesOf<S> = { [K in keyof S]: ValueOf<S[K]> };
 export type Section<F extends Record<string, Field> = Record<string, Field>> = {
   title: string;
   hint?: string;
-  /** While this field is empty the site shows an orange PLACEHOLDER box. */
+  /** While this field is empty the section stays off the site. */
   needs?: keyof F & string;
   fields: F;
 };

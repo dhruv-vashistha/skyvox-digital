@@ -4,33 +4,30 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import PageHero from "../components/PageHero.astro";
 import ContactCTA from "../components/ContactCTA.astro";
-import Placeholder from "../components/Placeholder.astro";
 import CaseCard from "../components/CaseCard.astro";
-import { home, services, work } from "../content";
-import { sampleCaseStudy } from "../data/proof";
+import { hasCases, work } from "../content";
 
 const { hero, cases } = work;
-// Home shows its concept designs until a case study is marked for it.
-const conceptsShown = !home.work.hidden && !cases.items.some((c) => c.onHome);
 const categories = [...new Set(cases.items.map((c) => c.category).filter(Boolean))].sort();
 ---
 
 <Layout
   title={work.seo.title}
   description={work.seo.description}
+  noindex={!hasCases}
 >
   <Header />
   <main>
     <PageHero
       kicker="OUR WORK"
-      title={hero.title}
-      accent={hero.accent}
-      text={hero.text}
+      title={hasCases ? hero.title : "Our first results"}
+      accent={hasCases ? hero.accent : "are on the way."}
+      text={hasCases ? hero.text : "We are a new agency. We will publish case studies here when we have real numbers and the client's permission."}
       photo={hero.photo}
       crumbs={[{ href: "/work/", label: "Our work" }]}
     />
 
-    <section class="container work-list">
+    {hasCases && <section class="container work-list">
       {categories.length > 1 && (
         <div class="case-filters" role="group" aria-label="Filter by category">
           {["All", ...categories].map((c, i) => (
@@ -38,17 +35,8 @@ const categories = [...new Set(cases.items.map((c) => c.category).filter(Boolean
           ))}
         </div>
       )}
-      {cases.items.length > 0 ? (
-        <div class="card-grid">{cases.items.map((study) => <CaseCard study={study} />)}</div>
-      ) : (
-        <Placeholder note="Case studies">
-          <div class="card-grid">
-            {services.slice(0, 3).map((s) => <CaseCard study={{ ...sampleCaseStudy, service: s.title }} />)}
-          </div>
-        </Placeholder>
-      )}
-      {conceptsShown && <p class="note">The concept designs on the home page are illustrative and not client projects.</p>}
-    </section>
+      <div class="card-grid">{cases.items.map((study) => <CaseCard study={study} />)}</div>
+    </section>}
 
     <ContactCTA heading="Your project" accent="could be next." source="Work page" />
   </main>
@@ -60,7 +48,6 @@ const categories = [...new Set(cases.items.map((c) => c.category).filter(Boolean
   .case-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
   .case-filters button { padding: 9px 16px; border: 1px solid #e3e0f0; border-radius: 99px; background: white; color: #666579; font-size: 14px; font-weight: 600; }
   .case-filters button[aria-pressed="true"] { border-color: #17172b; background: #17172b; color: white; }
-  .note { margin: 22px 0 0; color: #858397; font-size: 13px; font-style: italic; }
 </style>
 
 <script>

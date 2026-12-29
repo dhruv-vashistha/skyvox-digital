@@ -1,4 +1,3 @@
-
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
@@ -7,13 +6,24 @@ import ContactCTA from "../components/ContactCTA.astro";
 import Testimonials from "../components/Testimonials.astro";
 import Photo from "../components/Photo.astro";
 import CaseCard from "../components/CaseCard.astro";
-import { home, services, work } from "../content";
+import { home, services, whatsappLink, work } from "../content";
 
-const { hero, strip, about, process } = home;
+const { hero, process, about, faqs, contact } = home;
+const pack = home.package;
 const homeCases = work.cases.items.filter((c) => c.onHome).slice(0, 3);
+
+const schema = faqs.hidden ? [] : [{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.items.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+}];
 ---
 
-<Layout title={home.seo.title} description={home.seo.description}>
+<Layout title={home.seo.title} description={home.seo.description} schema={schema}>
   <Header />
 
   <main>
@@ -31,84 +41,155 @@ const homeCases = work.cases.items.filter((c) => c.onHome).slice(0, 3);
           <span class="heading-last">{hero.end}<span class="period">.</span></span>
         </h1>
 
-        <p class="hero-description">
-          {hero.text}
-        </p>
+        <p class="hero-description">{hero.text}</p>
 
         <div class="hero-actions">
           <a class="button button-primary" href="#contact" data-track="cta_click" data-track-label={`Hero: ${hero.button}`}>
             {hero.button} <span>↗</span>
           </a>
-          <a class="text-link" href="#services">Explore what we do <span>↓</span></a>
-        </div>
-
-        <div class="hero-note">
-          <span class="note-line"></span>
-          <span>{hero.note}</span>
+          {whatsappLink && (
+            <a class="button button-outline" href={whatsappLink} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="Hero">
+              {hero.whatsappButton}
+            </a>
+          )}
         </div>
       </div>
 
-      {hero.photo ? (
-        <div class="hero-art">
-          <div class="art-glow"></div>
-          <Photo id={hero.photo} class="hero-photo" eager />
-        </div>
-      ) : (
-        <div class="hero-art" role="img" aria-label="Abstract colourful digital artwork">
-          <div class="art-glow"></div>
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-orbit orbit-three"></div>
-          <div class="art-card">
-            <div class="art-card-top">
-              <span class="mini-logo">S.</span>
-              <span class="art-label">DIGITAL / 001</span>
+      <div class="hero-art">
+        <div class="art-glow"></div>
+        {hero.photo ? <Photo id={hero.photo} class="hero-photo" eager /> : (
+          <div class="example" role="img" aria-label="Example: a cleaning business's page on a phone, and an enquiry from it saved to a sheet">
+            <div class="phone">
+              <span class="example-tag">EXAMPLE PAGE</span>
+              <strong>Home cleaning, done properly.</strong>
+              <p>Your services, prices and photos on one clear page.</p>
+              <div class="phone-row"><span>Deep clean</span><span>Your price</span></div>
+              <div class="phone-row"><span>Sofa and carpet</span><span>Your price</span></div>
+              <div class="phone-button">WhatsApp to book</div>
+              <div class="phone-button light">Send an enquiry</div>
             </div>
-            <div class="art-shape">
-              <div class="shape-circle"></div>
-              <div class="shape-square"></div>
-              <div class="shape-ring"></div>
-            </div>
-            <div class="art-card-bottom">
-              <span>THINK. CREATE. GROW.</span>
-              <span>✳</span>
-            </div>
+            <div class="note-card note-enquiry"><b>New enquiry</b><span>Deep clean, 2 BHK, Saturday</span></div>
+            <div class="note-card note-saved"><b>✓ Saved to your sheet</b><span>Nothing gets forgotten</span></div>
           </div>
-          <div class="floating-pill pill-top">✳ Creative thinking</div>
-          <div class="floating-pill pill-bottom">↗ Digital growth</div>
-          <div class="sparkle sparkle-one">✳</div>
-          <div class="sparkle sparkle-two">✦</div>
-        </div>
-      )}
-
-      <div class="hero-bottom">
-        <span>SCROLL TO EXPLORE</span>
-        <span class="scroll-line"></span>
-        <span>01 — 04</span>
+        )}
       </div>
     </section>
 
-    <!-- INTRO STRIP -->
-    {!strip.hidden && (
-      <section class="intro-strip">
-        <div class="container intro-inner">
-          <p>{strip.left} <span>{strip.leftBold}</span></p>
-          <div class="intro-symbol">✳</div>
-          <p>{strip.right} <span>{strip.rightBold}</span></p>
+    <!-- PACKAGE -->
+    {!pack.hidden && (
+      <section class="muted-band" id="package">
+        <div class="section container">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">WHAT YOU GET</span>
+              <h2>{pack.heading}<br /><span class="muted-heading">{pack.heading2}</span></h2>
+            </div>
+          </div>
+          <div class="package">
+            <div class="package-head">
+              <div>
+                <h3>{pack.name}</h3>
+                <p>{pack.text}</p>
+              </div>
+              <a class="button button-primary" href="#contact" data-track="cta_click" data-track-label={`Package: ${hero.button}`}>
+                {hero.button} <span>↗</span>
+              </a>
+            </div>
+            <div class="package-parts">
+              <div>
+                <span class="section-kicker">SETUP</span>
+                {!pack.hidePrices && <p class="price">{pack.setupPrice} <span>once</span></p>}
+                <p class="part-note">{pack.setupTime}</p>
+                <ul>{pack.setup.map((item) => <li>{item}</li>)}</ul>
+              </div>
+              <div>
+                <span class="section-kicker">EVERY MONTH</span>
+                {!pack.hidePrices && <p class="price">{pack.monthlyPrice} <span>a month</span></p>}
+                <p class="part-note">Starts after setup</p>
+                <ul>{pack.monthly.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            </div>
+            <p class="package-note">{pack.hidePrices && "Ask us for a price. "}{pack.note}</p>
+          </div>
         </div>
       </section>
     )}
+
+    <!-- RESULTS: only real case studies -->
+    {homeCases.length > 0 && !home.work.hidden && (
+      <section class="section container" id="work">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">RESULTS</span>
+            <h2>{home.work.heading}<br /><span class="muted-heading">{home.work.heading2}</span></h2>
+          </div>
+          <p class="section-side-text">{home.work.text}</p>
+        </div>
+        <div class="card-grid">{homeCases.map((study) => <CaseCard study={study} />)}</div>
+        <p class="work-foot"><a class="text-link" href="/work/">See all case studies <span>↗</span></a></p>
+      </section>
+    )}
+
+    <!-- PROCESS -->
+    {!process.hidden && (
+      <section class="section container" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">HOW IT WORKS</span>
+            <h2>{process.heading}<br /><span class="muted-heading">{process.heading2}</span></h2>
+          </div>
+          <p class="section-side-text">{process.text}</p>
+        </div>
+
+        <div class="process-grid">
+          {process.steps.map((step, i) => (
+            <article class="process-card">
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <div class="process-line"></div>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- ABOUT -->
+    {!about.hidden && (
+      <section class="muted-band" id="about">
+        <div class="section container about-section">
+          <div class="about-visual">
+            {about.photo ? <Photo id={about.photo} class="cover-photo" sizes="(max-width: 650px) 100vw, 560px" /> : <>
+              <div class="about-big-type">SHOW,<br /><span>DON'T</span><br />PROMISE.</div>
+              <div class="about-orbit"></div>
+            </>}
+          </div>
+          <div class="about-copy">
+            <span class="section-kicker">WHO WE ARE</span>
+            <h2>{about.heading}<br /><span class="gradient-text">{about.highlight}</span></h2>
+            <p>{about.text}</p>
+            <p>{about.text2}</p>
+            <a href="/about/" class="button button-dark">Get to know us <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Testimonials
+      kicker="KIND WORDS"
+      heading={home.testimonials.heading}
+      heading2={home.testimonials.heading2}
+      text={home.testimonials.text}
+    />
 
     <!-- SERVICES -->
     <section class="section container" id="services">
       <div class="section-heading">
         <div>
-          <span class="section-kicker">WHAT WE DO / 01</span>
+          <span class="section-kicker">ALL SERVICES</span>
           <h2>{home.services.heading}<br /><span class="muted-heading">{home.services.heading2}</span></h2>
         </div>
-        <p class="section-side-text">
-          {home.services.text}
-        </p>
+        <p class="section-side-text">{home.services.text}</p>
       </div>
 
       <div class="service-grid">
@@ -129,295 +210,119 @@ const homeCases = work.cases.items.filter((c) => c.onHome).slice(0, 3);
       </div>
     </section>
 
-    <!-- WORK -->
-    {!home.work.hidden && (
-      <section class="work-section" id="work">
-        <div class="container section">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">{home.work.kicker}</span>
-              <h2>{home.work.heading}<br /><span class="muted-heading">{home.work.heading2}</span></h2>
-            </div>
-            <p class="section-side-text">
-              {home.work.text}
-            </p>
+    <!-- QUESTIONS -->
+    {!faqs.hidden && (
+      <section class="container faq-section" id="questions">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">QUESTIONS</span>
+            <h2>Good to know.</h2>
           </div>
-
-          {homeCases.length > 0 ? (
-            <div class="card-grid">{homeCases.map((study) => <CaseCard study={study} />)}</div>
-          ) : (
-            <div class="work-grid">
-              <article class="work-card work-large">
-                <div class="work-visual visual-one">
-                  {home.work.concept1Photo ? <Photo id={home.work.concept1Photo} class="work-photo" /> : (
-                    <div class="mock-window" aria-hidden="true">
-                      <div class="mock-top"><span></span><span></span><span></span></div>
-                      <div class="mock-content">
-                        <span class="mock-label">THE EVERYDAY EDIT</span>
-                        <strong>Less noise.<br />More style.</strong>
-                        <div class="mock-button">DISCOVER MORE ↗</div>
-                        <div class="mock-circle"></div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                <div class="work-caption">
-                  <div><h3>{home.work.concept1}</h3><p>{home.work.concept1Note}</p></div>
-                  <span>01 / 03</span>
-                </div>
-              </article>
-
-              <article class="work-card">
-                <div class="work-visual visual-two">
-                  {home.work.concept2Photo ? <Photo id={home.work.concept2Photo} class="work-photo" /> : (
-                    <div class="brand-poster" aria-hidden="true">
-                      <span>FRESH / DAILY</span>
-                      <strong>GOOD<br />FOOD.<br /><i>GOOD MOOD.</i></strong>
-                      <div class="poster-fruit">✳</div>
-                    </div>
-                  )}
-                </div>
-                <div class="work-caption">
-                  <div><h3>{home.work.concept2}</h3><p>{home.work.concept2Note}</p></div>
-                  <span>02 / 03</span>
-                </div>
-              </article>
-
-              <article class="work-card">
-                <div class="work-visual visual-three">
-                  {home.work.concept3Photo ? <Photo id={home.work.concept3Photo} class="work-photo" /> : (
-                    <div class="dashboard" aria-hidden="true">
-                      <span>GROWTH / OVERVIEW</span>
-                      <strong>Make data<br />move you.</strong>
-                      <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                      <small>PERFORMANCE CONCEPT</small>
-                    </div>
-                  )}
-                </div>
-                <div class="work-caption">
-                  <div><h3>{home.work.concept3}</h3><p>{home.work.concept3Note}</p></div>
-                  <span>03 / 03</span>
-                </div>
-              </article>
-            </div>
-          )}
-          <div class="work-foot">
-            {homeCases.length === 0 && <p class="concept-note">These are illustrative concepts, not completed client projects.</p>}
-            <a class="text-link" href="/work/">See case studies <span>↗</span></a>
-          </div>
+        </div>
+        <div class="faqs">
+          {faqs.items.map((f) => (
+            <details>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
     )}
 
-    <!-- ABOUT -->
-    {!about.hidden && (
-      <section class="section container about-section" id="about">
-        <div class="about-visual">
-          {about.photo && <Photo id={about.photo} class="cover-photo" sizes="(max-width: 650px) 100vw, 560px" />}
-          {!about.photo && <>
-          <div class="about-sticker">THINK<br />BIGGER<span>✳</span></div>
-          <div class="about-big-type">CREATE<br /><span>WHAT'S</span><br />NEXT.</div>
-          <div class="about-orbit"></div>
-          </>}
-        </div>
-
-        <div class="about-copy">
-          <span class="section-kicker">{about.kicker}</span>
-          <h2>{about.heading}<br />{about.heading2}<br /><span class="gradient-text">{about.highlight}</span></h2>
-          <p>{about.text}</p>
-          <p>{about.text2}</p>
-          <a href="/about/" class="button button-dark">Get to know us <span>↗</span></a>
-        </div>
-      </section>
-    )}
-
-    <!-- PROCESS -->
-    {!process.hidden && (
-      <section class="process-section">
-        <div class="container section">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">HOW WE WORK / 04</span>
-              <h2>{process.heading}<br /><span class="muted-heading">{process.heading2}</span></h2>
-            </div>
-            <p class="section-side-text">
-              {process.text}
-            </p>
-          </div>
-
-          <div class="process-grid">
-            {process.steps.map((step, i) => (
-              <article class="process-card">
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <div class="process-line"></div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-    <!-- TESTIMONIALS -->
-    <Testimonials
-      kicker="KIND WORDS / 05"
-      heading={home.testimonials.heading}
-      heading2={home.testimonials.heading2}
-      text={home.testimonials.text}
-    />
-
-    <ContactCTA source="Home contact section" />
+    <ContactCTA heading={contact.heading} accent={contact.accent} text={contact.text} source="Home contact section" />
   </main>
 
   <Footer />
 </Layout>
 
 <style>
-
-  .hero { min-height: 650px; position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; padding-top: 48px; padding-bottom: 90px; }
-  .hero-copy { position: relative; z-index: 2; padding-bottom: 20px; }
-  h1 { margin: 25px 0 22px; font: 700 clamp(58px, 7vw, 91px)/.98 "Space Grotesk", sans-serif; letter-spacing: -6px; }
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; padding-top: 64px; padding-bottom: 84px; }
+  .hero .eyebrow { line-height: 1.5; }
+  h1 { margin: 25px 0 22px; font: 700 clamp(48px, 5.7vw, 72px)/1.02 "Space Grotesk", sans-serif; letter-spacing: -3.5px; }
   .heading-last { display: block; }
   .period { color: #7057ef; }
-  .hero-description { max-width: 470px; color: #77758a; font-size: 16px; line-height: 1.8; }
-  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; margin-top: 32px; }
-  .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 55px; color: #9c9aac; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
-  .note-line { height: 1px; width: 35px; background: #c7c3d7; }
+  .hero-description { max-width: 500px; margin-bottom: 0; color: #666579; font-size: 18px; line-height: 1.7; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .button-outline { border: 1px solid #cfc9e6; background: white; }
 
-  .hero-art { min-height: 440px; position: relative; display: grid; place-items: center; }
-  .art-glow { position: absolute; width: 370px; height: 370px; border-radius: 50%; background: radial-gradient(circle, #b6a6ff55, #f4c8e955 48%, transparent 72%); filter: blur(8px); }
-  .art-card { width: min(350px, 78%); height: 400px; position: relative; z-index: 2; padding: 22px; border: 1px solid #ffffff; border-radius: 20px; background: linear-gradient(145deg, #ffffffd9, #f4efffbb); box-shadow: 0 35px 90px #5d4ba82b; transform: rotate(-6deg); animation: float 6s ease-in-out infinite; }
-  .art-card-top, .art-card-bottom { display: flex; justify-content: space-between; align-items: center; }
-  .mini-logo { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #7057ef; color: white; font-weight: 800; }
-  .art-label, .art-card-bottom { color: #9993ae; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
-  .art-shape { height: 285px; position: relative; display: grid; place-items: center; overflow: hidden; }
-  .shape-circle { width: 190px; height: 190px; border-radius: 50%; background: linear-gradient(135deg, #795ef4, #e58bd4 75%); position: absolute; box-shadow: 15px 20px 45px #7057ef45; }
-  .shape-square { width: 115px; height: 115px; position: absolute; background: linear-gradient(135deg, #c5f17c, #6dd9b5); border-radius: 25px; transform: rotate(32deg) translate(45px, -25px); mix-blend-mode: screen; }
-  .shape-ring { width: 155px; height: 155px; border: 15px solid #ffffffa6; border-radius: 50%; position: absolute; transform: translate(-38px, 25px); }
-  .art-orbit { position: absolute; border: 1px solid #a99af044; border-radius: 50%; }
-  .orbit-one { width: 440px; height: 200px; transform: rotate(-30deg); }
-  .orbit-two { width: 430px; height: 270px; transform: rotate(50deg); }
-  .orbit-three { width: 330px; height: 420px; transform: rotate(35deg); }
-  .floating-pill { position: absolute; z-index: 3; padding: 13px 17px; border: 1px solid #fff; border-radius: 12px; background: #fff; box-shadow: 0 12px 35px #35275b19; font-size: 13px; font-weight: 700; }
-  .pill-top { top: 65px; left: -5px; transform: rotate(-7deg); }
-  .pill-bottom { right: -4px; bottom: 72px; transform: rotate(5deg); }
-  .pill-top:first-letter, .pill-bottom:first-letter { color: #7057ef; }
-  .sparkle { position: absolute; color: #8e76f6; }
-  .sparkle-one { top: 45px; right: 40px; font-size: 35px; }
-  .sparkle-two { bottom: 40px; left: 35px; font-size: 24px; color: #ef8db7; }
-  .hero-bottom { position: absolute; bottom: 25px; left: 0; right: 0; display: flex; align-items: center; gap: 15px; color: #9c9aac; font-size: 11px; font-weight: 800; letter-spacing: 1.7px; }
-  .scroll-line { width: 65px; height: 1px; background: #d7d3e4; }
+  .hero-art { min-height: 480px; position: relative; display: grid; place-items: center; }
+  .art-glow { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, #b6a6ff66, #f4c8e955 48%, transparent 72%); filter: blur(8px); }
+  .example { position: relative; z-index: 2; width: 270px; }
+  .phone { padding: 40px 22px 36px; border: 8px solid #17172b; border-radius: 36px; background: white; box-shadow: 0 35px 90px #5d4ba838; }
+  .phone strong { display: block; margin: 16px 0 10px; font: 700 27px/1.08 "Space Grotesk", sans-serif; letter-spacing: -1px; }
+  .phone p { margin-bottom: 14px; color: #666579; font-size: 14px; line-height: 1.55; }
+  .example-tag { padding: 5px 9px; border-radius: 5px; background: #f0edff; color: #5540c4; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+  .phone-row { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #eeedf5; font-size: 13px; }
+  .phone-row span:last-child { color: #77758a; }
+  .phone-button { margin-top: 10px; padding: 12px; border-radius: 10px; background: #25d366; color: #0b2a1a; font-size: 14px; font-weight: 700; text-align: center; }
+  .phone-button.light { background: #f0edff; color: #5540c4; }
+  .note-card { position: absolute; display: grid; gap: 3px; padding: 13px 16px; border-radius: 12px; background: white; box-shadow: 0 14px 38px #35275b2b; font-size: 13px; white-space: nowrap; }
+  .note-card span { color: #666579; }
+  .note-enquiry { top: -34px; right: -84px; }
+  .note-saved { bottom: -38px; left: -76px; }
+  .note-saved b { color: #2f7a3c; }
 
-  .intro-strip { background: #f0edff; border-block: 1px solid #e9e4ff; }
-  .intro-inner { min-height: 95px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-  .intro-inner p { margin: 0; color: #8a86a0; font: 700 13px "Space Grotesk", sans-serif; letter-spacing: 1.5px; }
-  .intro-inner p span { color: #5540c4; }
-  .intro-symbol { color: #856cf3; font-size: 27px; }
+  .package { padding: 40px; border-radius: 20px; background: white; box-shadow: 0 24px 60px #29204c12; }
+  .package-head { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  .package-head h3 { margin-bottom: 8px; font: 700 30px "Space Grotesk", sans-serif; letter-spacing: -1px; }
+  .package-head p { max-width: 560px; margin: 0; color: #666579; font-size: 16px; line-height: 1.7; }
+  .package-head .button { flex: none; }
+  .package-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 34px; padding-top: 34px; border-top: 1px solid #eeedf5; }
+  .price { margin: 14px 0 0; font: 700 42px/1.1 "Space Grotesk", sans-serif; letter-spacing: -1.5px; }
+  .price span { color: #77758a; font: 500 16px "DM Sans", sans-serif; letter-spacing: 0; }
+  .part-note { margin: 8px 0 20px; color: #77758a; font-size: 14px; }
+  .package ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
+  .package li { position: relative; padding-left: 28px; }
+  .package li::before { content: "✓"; position: absolute; left: 0; color: #7057ef; font-weight: 800; }
+  .package-note { margin: 32px 0 0; color: #77758a; font-size: 14px; line-height: 1.6; }
 
+  .work-foot { margin: 32px 0 0; }
 
-  .work-section { background: #f4f2fb; }
-  .work-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px; }
-  .work-visual { height: 300px; overflow: hidden; border-radius: 13px; display: grid; place-items: center; }
-  .visual-one { background: #dcd4ff; }
-  .visual-two { background: #ffd9c4; }
-  .visual-three { background: #c8e8dc; }
-  .mock-window { width: 77%; height: 235px; border-radius: 8px; overflow: hidden; background: #faf8f3; box-shadow: 0 18px 35px #32244b22; transform: rotate(-3deg); }
-  .mock-top { height: 20px; padding-left: 9px; display: flex; align-items: center; gap: 4px; background: #ece8e1; }
-  .mock-top span { width: 5px; height: 5px; border-radius: 50%; background: #c5bfc0; }
-  .mock-content { position: relative; height: calc(100% - 20px); padding: 25px 18px; overflow: hidden; }
-  .mock-label { color: #958e81; font-size: 9px; letter-spacing: 2px; }
-  .mock-content strong { display: block; position: relative; z-index: 2; margin-top: 22px; color: #26251f; font: 700 30px/.98 "Space Grotesk", sans-serif; letter-spacing: -2px; }
-  .mock-button { position: relative; z-index: 2; margin-top: 17px; width: max-content; padding: 7px 9px; background: #27251f; color: white; font-size: 8px; }
-  .mock-circle { position: absolute; right: -35px; bottom: -50px; width: 170px; height: 170px; border-radius: 50%; background: #e4a9a0; }
-  .brand-poster { width: 70%; height: 230px; position: relative; padding: 19px; overflow: hidden; background: #f66e46; transform: rotate(4deg); box-shadow: 0 18px 35px #713a2928; color: #fff4d9; }
-  .brand-poster > span { font-size: 10px; letter-spacing: 2px; }
-  .brand-poster strong { display: block; position: relative; z-index: 2; margin-top: 26px; font: 700 36px/.87 "Space Grotesk", sans-serif; letter-spacing: -2px; }
-  .brand-poster i { color: #452d26; font-style: normal; }
-  .poster-fruit { position: absolute; right: -17px; bottom: -42px; color: #f7bd55; font-size: 155px; }
-  .dashboard { width: 75%; height: 225px; padding: 18px; background: #163d37; color: white; transform: rotate(-3deg); box-shadow: 0 18px 35px #1a493422; }
-  .dashboard > span, .dashboard small { font-size: 9px; letter-spacing: 1.5px; color: #a2c5b7; }
-  .dashboard strong { display: block; margin-top: 14px; font: 600 26px/.98 "Space Grotesk", sans-serif; }
-  .chart-bars { height: 57px; display: flex; align-items: end; gap: 7px; margin-top: 10px; }
-  .chart-bars i { flex: 1; height: 35%; background: #b4ec89; border-radius: 3px 3px 0 0; }
-  .chart-bars i:nth-child(2) { height: 55%; }.chart-bars i:nth-child(3) { height: 43%; }.chart-bars i:nth-child(4) { height: 80%; }.chart-bars i:nth-child(5) { height: 62%; }.chart-bars i:nth-child(6) { height: 92%; }.chart-bars i:nth-child(7) { height: 100%; }
-  .dashboard small { display: block; margin-top: 8px; }
-  .work-caption { display: flex; justify-content: space-between; gap: 10px; align-items: start; padding-top: 18px; }
-  .work-caption h3 { margin-bottom: 5px; font: 700 17px "Space Grotesk", sans-serif; }
-  .work-caption p, .work-caption > span { color: #858397; font-size: 13px; }
-  .work-caption > span { padding-top: 4px; }
-  .work-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 32px; }
-  .concept-note { margin: 0; color: #858397; font-size: 13px; font-style: italic; }
-
-  .about-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 100px; }
-  .about-visual { min-height: 430px; position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 18px; background: linear-gradient(135deg, #e9e4ff, #fbe5f1); }
-  .about-big-type { position: relative; z-index: 2; color: #30234e; font: 700 clamp(50px, 6vw, 76px)/.88 "Space Grotesk", sans-serif; letter-spacing: -5px; }
-  .about-big-type span { color: #846ce7; }
-  .about-sticker { position: absolute; top: 45px; right: 25px; z-index: 3; width: 88px; height: 88px; display: grid; place-content: center; border-radius: 50%; background: #b9ed7c; color: #344229; font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; transform: rotate(12deg); }
-  .about-sticker span { font-size: 20px; }
+  .about-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
+  .about-visual { min-height: 400px; position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 18px; background: linear-gradient(135deg, #ddd5ff, #fbe5f1); }
+  .about-big-type { position: relative; z-index: 2; color: #30234e; font: 700 clamp(44px, 5.4vw, 68px)/.92 "Space Grotesk", sans-serif; letter-spacing: -3.5px; }
+  .about-big-type span { color: #7057ef; }
   .about-orbit { position: absolute; width: 370px; height: 370px; border: 1px solid #9d8ae855; border-radius: 50%; }
-  .about-copy h2 { margin-bottom: 25px; }
-  .about-copy > p { color: #858397; font-size: 15px; line-height: 1.9; }
+  .about-copy h2 { margin-bottom: 25px; font-size: clamp(36px, 4.4vw, 52px); }
+  .about-copy > p { color: #666579; font-size: 16px; line-height: 1.8; }
 
-  .process-section { background: #f4f2fb; }
   .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .process-card > span { color: #7057ef; font-size: 13px; font-weight: 800; }
   .process-line { height: 1px; position: relative; margin: 17px 0 25px; background: #dcd8eb; }
   .process-line::before { content: ""; position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: #7057ef; }
   .process-card h3 { margin-bottom: 9px; font: 700 21px "Space Grotesk", sans-serif; }
-  .process-card p { max-width: 210px; color: #858397; font-size: 14px; line-height: 1.8; }
+  .process-card p { max-width: 230px; color: #666579; font-size: 15px; line-height: 1.7; }
 
+  .faq-section { padding-bottom: 20px; }
 
-
-  @keyframes float { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-13px); } }
+  @media (max-width: 1100px) {
+    .note-enquiry { right: -40px; }
+    .note-saved { left: -40px; }
+  }
 
   @media (max-width: 900px) {
-    .hero { min-height: 590px; grid-template-columns: 1fr 0.8fr; }
-    h1 { font-size: clamp(55px, 8vw, 75px); }
-    .art-card { height: 340px; }
-    .art-shape { height: 230px; }
-    .shape-circle { width: 150px; height: 150px; }
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
     .about-section { gap: 45px; }
-    .work-grid { grid-template-columns: 1fr 1fr; }
-    .work-large { grid-column: span 2; }
-    .work-large .work-visual { height: 330px; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
+    .package-head { flex-direction: column; align-items: flex-start; }
   }
-
 
   @media (max-width: 650px) {
-    .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 65px; padding-bottom: 80px; }
-    h1 { margin-top: 24px; font-size: clamp(58px, 14vw, 76px); letter-spacing: -4px; }
-    .hero-description { font-size: 15px; }
-    .hero-actions { gap: 17px; }
-    .hero-note { margin-top: 35px; }
-    .hero-art { min-height: 380px; margin-top: 25px; }
-    .art-card { width: 260px; height: 330px; }
-    .art-shape { height: 225px; }
-    .shape-circle { width: 150px; height: 150px; }
-    .shape-square { width: 90px; height: 90px; }
-    .shape-ring { width: 120px; height: 120px; }
-    .art-glow { width: 290px; height: 290px; }
-    .orbit-one { width: 340px; height: 160px; }
-    .orbit-two { width: 330px; height: 210px; }
-    .orbit-three { width: 250px; height: 330px; }
-    .pill-top { left: 0; top: 45px; }
-    .pill-bottom { right: 0; bottom: 45px; }
-    .hero-bottom { bottom: 20px; }
-    .intro-inner { min-height: 90px; flex-wrap: wrap; justify-content: center; gap: 10px 18px; padding-block: 20px; }
-    .intro-inner p { font-size: 12px; text-align: center; }
-    .intro-symbol { display: none; }
-    .work-grid { grid-template-columns: 1fr; gap: 27px; }
-    .work-large { grid-column: auto; }
-    .work-visual, .work-large .work-visual { height: 275px; }
-    .about-section { display: flex; flex-direction: column; gap: 45px; }
-    .about-visual { width: 100%; min-height: 340px; }
-    .about-big-type { font-size: 56px; letter-spacing: -4px; }
-    .about-sticker { top: 18px; right: 16px; width: 76px; height: 76px; font-size: 11px; }
-    .about-orbit { width: 300px; height: 300px; }
-    .about-copy { width: 100%; }
-    .process-grid { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
+    .hero { gap: 34px; padding-top: 38px; padding-bottom: 64px; }
+    h1 { margin-top: 20px; font-size: clamp(42px, 12.4vw, 56px); letter-spacing: -2.5px; }
+    .hero-description { font-size: 17px; }
+    .hero-art { min-height: 480px; }
+    .art-glow { width: 320px; height: 320px; }
+    .example { width: 250px; }
+    .note-enquiry { right: -30px; }
+    .note-saved { left: -30px; }
+    .package { padding: 26px 22px; }
+    .package-parts { grid-template-columns: 1fr; gap: 36px; }
+    .about-section { display: flex; flex-direction: column; align-items: stretch; }
+    .about-visual { min-height: 300px; }
     .process-card h3 { font-size: 18px; }
-    .process-card p { font-size: 14px; }
   }
 
+  @media (max-width: 400px) { .process-grid { grid-template-columns: 1fr; } }
 </style>

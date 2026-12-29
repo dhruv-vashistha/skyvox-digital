@@ -1,5 +1,5 @@
 ---
-import { everywhere, services } from "../content";
+import { about, everywhere, hasCases, services } from "../content";
 const { contact, footer, testimonials } = everywhere;
 const social = [
   { href: contact.instagram, label: "Instagram" },
@@ -23,9 +23,9 @@ const social = [
     </nav>
     <nav aria-label="Company">
       <span class="footer-title">COMPANY</span>
-      <a href="/about/">About &amp; team</a>
-      <a href="/work/">Case studies</a>
-      {!testimonials.hidden && <a href="/about/#testimonials">Testimonials</a>}
+      <a href="/about/">{about.team.members.length > 0 && !about.team.hidden ? "About & team" : "About"}</a>
+      {hasCases && <a href="/work/">Case studies</a>}
+      {testimonials.items.length > 0 && !testimonials.hidden && <a href="/about/#testimonials">Testimonials</a>}
       <a href="/client">Client login</a>
     </nav>
     <div>
