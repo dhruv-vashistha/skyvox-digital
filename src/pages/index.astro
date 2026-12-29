@@ -7,6 +7,8 @@ import Testimonials from "../components/Testimonials.astro";
 import Photo from "../components/Photo.astro";
 import Portrait from "../components/Portrait.astro";
 import Avenue from "../components/Avenue.astro";
+import GoldLine from "../components/GoldLine.astro";
+import TradeCards from "../components/TradeCards.astro";
 import CaseCard from "../components/CaseCard.astro";
 import { home, services, team, whatsappLink, work } from "../content";
 
@@ -28,7 +30,8 @@ const schema = faqs.hidden ? [] : [{
 <Layout title={home.seo.title} description={home.seo.description} schema={schema}>
   <Header />
 
-  <main>
+  <main class="with-line">
+    <GoldLine />
     <!-- HERO -->
     <section class="hero" id="home">
       <div class="container hero-copy">
@@ -80,11 +83,7 @@ const schema = faqs.hidden ? [] : [{
           </div>
           <p class="section-side-text">{industries.text}</p>
         </div>
-        <div class="card-grid">
-          {industries.items.map((item) => (
-            <article class="plain-card"><h3>{item.title}</h3><p>{item.description}</p></article>
-          ))}
-        </div>
+        <TradeCards />
       </div></section>
     )}
 
@@ -218,6 +217,10 @@ const schema = faqs.hidden ? [] : [{
 </Layout>
 
 <style>
+  /* The gold line runs over the section colours and behind everything in them. */
+  .with-line { position: relative; }
+  .with-line :global(.container) { position: relative; z-index: 1; }
+
   .hero { overflow: hidden; background: linear-gradient(#1b1444, #2b1650 45%, #5f2a63 78%, #a8557a); color: white; text-align: center; }
   .hero-copy { padding-top: 52px; }
   h1 { max-width: 880px; margin: 0 auto; font: 500 clamp(41px, 6vw, 76px)/1.03 "Outfit", sans-serif; letter-spacing: -1.8px; text-wrap: balance; }
