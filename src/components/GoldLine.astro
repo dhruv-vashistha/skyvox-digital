@@ -1,5 +1,5 @@
 ---
-// A gold line that draws itself down the home page as you scroll. It leaves the street
+// A gold line that draws itself down the home page as you scroll. It starts below the photos
 // at the top, runs down the page margins, sweeps across between sections and ends at the contact form.
 ---
 
@@ -7,8 +7,8 @@
 
 <style>
   .gold-line { position: absolute; inset: 0 0 auto; z-index: 0; width: 100%; pointer-events: none; overflow: visible; }
-  .gold-line path { fill: none; stroke: #f2a850; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-width: 760px) { .gold-line path { stroke-width: 7; } }
+  .gold-line path { fill: none; stroke: #d99a4e; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 760px) { .gold-line path { stroke-width: 3; } }
 </style>
 
 <script>
@@ -45,12 +45,12 @@
       const middle = width / 2;
       const curve = phone ? 26 : 64;
 
-      const begin = box(hero).bottom - (phone ? 26 : 36);
+      const begin = box(hero).bottom;
       const cardTop = box(card).top;
       let side = right;
-      let d = `M${middle} ${begin}C${middle + (right - middle) * 0.8} ${begin} ${right} ${begin + 10} ${right} ${begin + (phone ? 90 : 150)}`;
+      let d = `M${right} ${begin}`;
       sections.forEach((s, i) => {
-        // Sweep to the other margin through the empty space between two sections, with a loop on every second sweep.
+        // Sweep to the other margin through the empty space between two sections.
         const next = i === sections.length - 1 ? cardTop : s.bottom;
         const y = (s.bottom + next) / 2;
         const drop = next === s.bottom ? (phone ? 66 : 88) : (next - s.bottom) / 2;
@@ -58,11 +58,6 @@
         const dir = Math.sign(to - side);
         const half = Math.abs(to - middle);
         d += `V${y - drop}C${side} ${y - drop * 0.1} ${side + dir * half * 0.45} ${y} ${middle} ${y}`;
-        if (i % 2 === 0 && next === s.bottom) {
-          const r = phone ? 24 : 40;
-          const sweep = dir < 0 ? 1 : 0;
-          d += `a${r} ${r} 0 1 ${sweep} 0 ${-r * 2}a${r} ${r} 0 1 ${sweep} 0 ${r * 2}`;
-        }
         d += `C${to - dir * half * 0.45} ${y} ${to} ${y + drop * 0.1} ${to} ${y + drop}`;
         side = to;
       });

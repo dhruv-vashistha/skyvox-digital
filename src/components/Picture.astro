@@ -1,0 +1,21 @@
+---
+import { pictures } from "../lib/pictures";
+type Props = { name: string; class?: string; sizes?: string; eager?: boolean; decorative?: boolean };
+const { name, class: className, sizes = "100vw", eager = false, decorative = false } = Astro.props;
+const picture = pictures[name];
+---
+
+{picture && (
+  <img
+    class={className}
+    src={`/pictures/${picture.file}.webp`}
+    srcset={`/pictures/${picture.file}-small.webp 720w, /pictures/${picture.file}.webp 1344w`}
+    sizes={sizes}
+    width="1344"
+    height="768"
+    alt={decorative ? "" : picture.alt}
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : "auto"}
+    decoding="async"
+  />
+)}
