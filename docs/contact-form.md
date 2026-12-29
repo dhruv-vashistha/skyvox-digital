@@ -8,6 +8,10 @@ table `leads` (`migrations/0001_create_leads.sql`) and, when email is set up, em
 It can also log each enquiry in a Google Sheet and email the team: see `docs/enquiry-alerts.md`.
 A hidden honeypot field and server-side validation filter out simple bots.
 
+The form asks one question at a time (`src/components/ContactForm.astro`). It sits in the contact section, and
+any link to `#contact` opens the same form as a pop-up. The rules for each answer are in `src/lib/lead-fields.ts`,
+used by both the browser and the Worker. Turnstile is fetched only once someone starts the form.
+
 ## Local development
 
 ```sh

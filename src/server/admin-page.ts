@@ -322,8 +322,11 @@ const LEADS_SCRIPT = String.raw`
       box.replaceChildren(el("div", { class: "empty" }, "Select a lead to see the details."));
       return;
     }
+    // The form keeps the WhatsApp link in the message.
+    const chat = (lead.message || "").match(/^Reply: (https:\/\/wa\.me\/\d+)$/m);
     const rows = [
-      ["Email", el("a", { href: "mailto:" + lead.email }, lead.email)],
+      ["Reply", chat && el("a", { href: chat[1], target: "_blank", rel: "noopener" }, "Open WhatsApp chat")],
+      ["Email", lead.email && el("a", { href: "mailto:" + lead.email }, lead.email)],
       ["Company", lead.company], ["Service", lead.service], ["Budget", lead.budget],
       ["Received", fmtDate(lead.created_at)], ["Updated", fmtDate(lead.updated_at)], ["Source", lead.source],
     ].filter(([, v]) => v);

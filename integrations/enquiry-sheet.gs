@@ -64,28 +64,18 @@ function sendAlert_(lead) {
   const lines = [
     "New enquiry for " + BUSINESS_NAME,
     "",
-    "Name: " + lead.name,
-    "Email: " + lead.email,
-    "Company: " + (lead.company || "-"),
+    "Business: " + lead.name,
     "Service: " + (lead.service || "-"),
-    "Budget: " + (lead.budget || "-"),
     "",
     lead.message,
-    "",
-    "Reply to this email to answer them directly.",
   ];
-  const message = {
+  // The form asks for a WhatsApp number, not an email, so there is nobody to reply to by email.
+  MailApp.sendEmail({
     to: ALERT_EMAILS.join(","),
     name: BUSINESS_NAME + " website",
     subject: "New enquiry: " + lead.name + (lead.service ? " (" + lead.service + ")" : ""),
     body: lines.join("\n"),
-  };
-  try {
-    MailApp.sendEmail(Object.assign({ replyTo: lead.email }, message));
-  } catch (err) {
-    // An address Google rejects as a reply-to must not block the alert.
-    MailApp.sendEmail(message);
-  }
+  });
 }
 
 function getSheet_() {

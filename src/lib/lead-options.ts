@@ -4,12 +4,7 @@ export const SERVICES = [
   "Digital Marketing",
   "SEO & Growth",
   "Automation",
-  "Not sure yet",
-] as const;
-
-export const BUDGETS = [
-  "Under ₹15,000",
-  "₹15,000 – ₹30,000",
-  "Above ₹30,000",
+  "Performance Marketing",
+  "Social Media Management",
   "Not sure yet",
 ] as const;
