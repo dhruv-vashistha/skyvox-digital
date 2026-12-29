@@ -8,7 +8,7 @@ import Photo from "../components/Photo.astro";
 import CaseCard from "../components/CaseCard.astro";
 import { home, services, whatsappLink, work } from "../content";
 
-const { hero, process, about, faqs, contact } = home;
+const { hero, industries, process, promises, about, faqs, contact } = home;
 const pack = home.package;
 const homeCases = work.cases.items.filter((c) => c.onHome).slice(0, 3);
 
@@ -115,6 +115,24 @@ const schema = faqs.hidden ? [] : [{
       </section>
     )}
 
+    <!-- WHO WE HELP -->
+    {!industries.hidden && (
+      <section class="section container" id="who-we-help">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">WHO WE HELP</span>
+            <h2>{industries.heading}<br /><span class="muted-heading">{industries.heading2}</span></h2>
+          </div>
+          <p class="section-side-text">{industries.text}</p>
+        </div>
+        <div class="card-grid">
+          {industries.items.map((item) => (
+            <article class="plain-card"><h3>{item.title}</h3><p>{item.description}</p></article>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- RESULTS: only real case studies -->
     {homeCases.length > 0 && !home.work.hidden && (
       <section class="section container" id="work">
@@ -132,7 +150,7 @@ const schema = faqs.hidden ? [] : [{
 
     <!-- PROCESS -->
     {!process.hidden && (
-      <section class="section container" id="how-it-works">
+      <section class="muted-band" id="how-it-works"><div class="section container">
         <div class="section-heading">
           <div>
             <span class="section-kicker">HOW IT WORKS</span>
@@ -150,6 +168,22 @@ const schema = faqs.hidden ? [] : [{
               <p>{step.description}</p>
             </article>
           ))}
+        </div>
+      </div></section>
+    )}
+
+    <!-- PROMISES -->
+    {!promises.hidden && (
+      <section class="section container" id="promises">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">STRAIGHT ANSWERS</span>
+            <h2>{promises.heading}<br /><span class="muted-heading">{promises.heading2}</span></h2>
+          </div>
+        </div>
+        <div class="promises">
+          <div class="yes"><h3>{promises.yesTitle}</h3><ul>{promises.yes.map((item) => <li>{item}</li>)}</ul></div>
+          <div class="no"><h3>{promises.noTitle}</h3><ul>{promises.no.map((item) => <li>{item}</li>)}</ul></div>
         </div>
       </section>
     )}
@@ -277,6 +311,16 @@ const schema = faqs.hidden ? [] : [{
   .package li::before { content: "✓"; position: absolute; left: 0; color: #7057ef; font-weight: 800; }
   .package-note { margin: 32px 0 0; color: #77758a; font-size: 14px; line-height: 1.6; }
 
+  .promises { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .promises > div { padding: 34px 32px; border-radius: 18px; }
+  .promises .yes { background: #e9f8dc; }
+  .promises .no { background: #ffe9ee; }
+  .promises h3 { margin-bottom: 18px; font: 700 24px "Space Grotesk", sans-serif; }
+  .promises ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
+  .promises li { position: relative; padding-left: 28px; }
+  .promises li::before { content: "✓"; position: absolute; left: 0; color: #2f7a3c; font-weight: 800; }
+  .promises .no li::before { content: "✕"; color: #b3304a; }
+
   .work-foot { margin: 32px 0 0; }
 
   .about-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
@@ -319,6 +363,8 @@ const schema = faqs.hidden ? [] : [{
     .note-saved { left: -30px; }
     .package { padding: 26px 22px; }
     .package-parts { grid-template-columns: 1fr; gap: 36px; }
+    .promises { grid-template-columns: 1fr; }
+    .promises > div { padding: 26px 22px; }
     .about-section { display: flex; flex-direction: column; align-items: stretch; }
     .about-visual { min-height: 300px; }
     .process-card h3 { font-size: 18px; }

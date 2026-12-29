@@ -26,11 +26,18 @@ const { service: preselect = "" } = Astro.props as { service?: string };
     </label>
   </div>
 
-  <label>
-    <span>Company</span>
-    <input name="company" type="text" autocomplete="organization" maxlength="160" />
-    <small class="field-error" data-error-for="company"></small>
-  </label>
+  <div class="form-row">
+    <label>
+      <span>WhatsApp number</span>
+      <input name="phone" type="tel" autocomplete="tel" maxlength="25" />
+      <small class="field-error" data-error-for="phone"></small>
+    </label>
+    <label>
+      <span>Business name</span>
+      <input name="company" type="text" autocomplete="organization" maxlength="160" />
+      <small class="field-error" data-error-for="company"></small>
+    </label>
+  </div>
 
   <div class="form-row">
     <label>
@@ -52,7 +59,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   </div>
 
   <label>
-    <span>Tell us about your project *</span>
+    <span>Your city, and what you want more of *</span>
     <textarea name="message" rows="4" required minlength="10" maxlength="5000"></textarea>
     <small class="field-error" data-error-for="message"></small>
   </label>
