@@ -19,9 +19,20 @@ import { whatsappLink } from "../content";
   </a>
 )}
 
+<script>
+  // The top of the home page has its own WhatsApp button, so the floating one waits until that is out of view.
+  const inHero = document.querySelector(".hero-actions [data-track='whatsapp_click']");
+  const floating = document.querySelector(".whatsapp-button");
+  const hero = inHero?.closest(".hero");
+  if (hero && floating) {
+    new IntersectionObserver(([entry]) => floating.classList.toggle("waiting", entry.isIntersecting), { rootMargin: "0px 0px -45% 0px" }).observe(hero);
+  }
+</script>
+
 <style>
   /* Sits below the sticky header (z-index 20) so the mobile menu covers it. */
-  .whatsapp-button { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 15; display: flex; align-items: center; gap: 10px; padding: 14px 20px 14px 16px; border-radius: 999px; background: #25d366; color: #0b2a1a; font-size: 15px; font-weight: 700; box-shadow: 0 12px 30px #1b144433; transition: transform .2s; }
+  .whatsapp-button { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 15; display: flex; align-items: center; gap: 10px; padding: 14px 20px 14px 16px; border-radius: 999px; background: #25d366; color: #0b2a1a; font-size: 15px; font-weight: 700; box-shadow: 0 12px 30px #1b144433; transition: transform .2s, opacity .2s, visibility .2s; }
+  .whatsapp-button.waiting { opacity: 0; visibility: hidden; }
   .whatsapp-button:hover { transform: translateY(-2px); }
   .whatsapp-button:focus-visible { outline: 3px solid #2a1246; outline-offset: 3px; }
   .whatsapp-button svg { flex: none; }
