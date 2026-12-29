@@ -28,8 +28,8 @@ const everywhere = {
     "Contact box",
     {
       kicker: text("Small heading", "Have something in mind?"),
-      text: longText("Text", "Have an idea, a business to grow or a challenge to solve? Answer four quick questions and we'll get back to you in around 1 hour."),
-      foot: text("Bottom line", "We reply in around 1 hour"),
+      text: longText("Text", "Have an idea, a business to grow or a challenge to solve? Answer four quick questions and we'll message you on WhatsApp."),
+      foot: text("Bottom line", "Free, with no obligation"),
     },
     { hint: "The dark box with the enquiry form at the end of every page." },
   ),
@@ -184,7 +184,7 @@ const home = {
   contact: section("Contact box on this page", {
     heading: text("Heading", "Get your"),
     accent: text("Heading, coloured line", "free consultation."),
-    text: longText("Text", "Tell us what you need, your business name, location and WhatsApp number. We'll get back to you in around 1 hour."),
+    text: longText("Text", "Tell us what you need, your business name, location and WhatsApp number. We'll message you to set it up."),
   }),
   seo: seo(site.title, site.description),
 };

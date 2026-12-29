@@ -13,6 +13,8 @@ const TEST_SITE_KEY = "1x00000000000000000000AA";
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : PRODUCTION_SITE_KEY);
 
 // Optional: the service is already known (e.g. on that service's own page), so it isn't asked.
+const thanks = "Thanks for booking a consultation.".split(" ");
+
 const { service: preselect = "" } = Astro.props as { service?: string };
 ---
 
@@ -23,35 +25,35 @@ const { service: preselect = "" } = Astro.props as { service?: string };
         <button class="form-back" type="button" data-form-back hidden>← Back</button>
         <span class="form-count" data-form-count></span>
         <button class="form-close" type="button" aria-label="Close" data-form-close>×</button>
-        <div class="form-bar" aria-hidden="true"><i data-form-bar></i></div>
+        <div class="form-bar" aria-hidden="true" data-form-track><i data-form-bar></i></div>
       </div>
 
       {preselect ? (
         <input type="hidden" name="service" value={preselect} />
       ) : (
         <fieldset class="step current" data-step="service">
-          <legend>What do you need?</legend>
+          <legend><span class="mark" aria-hidden="true">💡</span>What do you need?</legend>
           <div class="choices">
-            {SERVICES.map((s) => <label class="choice"><input type="radio" name="service" value={s} /><span>{s}</span></label>)}
+            {SERVICES.map((s, i) => <label class="choice" style={`--i:${i}`}><input type="radio" name="service" value={s} /><span>{s}</span></label>)}
           </div>
           <small class="field-error" role="alert" data-error-for="service"></small>
         </fieldset>
       )}
 
       <div class:list={["step", { current: preselect }]} data-step="company">
-        <label for="lead-company">What's your business name?</label>
+        <label for="lead-company"><span class="mark" aria-hidden="true">🏪</span>What's your business name?</label>
         <input id="lead-company" name="company" type="text" autocomplete="organization" enterkeyhint="next" placeholder="Business name" required maxlength="160" />
         <small class="field-error" role="alert" data-error-for="company"></small>
       </div>
 
       <div class="step" data-step="location">
-        <label for="lead-location">Where is your business?</label>
+        <label for="lead-location"><span class="mark" aria-hidden="true">📍</span>Where is your business?</label>
         <input id="lead-location" name="location" type="text" autocomplete="address-level2" enterkeyhint="next" placeholder="City or area" required maxlength="160" />
         <small class="field-error" role="alert" data-error-for="location"></small>
       </div>
 
       <div class="step" data-step="phone">
-        <label for="lead-phone">What's your WhatsApp number?</label>
+        <label for="lead-phone"><span class="mark" aria-hidden="true">💬</span>What's your WhatsApp number?</label>
         <input id="lead-phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="send" placeholder="98765 43210" required maxlength="25" />
         <small class="field-error" role="alert" data-error-for="phone"></small>
         <div class="human-check" data-turnstile={siteKey}></div>
@@ -69,9 +71,8 @@ const { service: preselect = "" } = Astro.props as { service?: string };
 
       <div class="form-done" tabindex="-1" data-form-done hidden>
         <span class="party" aria-hidden="true" data-party>🎉</span>
-        <h3>Thanks for contacting us!</h3>
-        <p class="future">Here's to a great future together.</p>
-        <p>We'll WhatsApp you in about 1 hour.</p>
+        <h3>{thanks.map((word, i) => <><span style={`--i:${i}`}>{word}</span>{" "}</>)}</h3>
+        <p>Hoping for a great future together.</p>
       </div>
     </form>
   </dialog>
@@ -120,6 +121,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
     };
 
     const show = (index: number, focus = true) => {
+      form.classList.toggle("backward", index < current);
       current = index;
       steps.forEach((step, i) => step.classList.toggle("current", i === index));
       back.hidden = index === 0;
@@ -179,7 +181,13 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       const error = leadFieldError(name, answer(name));
       setError(name, error);
       if (error) return focusStep();
-      if (current < steps.length - 1) return show(current + 1);
+      if (current < steps.length - 1) {
+        show(current + 1);
+        // A few sparks where the progress bar has got to.
+        const bar = find("[data-form-track]").getBoundingClientRect();
+        burst(bar.left + (bar.width * (current + 1)) / steps.length, bar.top + 3, 12, 70);
+        return;
+      }
       // The check usually finishes while the last answers are typed. If not, send as soon as it does.
       button.disabled = true;
       if (token) return void send();
@@ -241,26 +249,49 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       }),
     );
 
-    /** A short burst of confetti from the emoji. Plain elements moved by CSS, so there is nothing extra to load. */
-    const celebrate = () => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const from = find("[data-party]").getBoundingClientRect();
-      const burst = document.createElement("div");
-      burst.className = "confetti";
-      burst.setAttribute("aria-hidden", "true");
-      burst.style.left = `${from.left + from.width / 2}px`;
-      burst.style.top = `${from.top + from.height / 2}px`;
-      const colours = ["#a93a75", "#ff9a66", "#ffc06e", "#7a3fb0", "#1f9aa8"];
-      const reach = Math.min(innerWidth * 0.45, 340);
-      for (let i = 0; i < 44; i++) {
+    // ---------- Effects: plain elements moved by CSS, so there is nothing extra to load ----------
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+    const scatter = (className: string, x: number, y: number, pieces: HTMLElement[]) => {
+      const box = document.createElement("div");
+      box.className = className;
+      box.setAttribute("aria-hidden", "true");
+      box.style.left = `${x}px`;
+      box.style.top = `${y}px`;
+      box.append(...pieces);
+      dialog.append(box);
+      setTimeout(() => box.remove(), 3600);
+    };
+
+    const colours = ["#a93a75", "#ff9a66", "#ffc06e", "#7a3fb0", "#1f9aa8"];
+    const burst = (x: number, y: number, count: number, reach: number) => {
+      if (calm.matches) return;
+      const pieces = Array.from({ length: count }, (_, i) => {
         const piece = document.createElement("i");
         const angle = Math.random() * Math.PI * 2;
         const distance = reach * (0.35 + Math.random() * 0.65);
-        piece.style.cssText = `--x:${Math.cos(angle) * distance}px;--y:${Math.sin(angle) * distance * 0.7 - 60}px;--turn:${Math.random() * 900 - 450}deg;background:${colours[i % colours.length]};animation-delay:${Math.random() * 0.12}s`;
-        burst.append(piece);
-      }
-      dialog.append(burst);
-      setTimeout(() => burst.remove(), 2200);
+        const size = reach < 100 ? 6 : 8 + Math.random() * 5;
+        piece.style.cssText = `--x:${Math.cos(angle) * distance}px;--y:${Math.sin(angle) * distance * 0.7 - reach * 0.18}px;--fall:${reach * 0.5}px;--turn:${Math.random() * 900 - 450}deg;width:${size}px;height:${size * (i % 3 ? 1.5 : 1)}px;border-radius:${i % 3 ? 2 : 9}px;background:${colours[i % colours.length]};animation-delay:${Math.random() * 0.12}s`;
+        return piece;
+      });
+      scatter("confetti", x, y, pieces);
+    };
+
+    const celebrate = () => {
+      if (calm.matches) return;
+      const card = dialog.getBoundingClientRect();
+      const from = find("[data-party]").getBoundingClientRect();
+      const reach = Math.min(innerWidth * 0.45, 340);
+      burst(from.left + from.width / 2, from.top + from.height / 2, 44, reach);
+      setTimeout(() => burst(card.left + 20, card.top + 40, 22, reach * 0.7), 350);
+      setTimeout(() => burst(card.right - 20, card.top + 40, 22, reach * 0.7), 600);
+      const floaters = ["🚀", "✨", "💜", "🎉", "⭐", "🤝", "✨", "🎈"].map((emoji, i, all) => {
+        const el = document.createElement("b");
+        el.textContent = emoji;
+        el.style.cssText = `left:${((i + 0.5) / all.length) * card.width}px;--sway:${i % 2 ? 24 : -24}px;--rise:${-card.height * (0.75 + Math.random() * 0.4)}px;font-size:${20 + Math.random() * 14}px;animation-delay:${0.2 + Math.random() * 0.9}s`;
+        return el;
+      });
+      scatter("floaters", card.left, card.bottom - 20, floaters);
     };
 
     // ---------- Pop-up ----------
@@ -316,7 +347,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   .form-close { display: none; width: 40px; margin: 0 -10px 0 auto; font-size: 28px; line-height: 1; }
   .form-dialog:modal .form-close { display: block; }
   .form-bar { flex: 0 0 100%; height: 6px; overflow: hidden; border-radius: 6px; background: #ffe2cc; }
-  .form-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a93a75, #ff9a66); transform: scaleX(0); transform-origin: left; transition: transform .3s ease-out; }
+  .form-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a93a75, #ff9a66); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2, 1.4, .4, 1); }
 
   .step { display: grid; gap: 14px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
   .step > label, .step > legend { padding: 0; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.5px; }
@@ -325,6 +356,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   @media (scripting: enabled) {
     .step:not(.current) { display: none; }
   }
+  .backward { --from: -48px; }
   .stepped .step.current { animation: step-in .25s ease-out; }
 
   input { width: 100%; padding: 15px 16px; border: 2px solid #e8cdb9; border-radius: 14px; background: #fff5ec; color: #2a1246; font: inherit; font-size: 18px; }
@@ -359,17 +391,30 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   .form-done { align-self: center; padding-bottom: 30px; text-align: center; outline: none; }
   .form-done h3 { margin: 18px 0 8px; font-size: 28px; line-height: 1.15; letter-spacing: -.5px; text-wrap: balance; }
   .form-done p { max-width: 400px; margin: 0 auto; color: #5f4a6e; font-size: 17px; line-height: 1.5; }
-  .form-done .future { margin-bottom: 14px; color: #2a1246; font-size: 20px; font-weight: 600; }
-  .party { display: inline-block; font-size: 76px; line-height: 1; animation: party .7s cubic-bezier(.2, 1.4, .4, 1); }
-  :global(.confetti) { position: fixed; z-index: 5; pointer-events: none; }
-  :global(.confetti i) { position: absolute; width: 9px; height: 14px; border-radius: 2px; opacity: 0; animation: confetti 1.8s cubic-bezier(.15, .8, .4, 1); }
+  .form-done h3 span { display: inline-block; animation: word .5s calc(.25s + var(--i) * .09s) cubic-bezier(.2, 1.5, .4, 1) backwards; }
+  .form-done p { color: #a93a75; font-size: 20px; font-weight: 600; animation: word .6s .85s ease-out backwards; }
+  .party { position: relative; display: inline-block; font-size: 84px; line-height: 1; animation: party .8s cubic-bezier(.2, 1.5, .4, 1), sway 1.1s .8s ease-in-out 3; }
+  .party::before, .party::after { content: ""; position: absolute; inset: 0; border: 3px solid #ff9a66; border-radius: 50%; opacity: 0; animation: ring 1.1s .1s ease-out; }
+  .party::after { border-color: #a93a75; animation-delay: .35s; }
+  :global(.confetti), :global(.floaters) { position: fixed; z-index: 5; pointer-events: none; }
+  :global(.confetti i) { position: absolute; opacity: 0; animation: confetti 1.8s cubic-bezier(.15, .8, .4, 1); }
+  :global(.floaters b) { position: absolute; opacity: 0; animation: float 2.3s ease-out; }
 
-  @keyframes step-in { from { opacity: 0; transform: translateX(24px); } }
+  .mark { display: block; width: fit-content; margin-bottom: 10px; font-size: 40px; line-height: 1; }
+  .stepped .current .mark { animation: party .6s .05s cubic-bezier(.2, 1.5, .4, 1) backwards, sway 1.4s .8s ease-in-out 2; }
+  .stepped .current .choice { animation: word .4s calc(.08s + var(--i) * .06s) cubic-bezier(.2, 1.4, .4, 1) backwards; }
+  .choice:active span { transform: scale(.95); }
+
+  @keyframes step-in { from { opacity: 0; transform: translateX(var(--from, 48px)); } }
+  @keyframes word { from { opacity: 0; transform: translateY(18px) scale(.9); } }
+  @keyframes sway { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+  @keyframes ring { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(2.4); } }
+  @keyframes float { 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sway), var(--rise)); } }
   @keyframes party { from { opacity: 0; transform: scale(.2) rotate(-35deg); } }
   @keyframes confetti {
     0% { opacity: 1; transform: none; }
     55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--turn)); }
-    100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 170px)) rotate(calc(var(--turn) * 1.6)); }
+    100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + var(--fall))) rotate(calc(var(--turn) * 1.6)); }
   }
   @keyframes pop { from { opacity: 0; transform: scale(.94); } }
 
@@ -380,5 +425,6 @@ const { service: preselect = "" } = Astro.props as { service?: string };
     .form-dialog:modal .contact-form { padding: 20px; }
     .stepped { min-height: 340px; gap: 18px; }
     .step > label, .step > legend { font-size: 23px; }
+    .mark { margin-bottom: 8px; font-size: 34px; }
   }
 </style>
