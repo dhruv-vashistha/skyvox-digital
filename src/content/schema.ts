@@ -50,18 +50,18 @@ const everywhere = {
 
 const home = {
   hero: section("Top of the page", {
-    headline: text("Headline", "More enquiries for local service businesses"),
-    text: longText("Text", "We build your page, fix your Google profile and make sure every enquiry gets a reply."),
+    headline: text("Headline", "Marketing for businesses known for quality."),
+    text: longText("Text", "Websites, videos and Google presence for studios, clinics, property firms and high-end home services."),
     button: text("Button", "Get a free check"),
     whatsappButton: text("WhatsApp button", "WhatsApp us"),
-    photo: photo("Photo", "Replaces the street picture. A wide photo works best."),
+    photo: photo("Photo", "Replaces the avenue picture. A wide photo works best."),
   }),
   package: section(
     "Package",
     {
-      name: text("Package name", "Local Enquiry Starter"),
-      text: longText("Text", "One package for cleaning, pest control, painting, appliance repair and other home-service businesses."),
-      setupTitle: text("Setup heading", "Setup, ready in 2 weeks"),
+      name: text("Package name", "The Signature Package"),
+      text: longText("Text", "For design studios, clinics, salons, property firms and high-end home services."),
+      setupTitle: text("Setup heading", "Setup, ready in 4 weeks"),
       setupPrice: text("Setup price", "₹20,000", { hint: "Paid once." }),
       setup: lines("Setup includes", [
         "One-page website for your business",
@@ -88,7 +88,7 @@ const home = {
     {
       heading: text("Heading", "Real clients."),
       heading2: text("Heading, second line", "Real numbers."),
-      text: longText("Text", "What we did for local businesses, and what changed."),
+      text: longText("Text", "What we did for our clients, and what changed."),
       hidden: hide,
     },
     { hint: 'Appears once a case study is marked "Show on the home page" (Our work page).' },
@@ -100,7 +100,7 @@ const home = {
     steps: list("Steps", "step", "title", { title: text("Name"), description: longText("Text", "", { max: 300 }) }, [
       { title: "Free check", description: "We send a short recording of the first thing we would fix online." },
       { title: "Plan", description: "We agree what to build, the price and the dates in writing." },
-      { title: "Build", description: "Your page, Google profile and enquiry sheet are set up in 2 weeks." },
+      { title: "Build", description: "Your page, Google profile and enquiry sheet are set up in 4 weeks." },
       { title: "Monthly report", description: "One page showing the enquiries that came in, good or bad." },
     ]),
     hidden: hide,
@@ -116,15 +116,15 @@ const home = {
   ),
   industries: section("Who we help", {
     heading: text("Heading", "Made for businesses"),
-    heading2: text("Heading, second line", "that go to the customer."),
-    text: longText("Text", "Each trade gets asked different things, so each page is built differently."),
+    heading2: text("Heading, second line", "that people choose for quality."),
+    text: longText("Text", "Each business is chosen for different reasons, so each page is built differently."),
     items: list("Businesses", "business type", "title", { title: text("Name"), description: longText("Text", "", { max: 300 }) }, [
-      { title: "Home cleaning", description: "Show your services, starting prices and before-and-after photos, with booking on WhatsApp." },
-      { title: "Pest control", description: "Ask for the pest, the area and the size of the home, so you can quote in your first reply." },
-      { title: "Painting", description: "Show finished rooms and take site-visit requests with photos of the walls." },
-      { title: "AC and appliance repair", description: "Put the brands you repair and a tap-to-call button first, for people who need help today." },
-      { title: "Plumbing and electrical", description: "List the areas you cover and the hours you answer, so urgent calls reach you." },
-      { title: "Something else local?", description: "If customers search for you nearby, the free check will be useful to you too." },
+      { title: "Interior designers", description: "Show finished homes room by room, and take project enquiries with the budget and location." },
+      { title: "Property and real estate", description: "A page and short videos for each property, with site visits booked on WhatsApp." },
+      { title: "Dental and skin clinics", description: "Explain treatments in plain words, introduce the doctors and take appointment requests." },
+      { title: "Salons and spas", description: "Show the space and the work, with booking on WhatsApp." },
+      { title: "Premium home cleaning", description: "Show your process, your team and before-and-after photos, with booking on WhatsApp." },
+      { title: "Architects and builders", description: "A portfolio that explains each project, from the first drawing to handover." },
     ]),
     hidden: hide,
   }),
@@ -166,7 +166,7 @@ const home = {
   ),
   faqs: section("Questions", {
     items: list("Questions", "question", "question", { question: text("Question"), answer: longText("Answer", "", { max: 1000 }) }, [
-      { question: "How long does it take?", answer: "Setup takes 2 weeks from the day we agree the plan and have your photos, services and prices." },
+      { question: "How long does it take?", answer: "Setup takes 4 weeks from the day we agree the plan and have your photos, services and prices." },
       { question: "How many enquiries will I get?", answer: "Nobody can honestly promise a number. It depends on your area, your prices and your reviews. We show you every enquiry that comes in, so you can judge for yourself." },
       { question: "What do I pay for separately?", answer: "Ad spend if you want ads, your domain name, and any paid software. You pay for these directly, and we tell you before anything costs money." },
       { question: "How soon will I show up on Google?", answer: "Fixes to your Google profile and page can help quickly. Local SEO usually builds over several months, which is why it is part of the monthly work." },

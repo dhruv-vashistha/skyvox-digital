@@ -8,9 +8,9 @@
 export const site = {
   name: "SkyVoxDigital",
   url: "https://skyvox-digital.dvas7337.workers.dev",
-  title: "More enquiries for local service businesses | SkyVoxDigital",
+  title: "Marketing for studios, clinics and property firms | SkyVoxDigital",
   description:
-    "Websites, Google profile fixes and enquiry follow-up for cleaning, repair and other local service businesses.",
+    "Websites, videos and Google presence for design studios, clinics, salons, property firms and high-end home services.",
   email: "hello@skyvoxdigital.com",
   // WhatsApp chat button on every page. Digits only, with country code. Leave number empty to hide it.
   whatsapp: {

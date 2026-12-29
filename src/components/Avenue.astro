@@ -1,0 +1,49 @@
+---
+// The home page picture: an upscale avenue at dusk, one building for each kind of client.
+// Drawn on a 1600 x 460 canvas. Narrow screens show the middle buildings.
+const R = (x: number, y: number, w: number, h: number, fill: string, more = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`;
+const cypress = (x: number, h: number, b = 396)=>`<path d="M${x} ${b-h}C${x+h*.13} ${b-h*.6} ${x+h*.13} ${b-h*.15} ${x+3} ${b-8}V${b}H${x-3}V${b-8}C${x-h*.13} ${b-h*.15} ${x-h*.13} ${b-h*.6} ${x} ${b-h}Z" fill="#20113d"/>`;
+const plant = (x: number) => `<g transform="translate(${x} 396) scale(.55)"><path d="M0-24C-34-40-34-74-20-92C-4-70-2-50 0-24ZM0-24C30-34 40-66 30-88C10-74 0-52 0-24ZM0-24C-10-60 0-96 6-112C18-90 14-54 0-24Z" fill="#4f7a5c"/><path d="M-16-26H16L11 0H-11Z" fill="#e9d6c4"/></g>`;
+const stars=Array.from({length:34},(_,i)=>`<circle cx="${(i*197)%1600}" cy="${(i*53)%150}" r="${i%3?1:1.6}" fill="#fff" opacity="${.25+(i%4)*.12}"/>`).join('');
+const hills=`<path d="M0 330Q200 250 430 310T860 290T1260 300T1600 270V400H0Z" fill="#54265f"/><path d="M0 366Q260 306 520 350T1080 340T1600 330V400H0Z" fill="#3a1b50"/>`;
+const win=(x: number, y: number, w: number, h: number, lit: boolean, round: boolean)=>round?`<path d="M${x} ${y+h}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+h}Z" fill="${lit?'url(#avenue-glow)':'#221340'}" stroke="#d9b48f" stroke-width="2.5"/>`:R(x,y,w,h,lit?'url(#avenue-glow)':'#221340','stroke="#d9b48f" stroke-width="2.5"');
+const buildings = [
+  { sign: "INTERIOR STUDIO", color: "#3b2359", top: 70, inside: (x: number) => R(x+44,338,96,24,'#8a4a62','rx="8"')+R(x+38,346,108,22,'#73395a','rx="8"')+`<path d="M${x+92} 262v22" stroke="#5b2f52" stroke-width="2"/><path d="M${x+76} 300q16-28 32 0z" fill="#5b2f52"/>` },
+  { sign: "PROPERTIES", color: "#5a2a5a", top: 44, inside: (x: number) => R(x+40,340,104,6,'#5b2f52')+R(x+48,346,5,34,'#5b2f52')+R(x+131,346,5,34,'#5b2f52')+[[56,30],[78,44],[102,24]].map(([a,h])=>R(x+a,340-h,16,h,'#b5577a')).join('')+R(x+124,326,10,14,'#73395a') },
+  { sign: "DENTAL &amp; SKIN", color: "#2f2458", top: 24, inside: (x: number) => `<path d="M${x+44} 350q30 8 58-10l26-34" stroke="#73395a" stroke-width="13" stroke-linecap="round" fill="none"/>`+R(x+80,352,8,28,'#5b2f52')+R(x+62,376,44,5,'#5b2f52')+`<path d="M${x+60} 262v14l30 14" stroke="#5b2f52" stroke-width="3" fill="none"/><circle cx="${x+94}" cy="292" r="8" fill="#fff"/>` },
+  { sign: "SPA &amp; SALON", color: "#6a3052", top: 44, inside: (x: number) => `<ellipse cx="${x+92}" cy="304" rx="25" ry="32" fill="#fff3df" stroke="#a8694f" stroke-width="4"/>`+R(x+50,346,84,5,'#5b2f52')+R(x+58,334,8,12,'#b5577a')+R(x+70,328,7,18,'#73395a')+R(x+112,336,12,10,'#d98a63')+R(x+78,351,28,30,'#8a4a62','rx="6"') },
+  { sign: "HOME CLEANING", color: "#34205a", top: 70, inside: (x: number) => R(x+46,322,92,5,'#5b2f52')+R(x+46,352,92,5,'#5b2f52')+[52,68,84,100,116].map((a,i)=>R(x+a,304-(i%2)*4,11,18+(i%2)*4,['#b5577a','#fff','#6d5a9c','#d98a63','#fff'][i],'rx="3"')).join('')+[54,84,112].map(a=>R(x+a,336,22,16,'#fff','rx="4"')+R(x+a,343,22,3,'#b5577a')).join('') },
+];
+const W = 290;
+const avenue = buildings.map(({ sign, color, top, inside }, i) => {
+  const x = 75 + i * W;
+  const round = i % 2 === 0;
+  const upper = [28, 112, 196].map((a, k) => win(x + a, top + 24, 58, 170 - top, (i + k) % 3 !== 1, round) + `<path d="M${x + a + 29} ${top + (round ? 26 : 24)}V194" stroke="#d9b48f" stroke-width="1.6"/>`).join("");
+  return R(x, top, W - 6, 340, color) + R(x - 5, top - 8, W + 4, 9, "#d9b48f") + R(x, top + 6, W - 6, 2, "#d9b48f", 'opacity=".5"') + upper
+    + R(x, 208, W - 6, 34, "#1a0f33") + R(x, 206, W - 6, 2.5, "#d9b48f") + R(x, 241, W - 6, 2.5, "#d9b48f")
+    + `<text x="${x + 142}" y="231" text-anchor="middle" font-family="Outfit, sans-serif" font-size="17" letter-spacing="4" font-weight="500" fill="#ffe3bd">${sign}</text>`
+    + win(x + 22, 258, 142, 122, true, false) + inside(x)
+    + win(x + 190, 254, 68, 130, true, round) + R(x + 224, round ? 262 : 256, 2, 126, "#a8694f") + R(x + 216, 322, 3, 18, "#5b2f52") + R(x + 230, 322, 3, 18, "#5b2f52")
+    + R(x, 384, W - 6, 12, "#d9bfc0") + plant(x + 177) + plant(x + 270);
+}).join("");
+---
+
+<div class="avenue" role="img" aria-label="Illustration: an elegant avenue in the evening with an interior studio, a property firm, a dental and skin clinic, a spa and salon, and a home cleaning company">
+  <svg viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="avenue-glow" x2="0" y2="1"><stop stop-color="#ffe9c9" /><stop offset="1" stop-color="#f7bd80" /></linearGradient>
+      <radialGradient id="avenue-halo"><stop stop-color="#ffd9a0" stop-opacity=".55" /><stop offset="1" stop-color="#ffd9a0" stop-opacity="0" /></radialGradient>
+    </defs>
+    <g set:html={stars + hills} />
+    <ellipse cx="800" cy="330" rx="800" ry="160" fill="url(#avenue-halo)" opacity=".4" />
+    <g set:html={cypress(35, 190) + cypress(1562, 190) + avenue} />
+    <rect y="396" width="1600" height="64" fill="#1d1136" />
+    <rect y="396" width="1600" height="3" fill="#d9b48f" />
+    {buildings.map((_, i) => <ellipse cx={169 + i * W} cy="418" rx="96" ry="13" fill="#ffd9a0" opacity=".17" />)}
+  </svg>
+</div>
+
+<style>
+  .avenue { margin-top: 32px; }
+  .avenue svg { display: block; width: 100%; height: max(330px, 28.75vw); }
+</style>
