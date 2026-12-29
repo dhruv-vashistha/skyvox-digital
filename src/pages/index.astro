@@ -5,8 +5,10 @@ import Footer from "../components/Footer.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import Testimonials from "../components/Testimonials.astro";
 import Photo from "../components/Photo.astro";
+import Portrait from "../components/Portrait.astro";
+import Street from "../components/Street.astro";
 import CaseCard from "../components/CaseCard.astro";
-import { home, services, whatsappLink, work } from "../content";
+import { home, services, team, whatsappLink, work } from "../content";
 
 const { hero, industries, process, promises, about, faqs, contact } = home;
 const pack = home.package;
@@ -28,99 +30,52 @@ const schema = faqs.hidden ? [] : [{
 
   <main>
     <!-- HERO -->
-    <section class="hero container" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="status-dot"></span>
-          {hero.kicker}
-        </div>
-
-        <h1>
-          {hero.start}{" "}
-          <span class="gradient-text">{hero.highlight}</span>
-          <span class="heading-last">{hero.end}<span class="period">.</span></span>
-        </h1>
-
-        <p class="hero-description">{hero.text}</p>
-
+    <section class="hero" id="home">
+      <div class="container hero-copy">
+        <h1>{hero.headline}</h1>
+        <p>{hero.text}</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#contact" data-track="cta_click" data-track-label={`Hero: ${hero.button}`}>
-            {hero.button} <span>↗</span>
-          </a>
+          <a class="button button-primary" href="#contact" data-track="cta_click" data-track-label={`Hero: ${hero.button}`}>{hero.button}</a>
           {whatsappLink && (
-            <a class="button button-outline" href={whatsappLink} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="Hero">
+            <a class="button button-glass" href={whatsappLink} target="_blank" rel="noopener" data-track="whatsapp_click" data-track-label="Hero">
               {hero.whatsappButton}
             </a>
           )}
         </div>
       </div>
-
-      <div class="hero-art">
-        <div class="art-glow"></div>
-        {hero.photo ? <Photo id={hero.photo} class="hero-photo" eager /> : (
-          <div class="example" role="img" aria-label="Example: a cleaning business's page on a phone, and an enquiry from it saved to a sheet">
-            <div class="phone">
-              <span class="example-tag">EXAMPLE PAGE</span>
-              <strong>Home cleaning, done properly.</strong>
-              <p>Your services, prices and photos on one clear page.</p>
-              <div class="phone-row"><span>Deep clean</span><span>Your price</span></div>
-              <div class="phone-row"><span>Sofa and carpet</span><span>Your price</span></div>
-              <div class="phone-button">WhatsApp to book</div>
-              <div class="phone-button light">Send an enquiry</div>
-            </div>
-            <div class="note-card note-enquiry"><b>New enquiry</b><span>Deep clean, 2 BHK, Saturday</span></div>
-            <div class="note-card note-saved"><b>✓ Saved to your sheet</b><span>Nothing gets forgotten</span></div>
-          </div>
-        )}
-      </div>
+      {hero.photo ? <div class="container hero-photo-wrap"><Photo id={hero.photo} class="page-photo" sizes="(max-width: 1208px) 100vw, 1160px" eager /></div> : <Street />}
     </section>
 
     <!-- PACKAGE -->
     {!pack.hidden && (
-      <section class="muted-band" id="package">
-        <div class="section container">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">WHAT YOU GET</span>
-              <h2>{pack.heading}<br /><span class="muted-heading">{pack.heading2}</span></h2>
-            </div>
-          </div>
-          <div class="package">
-            <div class="package-head">
-              <div>
-                <h3>{pack.name}</h3>
-                <p>{pack.text}</p>
-              </div>
-              <a class="button button-primary" href="#contact" data-track="cta_click" data-track-label={`Package: ${hero.button}`}>
-                {hero.button} <span>↗</span>
-              </a>
-            </div>
-            <div class="package-parts">
-              <div>
-                <span class="section-kicker">SETUP</span>
-                {!pack.hidePrices && <p class="price">{pack.setupPrice} <span>once</span></p>}
-                <p class="part-note">{pack.setupTime}</p>
-                <ul>{pack.setup.map((item) => <li>{item}</li>)}</ul>
-              </div>
-              <div>
-                <span class="section-kicker">EVERY MONTH</span>
-                {!pack.hidePrices && <p class="price">{pack.monthlyPrice} <span>a month</span></p>}
-                <p class="part-note">Starts after setup</p>
-                <ul>{pack.monthly.map((item) => <li>{item}</li>)}</ul>
-              </div>
-            </div>
-            <p class="package-note">{pack.hidePrices && "Ask us for a price. "}{pack.note}</p>
+      <section class="section container" id="package">
+        <div class="section-heading">
+          <div>
+            <h2>{pack.name}</h2>
+            <p class="package-text">{pack.text}</p>
           </div>
         </div>
+        <div class="package-parts">
+          <div class="setup">
+            <h3>{pack.setupTitle}</h3>
+            {!pack.hidePrices && <p class="price">{pack.setupPrice} <span>once</span></p>}
+            <ul>{pack.setup.map((item) => <li>{item}</li>)}</ul>
+          </div>
+          <div class="monthly">
+            <h3>{pack.monthlyTitle}</h3>
+            {!pack.hidePrices && <p class="price">{pack.monthlyPrice} <span>a month</span></p>}
+            <ul>{pack.monthly.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </div>
+        <p class="package-note">{pack.hidePrices && "Ask us for a price. "}{pack.note}</p>
       </section>
     )}
 
     <!-- WHO WE HELP -->
     {!industries.hidden && (
-      <section class="section container" id="who-we-help">
+      <section class="muted-band" id="who-we-help"><div class="section container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">WHO WE HELP</span>
             <h2>{industries.heading}<br /><span class="muted-heading">{industries.heading2}</span></h2>
           </div>
           <p class="section-side-text">{industries.text}</p>
@@ -130,7 +85,7 @@ const schema = faqs.hidden ? [] : [{
             <article class="plain-card"><h3>{item.title}</h3><p>{item.description}</p></article>
           ))}
         </div>
-      </section>
+      </div></section>
     )}
 
     <!-- RESULTS: only real case studies -->
@@ -138,7 +93,6 @@ const schema = faqs.hidden ? [] : [{
       <section class="section container" id="work">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">RESULTS</span>
             <h2>{home.work.heading}<br /><span class="muted-heading">{home.work.heading2}</span></h2>
           </div>
           <p class="section-side-text">{home.work.text}</p>
@@ -150,34 +104,30 @@ const schema = faqs.hidden ? [] : [{
 
     <!-- PROCESS -->
     {!process.hidden && (
-      <section class="muted-band" id="how-it-works"><div class="section container">
+      <section class="section container" id="how-it-works">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">HOW IT WORKS</span>
             <h2>{process.heading}<br /><span class="muted-heading">{process.heading2}</span></h2>
           </div>
           <p class="section-side-text">{process.text}</p>
         </div>
 
         <div class="process-grid">
-          {process.steps.map((step, i) => (
+          {process.steps.map((step) => (
             <article class="process-card">
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <div class="process-line"></div>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
             </article>
           ))}
         </div>
-      </div></section>
+      </section>
     )}
 
     <!-- PROMISES -->
     {!promises.hidden && (
-      <section class="section container" id="promises">
+      <section class="promise-band" id="promises"><div class="section container">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">STRAIGHT ANSWERS</span>
             <h2>{promises.heading}<br /><span class="muted-heading">{promises.heading2}</span></h2>
           </div>
         </div>
@@ -185,22 +135,22 @@ const schema = faqs.hidden ? [] : [{
           <div class="yes"><h3>{promises.yesTitle}</h3><ul>{promises.yes.map((item) => <li>{item}</li>)}</ul></div>
           <div class="no"><h3>{promises.noTitle}</h3><ul>{promises.no.map((item) => <li>{item}</li>)}</ul></div>
         </div>
-      </section>
+      </div></section>
     )}
 
     <!-- ABOUT -->
     {!about.hidden && (
-      <section class="muted-band" id="about">
+      <section id="about">
         <div class="section container about-section">
-          <div class="about-visual">
-            {about.photo ? <Photo id={about.photo} class="cover-photo" sizes="(max-width: 650px) 100vw, 560px" /> : <>
-              <div class="about-big-type">JUDGE US<br /><span>BY THE</span><br />WORK.</div>
-              <div class="about-orbit"></div>
-            </>}
-          </div>
+          {about.photo ? <Photo id={about.photo} class="about-photo" sizes="(max-width: 650px) 100vw, 560px" /> : (
+            <div class="partners">
+              {team.slice(0, 2).map((m, i) => (
+                <figure><Portrait photo={m.photo} night={i % 2 === 1} /><figcaption><strong>{m.name}</strong>{m.role}</figcaption></figure>
+              ))}
+            </div>
+          )}
           <div class="about-copy">
-            <span class="section-kicker">WHO WE ARE</span>
-            <h2>{about.heading}<br /><span class="gradient-text">{about.highlight}</span></h2>
+            <h2>{about.heading}<br /><span class="muted-heading">{about.highlight}</span></h2>
             <p>{about.text}</p>
             <p>{about.text2}</p>
             <a href="/about/" class="button button-dark">Get to know us <span>↗</span></a>
@@ -210,17 +160,15 @@ const schema = faqs.hidden ? [] : [{
     )}
 
     <Testimonials
-      kicker="KIND WORDS"
       heading={home.testimonials.heading}
       heading2={home.testimonials.heading2}
       text={home.testimonials.text}
     />
 
     <!-- SERVICES -->
-    <section class="section container" id="services">
+    <section class="muted-band" id="services"><div class="section container">
       <div class="section-heading">
         <div>
-          <span class="section-kicker">ALL SERVICES</span>
           <h2>{home.services.heading}<br /><span class="muted-heading">{home.services.heading2}</span></h2>
         </div>
         <p class="section-side-text">{home.services.text}</p>
@@ -242,14 +190,13 @@ const schema = faqs.hidden ? [] : [{
           </article>
         ))}
       </div>
-    </section>
+    </div></section>
 
     <!-- QUESTIONS -->
     {!faqs.hidden && (
-      <section class="container faq-section" id="questions">
+      <section class="section container faq-section" id="questions">
         <div class="section-heading">
           <div>
-            <span class="section-kicker">QUESTIONS</span>
             <h2>Good to know.</h2>
           </div>
         </div>
@@ -271,104 +218,69 @@ const schema = faqs.hidden ? [] : [{
 </Layout>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; padding-top: 64px; padding-bottom: 84px; }
-  .hero .eyebrow { line-height: 1.5; }
-  h1 { margin: 25px 0 22px; font: 700 clamp(48px, 5.7vw, 72px)/1.02 "Space Grotesk", sans-serif; letter-spacing: -3.5px; }
-  .heading-last { display: block; }
-  .period { color: #7057ef; }
-  .hero-description { max-width: 500px; margin-bottom: 0; color: #666579; font-size: 18px; line-height: 1.7; }
-  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-  .button-outline { border: 1px solid #cfc9e6; background: white; }
+  .hero { overflow: hidden; background: linear-gradient(#1b1444, #4b2170 38%, #a93a75 66%, #ff9a66 92%); color: white; text-align: center; }
+  .hero-copy { padding-top: 52px; padding-bottom: 34px; }
+  h1 { max-width: 880px; margin: 0 auto; font: 700 clamp(41px, 6vw, 76px)/1.03 "Outfit", sans-serif; letter-spacing: -1.8px; text-wrap: balance; }
+  .hero-copy p { max-width: 580px; margin: 20px auto 0; font-size: 21px; line-height: 1.5; }
+  .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .button-glass { background: #ffffff24; box-shadow: inset 0 0 0 1.5px #ffffff88; }
+  .button-glass:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+  .hero-photo-wrap { padding-bottom: 70px; }
 
-  .hero-art { min-height: 480px; position: relative; display: grid; place-items: center; }
-  .art-glow { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, #b6a6ff66, #f4c8e955 48%, transparent 72%); filter: blur(8px); }
-  .example { position: relative; z-index: 2; width: 270px; }
-  .phone { padding: 40px 22px 36px; border: 8px solid #17172b; border-radius: 36px; background: white; box-shadow: 0 35px 90px #5d4ba838; }
-  .phone strong { display: block; margin: 16px 0 10px; font: 700 27px/1.08 "Space Grotesk", sans-serif; letter-spacing: -1px; }
-  .phone p { margin-bottom: 14px; color: #666579; font-size: 14px; line-height: 1.55; }
-  .example-tag { padding: 5px 9px; border-radius: 5px; background: #f0edff; color: #5540c4; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
-  .phone-row { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #eeedf5; font-size: 13px; }
-  .phone-row span:last-child { color: #77758a; }
-  .phone-button { margin-top: 10px; padding: 12px; border-radius: 10px; background: #25d366; color: #0b2a1a; font-size: 14px; font-weight: 700; text-align: center; }
-  .phone-button.light { background: #f0edff; color: #5540c4; }
-  .note-card { position: absolute; display: grid; gap: 3px; padding: 13px 16px; border-radius: 12px; background: white; box-shadow: 0 14px 38px #35275b2b; font-size: 13px; white-space: nowrap; }
-  .note-card span { color: #666579; }
-  .note-enquiry { top: -34px; right: -84px; }
-  .note-saved { bottom: -38px; left: -76px; }
-  .note-saved b { color: #2f7a3c; }
+  .package-text { max-width: 600px; margin: 14px 0 0; color: #5f4a6e; font-size: 19px; line-height: 1.55; }
+  .package-parts, .promises { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .package-parts > div { padding: 38px 36px; border-radius: 26px; }
+  .setup { background: white; box-shadow: 0 18px 50px #4b217020; }
+  .monthly { background: linear-gradient(140deg, #4b2170, #a93a75); color: white; }
+  .package-parts h3 { margin: 0; font: 600 19px "Outfit", sans-serif; }
+  .price { margin: 10px 0 0; color: #a93a75; font: 700 clamp(44px, 5vw, 58px)/1.1 "Outfit", sans-serif; letter-spacing: -1.5px; }
+  .monthly .price { color: #ffd096; }
+  .price span { font-size: 19px; font-weight: 500; letter-spacing: 0; }
+  .package-parts ul, .promises ul { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.45; }
+  .package-parts li, .promises li { position: relative; padding-left: 32px; }
+  .package-parts li::before, .promises .yes li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 15px; height: 8px; border: solid currentColor; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+  .package-note { margin: 26px 0 0; color: #5f4a6e; font-size: 16px; line-height: 1.55; }
 
-  .package { padding: 40px; border-radius: 20px; background: white; box-shadow: 0 24px 60px #29204c12; }
-  .package-head { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
-  .package-head h3 { margin-bottom: 8px; font: 700 30px "Space Grotesk", sans-serif; letter-spacing: -1px; }
-  .package-head p { max-width: 560px; margin: 0; color: #666579; font-size: 16px; line-height: 1.7; }
-  .package-head .button { flex: none; }
-  .package-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 34px; padding-top: 34px; border-top: 1px solid #eeedf5; }
-  .price { margin: 14px 0 0; font: 700 42px/1.1 "Space Grotesk", sans-serif; letter-spacing: -1.5px; }
-  .price span { color: #77758a; font: 500 16px "DM Sans", sans-serif; letter-spacing: 0; }
-  .part-note { margin: 8px 0 20px; color: #77758a; font-size: 14px; }
-  .package ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
-  .package li { position: relative; padding-left: 28px; }
-  .package li::before { content: "✓"; position: absolute; left: 0; color: #7057ef; font-weight: 800; }
-  .package-note { margin: 32px 0 0; color: #77758a; font-size: 14px; line-height: 1.6; }
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .process-card { padding-top: 22px; border-top: 5px solid #a93a75; }
+  .process-card h3 { margin-bottom: 8px; font: 700 24px "Outfit", sans-serif; }
+  .process-card p { margin: 0; color: #5f4a6e; font-size: 17px; line-height: 1.55; }
 
-  .promises { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .promises > div { padding: 34px 32px; border-radius: 18px; }
-  .promises .yes { background: #e9f8dc; }
-  .promises .no { background: #ffe9ee; }
-  .promises h3 { margin-bottom: 18px; font: 700 24px "Space Grotesk", sans-serif; }
-  .promises ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
-  .promises li { position: relative; padding-left: 28px; }
-  .promises li::before { content: "✓"; position: absolute; left: 0; color: #2f7a3c; font-weight: 800; }
-  .promises .no li::before { content: "✕"; color: #b3304a; }
+  .promise-band { background: linear-gradient(#1b1444, #4b2170); color: white; }
+  .promise-band .muted-heading { color: #ffc98a; }
+  .promises > div { padding: 36px; border-radius: 26px; }
+  .promises .yes { background: #ffc06e; color: #2a1246; }
+  .promises .no { background: #ffffff1c; }
+  .promises h3 { margin: 0; font: 700 28px "Outfit", sans-serif; }
+  .promises .no li::before { content: "✕"; position: absolute; left: 3px; color: #ffa7b6; font-weight: 700; }
 
   .work-foot { margin: 32px 0 0; }
 
   .about-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
-  .about-visual { min-height: 400px; position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 18px; background: linear-gradient(135deg, #ddd5ff, #fbe5f1); }
-  .about-big-type { position: relative; z-index: 2; color: #30234e; font: 700 clamp(44px, 5.4vw, 68px)/.92 "Space Grotesk", sans-serif; letter-spacing: -3.5px; }
-  .about-big-type span { color: #7057ef; }
-  .about-orbit { position: absolute; width: 370px; height: 370px; border: 1px solid #9d8ae855; border-radius: 50%; }
-  .about-copy h2 { margin-bottom: 25px; font-size: clamp(36px, 4.4vw, 52px); }
-  .about-copy > p { color: #666579; font-size: 16px; line-height: 1.8; }
+  .partners { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .partners figure { margin: 0; }
+  .partners figure:nth-child(2) { margin-top: 44px; }
+  .partners figcaption { margin-top: 14px; color: #5f4a6e; font-size: 16px; }
+  .partners strong { display: block; color: #2a1246; font-size: 20px; }
+  :global(.about-photo) { width: 100%; height: auto; max-height: 460px; border-radius: 26px; object-fit: cover; }
+  .about-copy h2 { margin-bottom: 22px; font-size: clamp(34px, 4.2vw, 50px); }
+  .about-copy > p { color: #5f4a6e; font-size: 18px; line-height: 1.6; }
 
-  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .process-card > span { color: #7057ef; font-size: 13px; font-weight: 800; }
-  .process-line { height: 1px; position: relative; margin: 17px 0 25px; background: #dcd8eb; }
-  .process-line::before { content: ""; position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: #7057ef; }
-  .process-card h3 { margin-bottom: 9px; font: 700 21px "Space Grotesk", sans-serif; }
-  .process-card p { max-width: 230px; color: #666579; font-size: 15px; line-height: 1.7; }
-
-  .faq-section { padding-bottom: 20px; }
-
-  @media (max-width: 1100px) {
-    .note-enquiry { right: -40px; }
-    .note-saved { left: -40px; }
-  }
+  .faq-section { padding-bottom: 0; }
 
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; padding-top: 48px; }
     .about-section { gap: 45px; }
-    .process-grid { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
-    .package-head { flex-direction: column; align-items: flex-start; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 34px 24px; }
   }
 
   @media (max-width: 650px) {
-    .hero { gap: 34px; padding-top: 38px; padding-bottom: 64px; }
-    h1 { margin-top: 20px; font-size: clamp(42px, 12.4vw, 56px); letter-spacing: -2.5px; }
-    .hero-description { font-size: 17px; }
-    .hero-art { min-height: 480px; }
-    .art-glow { width: 320px; height: 320px; }
-    .example { width: 250px; }
-    .note-enquiry { right: -30px; }
-    .note-saved { left: -30px; }
-    .package { padding: 26px 22px; }
-    .package-parts { grid-template-columns: 1fr; gap: 36px; }
-    .promises { grid-template-columns: 1fr; }
-    .promises > div { padding: 26px 22px; }
+    .hero-copy { padding-top: 34px; padding-bottom: 20px; }
+    h1 { letter-spacing: -1px; }
+    .hero-copy p { font-size: 19px; }
+    .package-parts, .promises { grid-template-columns: 1fr; }
+    .package-parts > div, .promises > div { padding: 28px 24px; }
     .about-section { display: flex; flex-direction: column; align-items: stretch; }
-    .about-visual { min-height: 300px; }
-    .process-card h3 { font-size: 18px; }
   }
 
-  @media (max-width: 400px) { .process-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .process-grid { grid-template-columns: 1fr; } }
 </style>

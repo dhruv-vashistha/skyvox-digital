@@ -70,6 +70,13 @@ export async function photoFile(name: string): Promise<ArrayBuffer> {
   return response.arrayBuffer();
 }
 
+/**
+ * Two empty partner cards, shown until team members are added in Admin > Website pages > About.
+ * The owner asked for these; other empty sections stay off the site.
+ */
+const partner = { name: "Partner", role: "Co-founder, SkyVoxDigital", bio: "", photo: "", linkedin: "" };
+export const team = about.team.members.length ? about.team.members : [partner, partner];
+
 /** The Our work page is linked and listed only once it has a real case study. */
 export const hasCases = work.cases.items.length > 0;
 

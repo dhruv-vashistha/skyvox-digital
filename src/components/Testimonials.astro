@@ -1,8 +1,8 @@
 ---
 import { everywhere } from "../content";
 
-type Props = { kicker: string; heading: string; heading2: string; text?: string };
-const { kicker, heading, heading2, text } = Astro.props;
+type Props = { heading: string; heading2: string; text?: string };
+const { heading, heading2, text } = Astro.props;
 const { items, hidden } = everywhere.testimonials;
 ---
 
@@ -10,7 +10,6 @@ const { items, hidden } = everywhere.testimonials;
   <section class="section container" id="testimonials">
     <div class="section-heading">
       <div>
-        <span class="section-kicker">{kicker}</span>
         <h2>{heading}<br /><span class="muted-heading">{heading2}</span></h2>
       </div>
       {text && <p class="section-side-text">{text}</p>}

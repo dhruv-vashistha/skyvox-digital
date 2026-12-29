@@ -2,7 +2,7 @@
 
 These sections stay off the site until they're filled in, and appear by themselves once they are.
 In **Admin → Website pages**, pages with an empty section say "to fill". Use only real people,
-clients, quotes and results.
+clients, quotes and results. The exception is the team: Home and About show two empty photo cards until people are added.
 
 | What | Where to edit in Admin → Website pages |
 | --- | --- |
@@ -17,7 +17,6 @@ Already on the site, but still worth doing:
 | What | Where |
 | --- | --- |
 | Package name, prices and what is included | Home → Package |
-| Photo of both partners | Home → Who we are |
 | Social profile links | On every page → Contact details |
 | Review the service page texts, which are a first draft | Each service |
 | Analytics account (Cloudflare Web Analytics token, GA4 id or Plausible domain) | `src/config/site.ts` → `analytics` |

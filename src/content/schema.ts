@@ -27,11 +27,11 @@ const everywhere = {
   cta: section(
     "Contact box",
     {
-      kicker: text("Small heading", "HAVE A PROJECT IN MIND?"),
+      kicker: text("Small heading", "Have something in mind?"),
       text: longText("Text", "Have an idea, a business to grow or a challenge to solve? Tell us a little about it and we'll reply within one working day."),
-      foot: text("Bottom line", "YOUR NEXT CHAPTER STARTS HERE."),
+      foot: text("Bottom line", "We reply within one working day"),
     },
-    { hint: "The purple box with the enquiry form at the end of every page." },
+    { hint: "The dark box with the enquiry form at the end of every page." },
   ),
   testimonials: section(
     "Client testimonials",
@@ -50,23 +50,18 @@ const everywhere = {
 
 const home = {
   hero: section("Top of the page", {
-    kicker: text("Small heading", "WEBSITES AND MARKETING FOR LOCAL BUSINESS"),
-    start: text("Headline, first word", "More"),
-    highlight: text("Headline, coloured word", "enquiries"),
-    end: text("Headline, last line", "for local service businesses", { hint: "The full stop is added for you." }),
+    headline: text("Headline", "More enquiries for local service businesses"),
     text: longText("Text", "We build your page, fix your Google profile and make sure every enquiry gets a reply."),
     button: text("Button", "Get a free check"),
     whatsappButton: text("WhatsApp button", "WhatsApp us"),
-    photo: photo("Photo", "Replaces the example phone. An upright photo works best."),
+    photo: photo("Photo", "Replaces the street picture. A wide photo works best."),
   }),
   package: section(
     "Package",
     {
-      heading: text("Heading", "One package."),
-      heading2: text("Heading, grey line", "Everything to get enquiries."),
       name: text("Package name", "Local Enquiry Starter"),
-      text: longText("Text", "For cleaning, pest control, painting, appliance repair and other home-service businesses."),
-      setupTime: text("Setup, how long", "Ready in 2 weeks"),
+      text: longText("Text", "One package for cleaning, pest control, painting, appliance repair and other home-service businesses."),
+      setupTitle: text("Setup heading", "Setup, ready in 2 weeks"),
       setupPrice: text("Setup price", "₹20,000", { hint: "Paid once." }),
       setup: lines("Setup includes", [
         "One-page website for your business",
@@ -74,6 +69,7 @@ const home = {
         "WhatsApp button and enquiry form",
         "A sheet that logs every enquiry",
       ]),
+      monthlyTitle: text("Monthly heading", "Every month after that"),
       monthlyPrice: text("Monthly price", "₹10,000", { hint: "Shown with \"a month\"." }),
       monthly: lines("Every month includes", [
         "Local SEO work, so nearby customers find you",
@@ -91,7 +87,7 @@ const home = {
     "Results",
     {
       heading: text("Heading", "Real clients."),
-      heading2: text("Heading, grey line", "Real numbers."),
+      heading2: text("Heading, second line", "Real numbers."),
       text: longText("Text", "What we did for local businesses, and what changed."),
       hidden: hide,
     },
@@ -99,7 +95,7 @@ const home = {
   ),
   process: section("How it works", {
     heading: text("Heading", "How it works."),
-    heading2: text("Heading, grey line", "Four simple steps."),
+    heading2: text("Heading, second line", "Four simple steps."),
     text: longText("Text", "Start with a free check. You decide after you have seen it."),
     steps: list("Steps", "step", "title", { title: text("Name"), description: longText("Text", "", { max: 300 }) }, [
       { title: "Free check", description: "We send a short recording of the first thing we would fix online." },
@@ -113,14 +109,14 @@ const home = {
     "Services",
     {
       heading: text("Heading", "Need something else?"),
-      heading2: text("Heading, grey line", "We do that too."),
+      heading2: text("Heading, second line", "We do that too."),
       text: longText("Text", "Each service is also available on its own."),
     },
     { hint: "Edit the four service cards on each service's own page." },
   ),
   industries: section("Who we help", {
     heading: text("Heading", "Made for businesses"),
-    heading2: text("Heading, grey line", "that go to the customer."),
+    heading2: text("Heading, second line", "that go to the customer."),
     text: longText("Text", "Each trade gets asked different things, so each page is built differently."),
     items: list("Businesses", "business type", "title", { title: text("Name"), description: longText("Text", "", { max: 300 }) }, [
       { title: "Home cleaning", description: "Show your services, starting prices and before-and-after photos, with booking on WhatsApp." },
@@ -134,7 +130,7 @@ const home = {
   }),
   promises: section("What we promise", {
     heading: text("Heading", "What we promise,"),
-    heading2: text("Heading, grey line", "and what we don't."),
+    heading2: text("Heading, second line", "and what we don't."),
     yesTitle: text("First list, title", "We will"),
     yes: lines("First list", [
       "Put the work, the price and the dates in writing before we start",
@@ -156,14 +152,14 @@ const home = {
     highlight: text("Heading, coloured words", "run by two partners"),
     text: longText("Text", "We are new, and we would rather show you than promise you. You talk directly to the people doing the work."),
     text2: longText("Text, second paragraph", "That is why everyone starts with a free check: you see how we work before you pay for anything."),
-    photo: photo("Photo", "Replaces the artwork beside the text. A photo of both partners works best."),
+    photo: photo("Photo", "Replaces the partner cards beside the text."),
     hidden: hide,
   }),
   testimonials: section(
     "Testimonials heading",
     {
       heading: text("Heading", "Kind words."),
-      heading2: text("Heading, grey line", "From real clients."),
+      heading2: text("Heading, second line", "From real clients."),
       text: longText("Text", "Feedback from the people we've worked with."),
     },
     { hint: "Shown once you add a real quote in On every page." },
@@ -296,18 +292,18 @@ const about = {
     "Team",
     {
       heading: text("Heading", "The people"),
-      heading2: text("Heading, grey line", "behind the work."),
-      text: longText("Text", "A small team of designers, developers and marketers."),
+      heading2: text("Heading, second line", "behind the work."),
+      text: longText("Text", "You talk directly to the people doing the work."),
       members: list("Team members", "team member", "name", {
         name: text("Name"),
         role: text("Role"),
         bio: longText("Short bio", "", { max: 500 }),
-        photo: photo("Photo", "Cropped to a circle."),
+        photo: photo("Photo", "An upright photo works best."),
         linkedin: text("LinkedIn link", "", { format: "url", example: "https://www.linkedin.com/in/…" }),
       }),
       hidden: hide,
     },
-    { needs: "members" },
+    { needs: "members", hint: "Home and About show two empty photo cards until you add people here." },
   ),
   seo: seo(
     "About | SkyVoxDigital",

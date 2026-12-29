@@ -19,7 +19,6 @@ const categories = [...new Set(cases.items.map((c) => c.category).filter(Boolean
   <Header />
   <main>
     <PageHero
-      kicker="OUR WORK"
       title={hasCases ? hero.title : "Our first results"}
       accent={hasCases ? hero.accent : "are on the way."}
       text={hasCases ? hero.text : "We are a new agency. We will publish case studies here when we have real numbers and the client's permission."}
@@ -44,10 +43,10 @@ const categories = [...new Set(cases.items.map((c) => c.category).filter(Boolean
 </Layout>
 
 <style>
-  .work-list { padding-bottom: 30px; }
+  .work-list { padding-top: 70px; padding-bottom: 30px; }
   .case-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  .case-filters button { padding: 9px 16px; border: 1px solid #e3e0f0; border-radius: 99px; background: white; color: #666579; font-size: 14px; font-weight: 600; }
-  .case-filters button[aria-pressed="true"] { border-color: #17172b; background: #17172b; color: white; }
+  .case-filters button { padding: 9px 16px; border: 1px solid #e8cdb9; border-radius: 99px; background: white; color: #5f4a6e; font-size: 14px; font-weight: 600; }
+  .case-filters button[aria-pressed="true"] { border-color: #2a1246; background: #2a1246; color: white; }
 </style>
 
 <script>

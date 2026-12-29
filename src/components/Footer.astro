@@ -18,24 +18,24 @@ const social = [
       <p class="footer-tag">{footer.tagline}</p>
     </div>
     <nav aria-label="Services">
-      <span class="footer-title">SERVICES</span>
+      <span class="footer-title">Services</span>
       {services.map((s) => <a href={`/services/${s.slug}/`}>{s.title}</a>)}
     </nav>
     <nav aria-label="Company">
-      <span class="footer-title">COMPANY</span>
-      <a href="/about/">{about.team.members.length > 0 && !about.team.hidden ? "About & team" : "About"}</a>
+      <span class="footer-title">Company</span>
+      <a href="/about/">{!about.team.hidden ? "About & team" : "About"}</a>
       {hasCases && <a href="/work/">Case studies</a>}
       {testimonials.items.length > 0 && !testimonials.hidden && <a href="/about/#testimonials">Testimonials</a>}
       <a href="/client">Client login</a>
     </nav>
     <div>
-      <span class="footer-title">CONTACT</span>
+      <span class="footer-title">Contact</span>
       <a href={`mailto:${contact.email}`} data-track="email_click" data-track-label="Footer email">{contact.email}</a>
       {social.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
     </div>
   </div>
   <div class="footer container">
     <span class="copyright">© {new Date().getFullYear()} SkyVoxDigital</span>
-    <a href="#" class="back-top">BACK TO TOP ↑</a>
+    <a href="#" class="back-top">Back to top ↑</a>
   </div>
 </footer>
