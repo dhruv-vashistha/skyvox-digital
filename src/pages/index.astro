@@ -6,7 +6,7 @@ import ContactCTA from "../components/ContactCTA.astro";
 import Testimonials from "../components/Testimonials.astro";
 import Photo from "../components/Photo.astro";
 import Portrait from "../components/Portrait.astro";
-import Street from "../components/Street.astro";
+import Avenue from "../components/Avenue.astro";
 import CaseCard from "../components/CaseCard.astro";
 import { home, services, team, whatsappLink, work } from "../content";
 
@@ -43,7 +43,7 @@ const schema = faqs.hidden ? [] : [{
           )}
         </div>
       </div>
-      {hero.photo ? <div class="container hero-photo-wrap"><Photo id={hero.photo} class="page-photo" sizes="(max-width: 1208px) 100vw, 1160px" eager /></div> : <Street />}
+      {hero.photo ? <div class="container hero-photo-wrap"><Photo id={hero.photo} class="page-photo" sizes="(max-width: 1208px) 100vw, 1160px" eager /></div> : <Avenue />}
     </section>
 
     <!-- PACKAGE -->
@@ -218,9 +218,9 @@ const schema = faqs.hidden ? [] : [{
 </Layout>
 
 <style>
-  .hero { overflow: hidden; background: linear-gradient(#1b1444, #4b2170 38%, #a93a75 66%, #ff9a66 92%); color: white; text-align: center; }
-  .hero-copy { padding-top: 52px; padding-bottom: 34px; }
-  h1 { max-width: 880px; margin: 0 auto; font: 700 clamp(41px, 6vw, 76px)/1.03 "Outfit", sans-serif; letter-spacing: -1.8px; text-wrap: balance; }
+  .hero { overflow: hidden; background: linear-gradient(#1b1444, #2b1650 45%, #5f2a63 78%, #a8557a); color: white; text-align: center; }
+  .hero-copy { padding-top: 52px; }
+  h1 { max-width: 880px; margin: 0 auto; font: 500 clamp(41px, 6vw, 76px)/1.03 "Outfit", sans-serif; letter-spacing: -1.8px; text-wrap: balance; }
   .hero-copy p { max-width: 580px; margin: 20px auto 0; font-size: 21px; line-height: 1.5; }
   .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
   .button-glass { background: #ffffff24; box-shadow: inset 0 0 0 1.5px #ffffff88; }
