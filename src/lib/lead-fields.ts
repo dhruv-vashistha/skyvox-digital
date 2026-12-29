@@ -6,11 +6,14 @@ export type LeadField = (typeof LEAD_FIELDS)[number];
 
 const MAX_LENGTH = 160;
 
+/** Someone can pick several services. They are checked and saved as one line. */
+export const joinServices = (picked: string[]) => [...new Set(picked)].join(", ");
+
 /** Returns what is wrong with a (trimmed) answer, or "" when it is fine. */
 export function leadFieldError(field: LeadField, value: string): string {
   switch (field) {
     case "service":
-      return (SERVICES as readonly string[]).includes(value) ? "" : "Please pick one. \"Not sure yet\" is fine.";
+      return value.split(", ").every((v) => (SERVICES as readonly string[]).includes(v)) ? "" : "Please pick at least one. \"Not sure yet\" is fine.";
     case "company":
       if (!value) return "Please add your business name.";
       return value.length > MAX_LENGTH ? "That name is too long." : "";

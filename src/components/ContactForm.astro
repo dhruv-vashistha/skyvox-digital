@@ -33,8 +33,9 @@ const { service: preselect = "" } = Astro.props as { service?: string };
       ) : (
         <fieldset class="step current" data-step="service">
           <legend><span class="mark" aria-hidden="true">💡</span>What do you need?</legend>
+          <p class="hint">Pick as many as you like.</p>
           <div class="choices">
-            {SERVICES.map((s, i) => <label class="choice" style={`--i:${i}`}><input type="radio" name="service" value={s} /><span>{s}</span></label>)}
+            {SERVICES.map((s, i) => <label class="choice" style={`--i:${i}`}><input type="checkbox" name="service" value={s} /><span>{s}</span></label>)}
           </div>
           <small class="field-error" role="alert" data-error-for="service"></small>
         </fieldset>
@@ -73,13 +74,14 @@ const { service: preselect = "" } = Astro.props as { service?: string };
         <span class="party" aria-hidden="true" data-party>🎉</span>
         <h3>{thanks.map((word, i) => <><span style={`--i:${i}`}>{word}</span>{" "}</>)}</h3>
         <p>Hoping for a great future together.</p>
+        <p>We'll get back to you soon!</p>
       </div>
     </form>
   </dialog>
 </div>
 
 <script>
-  import { leadFieldError, type LeadField } from "../lib/lead-fields";
+  import { joinServices, leadFieldError, type LeadField } from "../lib/lead-fields";
 
   type Turnstile = { render: (el: HTMLElement, options: object) => string; reset: (id?: string) => void };
   const page = window as unknown as { turnstile?: Turnstile; skyvoxTrack?: (n: string, p?: object) => void };
@@ -98,7 +100,10 @@ const { service: preselect = "" } = Astro.props as { service?: string };
     let current = 0;
 
     const fieldOf = (step: HTMLElement) => step.dataset.step as LeadField;
-    const answer = (name: string) => String(new FormData(form).get(name) ?? "").trim();
+    const answer = (name: string) => {
+      const data = new FormData(form);
+      return name === "service" ? joinServices(data.getAll(name).map(String)) : String(data.get(name) ?? "").trim();
+    };
 
     const showStatus = (text: string, kind: "error" | "" = "") => {
       status.textContent = text;
@@ -239,13 +244,14 @@ const { service: preselect = "" } = Astro.props as { service?: string };
     });
     form.addEventListener("focusin", loadCheck, { once: true });
     form.addEventListener("input", (event) => setError((event.target as HTMLInputElement).name, ""));
-    // Tapping a choice answers and moves on. Arrow keys only move the selection; Enter confirms it.
-    form.querySelectorAll<HTMLElement>(".choice").forEach((choice) =>
-      choice.addEventListener("click", (event) => {
-        if (event.target instanceof HTMLInputElement) return;
-        event.preventDefault();
-        choice.querySelector("input")!.checked = true;
-        next();
+    // "Not sure yet" and a named service don't go together, so the latest pick wins.
+    form.querySelectorAll<HTMLInputElement>(".choice input").forEach((box, _, all) =>
+      box.addEventListener("change", () => {
+        if (!box.checked) return;
+        const unsure = box.value === "Not sure yet";
+        all.forEach((other) => {
+          if (other !== box && (unsure || other.value === "Not sure yet")) other.checked = false;
+        });
       }),
     );
 
@@ -364,11 +370,13 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   input:focus { outline: 3px solid #a93a7540; border-color: #a93a75; }
   input[aria-invalid="true"] { border-color: #c93550; }
 
+  .hint { margin: 0; color: #5f4a6e; font-size: 16px; }
   .choices { display: flex; flex-wrap: wrap; gap: 10px; }
   .choice { position: relative; cursor: pointer; }
   .choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; pointer-events: none; }
   .choice span { display: block; padding: 13px 18px; border: 2px solid #e8cdb9; border-radius: 14px; background: #fff5ec; font-size: 17px; font-weight: 600; transition: border-color .15s, background .15s; }
   .choice:hover span { border-color: #a93a75; }
+  .choice input:checked + span::before { content: "✓ "; color: #a93a75; }
   .choice input:checked + span { border-color: #a93a75; background: #fde2ec; }
   .choice input:focus-visible + span { outline: 3px solid #a93a7566; outline-offset: 2px; }
 
@@ -393,6 +401,7 @@ const { service: preselect = "" } = Astro.props as { service?: string };
   .form-done p { max-width: 400px; margin: 0 auto; color: #5f4a6e; font-size: 17px; line-height: 1.5; }
   .form-done h3 span { display: inline-block; animation: word .5s calc(.25s + var(--i) * .09s) cubic-bezier(.2, 1.5, .4, 1) backwards; }
   .form-done p { color: #a93a75; font-size: 20px; font-weight: 600; animation: word .6s .85s ease-out backwards; }
+  .form-done p + p { margin-top: 10px; color: #5f4a6e; font-size: 18px; animation-delay: 1.1s; }
   .party { position: relative; display: inline-block; font-size: 84px; line-height: 1; animation: party .8s cubic-bezier(.2, 1.5, .4, 1), sway 1.1s .8s ease-in-out 3; }
   .party::before, .party::after { content: ""; position: absolute; inset: 0; border: 3px solid #ff9a66; border-radius: 50%; opacity: 0; animation: ring 1.1s .1s ease-out; }
   .party::after { border-color: #a93a75; animation-delay: .35s; }

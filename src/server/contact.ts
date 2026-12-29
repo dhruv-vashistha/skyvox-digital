@@ -1,6 +1,6 @@
 import type { Env } from "./env";
 import { sendLeadToSheet } from "./lead-webhook";
-import { LEAD_FIELDS, leadFieldError } from "../lib/lead-fields";
+import { joinServices, LEAD_FIELDS, leadFieldError } from "../lib/lead-fields";
 
 const SOURCE = "website-contact-form";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -20,6 +20,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 function field(form: FormData, key: string): string {
+  if (key === "service") return joinServices(form.getAll(key).filter((v) => typeof v === "string"));
   const value = form.get(key);
   return typeof value === "string" ? value.trim() : "";
 }
