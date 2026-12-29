@@ -15,6 +15,13 @@ export type LinesField = Base & { kind: "lines"; default: string[] };
 export type PhotoField = Base & { kind: "photo" };
 export type ToggleField = Base & { kind: "toggle" };
 export type ChoiceField = Base & { kind: "choice"; options: string[] };
+/** The order of a page's movable blocks, top to bottom. `blocks` is the original order. */
+export type OrderField = Base & {
+  kind: "order";
+  blocks: string[];
+  /** Name and hint for blocks that are edited on another page, so have no section here. */
+  elsewhere: Record<string, { title: string; hint: string }>;
+};
 export type ItemField = TextField | PhotoField | ToggleField | ChoiceField;
 export type ListField<F extends Record<string, ItemField> = Record<string, ItemField>> = Base & {
   kind: "list";
@@ -25,9 +32,9 @@ export type ListField<F extends Record<string, ItemField> = Record<string, ItemF
   required: keyof F & string;
   default: ValuesOf<F>[];
 };
-export type Field = ItemField | LinesField | ListField<any>;
+export type Field = ItemField | LinesField | OrderField | ListField<any>;
 
-export type ValueOf<F> = F extends { kind: "lines" }
+export type ValueOf<F> = F extends { kind: "lines" | "order" }
   ? string[]
   : F extends { kind: "toggle" }
     ? boolean
@@ -70,6 +77,21 @@ export const section = <const F extends Record<string, Field>>(
   options: { hint?: string; needs?: keyof F & string } = {},
 ): Section<F> => ({ title, fields, ...options });
 
+/** Goes in a page's sections as `order`. Admin shows it as arrows on the sections, not as a form. */
+export const order = (blocks: string[], elsewhere: OrderField["elsewhere"] = {}) =>
+  section("Order of the sections", { blocks: { kind: "order", label: "Order", blocks, elsewhere } as OrderField });
+
+/** The stored order, without blocks that no longer exist and with new ones in their original place. */
+function arrange(original: string[], stored: unknown): string[] {
+  const result = [...new Set(Array.isArray(stored) ? stored : [])].filter((key) => original.includes(key));
+  original.forEach((key, i) => {
+    if (result.includes(key)) return;
+    const before = original.slice(0, i).findLast((k) => result.includes(k));
+    result.splice(before ? result.indexOf(before) + 1 : 0, 0, key);
+  });
+  return result;
+}
+
 type Stored = Record<string, unknown>;
 const isObject = (value: unknown): value is Stored => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
@@ -85,6 +107,8 @@ function resolveField(field: Field, value: unknown): unknown {
       return value === true;
     case "lines":
       return Array.isArray(value) && value.length ? value : field.default;
+    case "order":
+      return arrange(field.blocks, value);
     case "list":
       return Array.isArray(value) && value.length
         ? value.filter(isObject).map((item) => resolveFields(field.fields, item))
@@ -132,6 +156,8 @@ function cleanField(field: Field, value: unknown): unknown {
         .map((line) => line.trim().slice(0, 300))
         .filter(Boolean)
         .slice(0, MAX_ITEMS);
+    case "order":
+      return arrange(field.blocks, value);
     case "list": {
       const items = (Array.isArray(value) ? value : []).filter(isObject);
       if (items.length > MAX_ITEMS) throw new ContentError(`"${field.label}" can hold up to ${MAX_ITEMS} entries.`);

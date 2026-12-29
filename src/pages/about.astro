@@ -26,55 +26,62 @@ const { hero, story, values, team } = about;
       crumbs={[{ href: "/about/", label: "About" }]}
     />
 
-    {story.text && !story.hidden && (
-      <section class="container story">
-          <div class:list={["story-real", { "with-photo": story.photo }]}>
-            <div>{paragraphs(story.text).map((p) => <p>{p}</p>)}</div>
-            {story.photo && <Photo id={story.photo} class="story-photo" sizes="(max-width: 900px) 100vw, 480px" />}
-          </div>
-      </section>
-    )}
+    {/* In the order chosen in admin */}
+    {about.order.blocks.map((block) => (
+      <>
+        {block === "story" && story.text && !story.hidden && (
+          <section class="container story">
+              <div class:list={["story-real", { "with-photo": story.photo }]}>
+                <div>{paragraphs(story.text).map((p) => <p>{p}</p>)}</div>
+                {story.photo && <Photo id={story.photo} class="story-photo" sizes="(max-width: 900px) 100vw, 480px" />}
+              </div>
+          </section>
+        )}
 
-    {!values.hidden && (
-      <section class="section container">
-        <div class="section-heading">
-          <div>
-            <h2>{values.heading}</h2>
-          </div>
-        </div>
-        <div class="card-grid">
-          {values.items.map((v) => (
-            <article class="plain-card"><h3>{v.title}</h3><p>{v.description}</p></article>
-          ))}
-        </div>
-      </section>
-    )}
-
-    {!team.hidden && (
-      <section class="muted-band" id="team">
-        <div class="section container">
-          <div class="section-heading">
-            <div>
-              <h2>{team.heading}<br /><span class="muted-heading">{team.heading2}</span></h2>
+        {block === "values" && !values.hidden && (
+          <section class="section container">
+            <div class="section-heading">
+              <div>
+                <h2>{values.heading}</h2>
+              </div>
             </div>
-            <p class="section-side-text">{team.text}</p>
-          </div>
-            <div class="team-grid">
-              {members.map((m, i) => (
-                <article>
-                  <Portrait photo={m.photo} night={i % 2 === 1} />
-                  <h3>{m.name}</h3>
-                  {m.role && <span class="role">{m.role}</span>}
-                  {m.bio && <p>{m.bio}</p>}
-                  {m.linkedin && <a class="text-link member-link" href={m.linkedin} target="_blank" rel="noopener">LinkedIn <span>↗</span></a>}
-                </article>
+            <div class="card-grid">
+              {values.items.map((v) => (
+                <article class="plain-card"><h3>{v.title}</h3><p>{v.description}</p></article>
               ))}
             </div>
-        </div>
-      </section>
-    )}
+          </section>
+        )}
 
-    <Testimonials heading="What clients" heading2="say about us." />
+        {block === "team" && !team.hidden && (
+          <section class="muted-band" id="team">
+            <div class="section container">
+              <div class="section-heading">
+                <div>
+                  <h2>{team.heading}<br /><span class="muted-heading">{team.heading2}</span></h2>
+                </div>
+                <p class="section-side-text">{team.text}</p>
+              </div>
+                <div class="team-grid">
+                  {members.map((m, i) => (
+                    <article>
+                      <Portrait photo={m.photo} night={i % 2 === 1} />
+                      <h3>{m.name}</h3>
+                      {m.role && <span class="role">{m.role}</span>}
+                      {m.bio && <p>{m.bio}</p>}
+                      {m.linkedin && <a class="text-link member-link" href={m.linkedin} target="_blank" rel="noopener">LinkedIn <span>↗</span></a>}
+                    </article>
+                  ))}
+                </div>
+            </div>
+          </section>
+        )}
+
+        {block === "testimonials" && (
+          <Testimonials heading="What clients" heading2="say about us." />
+        )}
+      </>
+    ))}
 
     <ContactCTA heading="Want to work" accent="with us?" source="About page" />
   </main>
