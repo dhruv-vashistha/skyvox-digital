@@ -1,9 +1,10 @@
 ---
+import { hasCases } from "../content";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   { href: "/", label: "Home" },
   { href: "/services/", label: "Services" },
-  { href: "/work/", label: "Our work" },
+  ...(hasCases ? [{ href: "/work/", label: "Our work" }] : []),
   { href: "/about/", label: "About" },
   { href: "/client", label: "Client login" },
 ];

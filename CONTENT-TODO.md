@@ -1,8 +1,8 @@
 # Content still needed
 
-These show on the site with an orange **PLACEHOLDER** label until they're filled in. The label
-goes away by itself. In **Admin → Website pages**, pages that need something say "to fill".
-A section can also be hidden until its content is ready.
+These sections stay off the site until they're filled in, and appear by themselves once they are.
+In **Admin → Website pages**, pages with an empty section say "to fill". Use only real people,
+clients, quotes and results. The exception is the team: Home and About show two empty photo cards until people are added.
 
 | What | Where to edit in Admin → Website pages |
 | --- | --- |
@@ -12,10 +12,11 @@ A section can also be hidden until its content is ready.
 | Case studies (client, challenge, what you did, results) | Our work → Case studies |
 | Price and timeline for each service | Each service → Price and timeline |
 
-No label, but still worth doing:
+Already on the site, but still worth doing:
 
 | What | Where |
 | --- | --- |
+| Package name, prices and what is included | Home → Package |
 | Social profile links | On every page → Contact details |
 | Review the service page texts, which are a first draft | Each service |
 | Analytics account (Cloudflare Web Analytics token, GA4 id or Plausible domain) | `src/config/site.ts` → `analytics` |

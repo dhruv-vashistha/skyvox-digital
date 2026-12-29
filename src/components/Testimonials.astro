@@ -1,34 +1,27 @@
 ---
-import Placeholder from "./Placeholder.astro";
 import { everywhere } from "../content";
-import { sampleTestimonials } from "../data/proof";
 
-type Props = { kicker: string; heading: string; heading2: string; text?: string };
-const { kicker, heading, heading2, text } = Astro.props;
+type Props = { heading: string; heading2: string; text?: string };
+const { heading, heading2, text } = Astro.props;
 const { items, hidden } = everywhere.testimonials;
-const quotes = items.length ? items : sampleTestimonials;
-const Wrapper = items.length ? Fragment : Placeholder;
 ---
 
-{!hidden && (
+{items.length > 0 && !hidden && (
   <section class="section container" id="testimonials">
     <div class="section-heading">
       <div>
-        <span class="section-kicker">{kicker}</span>
         <h2>{heading}<br /><span class="muted-heading">{heading2}</span></h2>
       </div>
       {text && <p class="section-side-text">{text}</p>}
     </div>
-    <Wrapper {...(items.length ? {} : { note: "Client testimonials" })}>
       <div class="card-grid">
-        {quotes.map((t) => (
+        {items.map((t) => (
           <figure class="plain-card quote-card">
             <blockquote>{t.quote}</blockquote>
             {(t.name || t.role) && <figcaption><cite>{t.name}<span>{t.role}</span></cite></figcaption>}
           </figure>
         ))}
       </div>
-    </Wrapper>
   </section>
 )}
 

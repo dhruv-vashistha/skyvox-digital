@@ -17,9 +17,9 @@ const results = [
     ? <Photo id={study.photo} class="case-visual" />
     : visual && <div class="case-visual" aria-hidden="true">✳</div>}
   <span class="case-meta">
-    {study.client && <>{study.client.toUpperCase()} · </>}
-    {service ? <a href={`/services/${service.slug}/`}>{service.title.toUpperCase()}</a> : study.service?.toUpperCase()}
-    {study.category && <> · {study.category.toUpperCase()}</>}
+    {study.client && <>{study.client} · </>}
+    {service ? <a href={`/services/${service.slug}/`}>{service.title}</a> : study.service}
+    {study.category && <> · {study.category}</>}
   </span>
   <h3>{study.title}</h3>
   {study.summary && <p>{study.summary}</p>}

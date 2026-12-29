@@ -30,6 +30,7 @@ function field(form: FormData, key: string): string {
 export function parseLead(form: FormData): { lead: Lead } | { errors: Record<string, string> } {
   const name = field(form, "name");
   const email = field(form, "email");
+  const phone = field(form, "phone");
   const company = field(form, "company");
   const service = field(form, "service");
   const budget = field(form, "budget");
@@ -41,6 +42,9 @@ export function parseLead(form: FormData): { lead: Lead } | { errors: Record<str
 
   if (!email) errors.email = "Please add your email so we can reply.";
   else if (email.length > LIMITS.email || !EMAIL_RE.test(email)) errors.email = "That email doesn't look right.";
+
+  // Spaces, dashes, brackets and a leading + are fine.
+  if (phone && !/^\+?\d{8,15}$/.test(phone.replace(/[\s().-]/g, ""))) errors.phone = "Please check that number.";
 
   if (company.length > LIMITS.company) errors.company = "That company name is too long.";
   if (service && !(SERVICES as readonly string[]).includes(service)) errors.service = "Please pick a service from the list.";
@@ -57,7 +61,8 @@ export function parseLead(form: FormData): { lead: Lead } | { errors: Record<str
       company: company || null,
       service: service || null,
       budget: budget || null,
-      message,
+      // Kept in the message so the inbox, the sheet and the alert email all show it.
+      message: phone ? `WhatsApp: ${phone}\n\n${message}` : message,
     },
   };
 }

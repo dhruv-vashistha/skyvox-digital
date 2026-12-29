@@ -5,7 +5,7 @@ import { STRETCH_SCRIPT } from "./password";
 import type { ClientUser } from "./portal-session";
 
 const CSS = `
-  :root { --ink: #17172b; --muted: #6b6b85; --line: #e7e6f3; --bg: #fafaff; --brand: #7057ef; --soft: #efecff;
+  :root { --ink: #2a1246; --muted: #5f4a6e; --line: #ecd9cb; --bg: #fff5ec; --brand: #96306a; --soft: #ffe6d3;
     font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; }
@@ -13,7 +13,7 @@ const CSS = `
   a { color: var(--brand); }
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .brand { font: 700 20px "Space Grotesk", sans-serif; letter-spacing: -1px; color: var(--ink); text-decoration: none; }
-  .brand span { font-weight: 400; color: #77758a; }
+  .brand span { font-weight: 400; color: var(--muted); }
   header { background: #fff; border-bottom: 1px solid var(--line); }
   .bar { max-width: 1080px; margin: auto; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
   .bar form { margin-left: auto; }
@@ -64,7 +64,7 @@ const CSS = `
   .sheet { overflow: auto; max-height: 75vh; border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 20px; }
   .sheet table { border-collapse: separate; border-spacing: 0; font-size: 13px; }
   .sheet th, .sheet td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); min-width: 110px; max-width: 280px; overflow-wrap: anywhere; }
-  .sheet th { position: sticky; top: 0; z-index: 1; background: #f5f4fb; white-space: nowrap; }
+  .sheet th { position: sticky; top: 0; z-index: 1; background: #fff0e3; white-space: nowrap; }
   .sheet .wide { min-width: 230px; }
   .sheet .narrow { min-width: 70px; }
   .sheet select { width: auto; padding: 6px 8px; }
