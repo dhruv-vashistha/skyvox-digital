@@ -1,12 +1,9 @@
 import type { Env } from "./env";
 import { sendLeadToSheet } from "./lead-webhook";
-import { BUDGETS, SERVICES } from "../lib/lead-options";
+import { LEAD_FIELDS, leadFieldError } from "../lib/lead-fields";
 
 const SOURCE = "website-contact-form";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-
-const LIMITS = { name: 120, email: 254, company: 160, message: 5000 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Lead = {
   name: string;
@@ -36,22 +33,10 @@ export function parseLead(form: FormData): { lead: Lead } | { errors: Record<str
   const budget = field(form, "budget");
   const message = field(form, "message");
   const errors: Record<string, string> = {};
-
-  if (!name) errors.name = "Please tell us your name.";
-  else if (name.length > LIMITS.name) errors.name = "That name is too long.";
-
-  if (!email) errors.email = "Please add your email so we can reply.";
-  else if (email.length > LIMITS.email || !EMAIL_RE.test(email)) errors.email = "That email doesn't look right.";
-
-  // Spaces, dashes, brackets and a leading + are fine.
-  if (phone && !/^\+?\d{8,15}$/.test(phone.replace(/[\s().-]/g, ""))) errors.phone = "Please check that number.";
-
-  if (company.length > LIMITS.company) errors.company = "That company name is too long.";
-  if (service && !(SERVICES as readonly string[]).includes(service)) errors.service = "Please pick a service from the list.";
-  if (budget && !(BUDGETS as readonly string[]).includes(budget)) errors.budget = "Please pick a budget from the list.";
-
-  if (message.length < 10) errors.message = "Please tell us a little more (at least 10 characters).";
-  else if (message.length > LIMITS.message) errors.message = "Please keep your message under 5,000 characters.";
+  for (const key of LEAD_FIELDS) {
+    const error = leadFieldError(key, field(form, key));
+    if (error) errors[key] = error;
+  }
 
   if (Object.keys(errors).length) return { errors };
   return {

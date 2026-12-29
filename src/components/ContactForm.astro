@@ -1,4 +1,8 @@
 ---
+/**
+ * The enquiry form, asked one question at a time. It sits in the contact section, and any link to
+ * #contact opens the same form as a pop-up. Without JavaScript every question shows at once.
+ */
 import { SERVICES, BUDGETS } from "../lib/lead-options";
 
 // Turnstile site keys are public. Production uses the "skyvox-digital contact form" widget
@@ -8,151 +12,376 @@ const PRODUCTION_SITE_KEY = "0x4AAAAAAG6BtnobDSAAy8PN";
 const TEST_SITE_KEY = "1x00000000000000000000AA";
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TEST_SITE_KEY : PRODUCTION_SITE_KEY);
 
-// Optional: preselect a service (e.g. on that service's own page).
+// Optional: the service is already known (e.g. on that service's own page), so it isn't asked.
 const { service: preselect = "" } = Astro.props as { service?: string };
 ---
 
-<form class="contact-form" action="/api/contact" method="post" novalidate data-contact-form>
-  <div class="form-row">
-    <label>
-      <span>Name *</span>
-      <input name="name" type="text" autocomplete="name" required maxlength="120" />
-      <small class="field-error" data-error-for="name"></small>
-    </label>
-    <label>
-      <span>Email *</span>
-      <input name="email" type="email" autocomplete="email" required maxlength="254" />
-      <small class="field-error" data-error-for="email"></small>
-    </label>
-  </div>
+<div class="form-slot">
+  <dialog class="form-dialog" open aria-label="Send an enquiry" data-form-dialog>
+    <form class="contact-form" action="/api/contact" method="post" novalidate data-contact-form>
+      <div class="form-top">
+        <button class="form-back" type="button" data-form-back hidden>← Back</button>
+        <span class="form-count" data-form-count></span>
+        <button class="form-close" type="button" aria-label="Close" data-form-close>×</button>
+        <div class="form-bar" aria-hidden="true"><i data-form-bar></i></div>
+      </div>
 
-  <div class="form-row">
-    <label>
-      <span>WhatsApp number</span>
-      <input name="phone" type="tel" autocomplete="tel" maxlength="25" />
-      <small class="field-error" data-error-for="phone"></small>
-    </label>
-    <label>
-      <span>Business name</span>
-      <input name="company" type="text" autocomplete="organization" maxlength="160" />
-      <small class="field-error" data-error-for="company"></small>
-    </label>
-  </div>
+      {preselect ? (
+        <input type="hidden" name="service" value={preselect} />
+      ) : (
+        <fieldset class="step current" data-step="service" data-optional>
+          <legend>What do you need help with?</legend>
+          <div class="choices">
+            {SERVICES.map((s) => <label class="choice"><input type="radio" name="service" value={s} /><span>{s}</span></label>)}
+          </div>
+          <small class="field-error" role="alert" data-error-for="service"></small>
+        </fieldset>
+      )}
 
-  <div class="form-row">
-    <label>
-      <span>What do you need?</span>
-      <select name="service">
-        <option value="">Choose a service</option>
-        {SERVICES.map((s) => <option value={s} selected={s === preselect}>{s}</option>)}
-      </select>
-      <small class="field-error" data-error-for="service"></small>
-    </label>
-    <label>
-      <span>Budget</span>
-      <select name="budget">
-        <option value="">Choose a range</option>
-        {BUDGETS.map((b) => <option value={b}>{b}</option>)}
-      </select>
-      <small class="field-error" data-error-for="budget"></small>
-    </label>
-  </div>
+      <div class:list={["step", { current: preselect }]} data-step="name">
+        <label for="lead-name">What's your name?</label>
+        <input id="lead-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="Your name" required maxlength="120" />
+        <small class="field-error" role="alert" data-error-for="name"></small>
+      </div>
 
-  <label>
-    <span>Your city, and what you want more of *</span>
-    <textarea name="message" rows="4" required minlength="10" maxlength="5000"></textarea>
-    <small class="field-error" data-error-for="message"></small>
-  </label>
+      <div class="step" data-step="email">
+        <label for="lead-email"><span data-hello></span>What's your email?</label>
+        <input id="lead-email" name="email" type="email" autocomplete="email" enterkeyhint="next" placeholder="you@business.com" required maxlength="254" />
+        <small class="field-error" role="alert" data-error-for="email"></small>
+      </div>
 
-  <!-- Honeypot: hidden from people, tempting to bots. -->
-  <label class="hp" aria-hidden="true">
-    Website <input name="website" type="text" tabindex="-1" autocomplete="off" />
-  </label>
+      <div class="step" data-step="phone" data-optional>
+        <label for="lead-phone">And your WhatsApp number?</label>
+        <input id="lead-phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="+91" maxlength="25" />
+        <small class="field-error" role="alert" data-error-for="phone"></small>
+      </div>
 
-  <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light" data-size="flexible"></div>
+      <div class="step" data-step="company" data-optional>
+        <label for="lead-company">What's your business called?</label>
+        <input id="lead-company" name="company" type="text" autocomplete="organization" enterkeyhint="next" placeholder="Business name" maxlength="160" />
+        <small class="field-error" role="alert" data-error-for="company"></small>
+      </div>
 
-  <button class="form-submit" type="submit">Send enquiry <span>↗</span></button>
-  <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-</form>
+      <fieldset class="step" data-step="budget" data-optional>
+        <legend>What budget do you have in mind?</legend>
+        <div class="choices">
+          {BUDGETS.map((b) => <label class="choice"><input type="radio" name="budget" value={b} /><span>{b}</span></label>)}
+        </div>
+        <small class="field-error" role="alert" data-error-for="budget"></small>
+      </fieldset>
 
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <div class="step" data-step="message">
+        <label for="lead-message">Last one: which city are you in, and what do you want more of?</label>
+        <textarea id="lead-message" name="message" rows="3" placeholder="Delhi, more bookings for my clinic" required minlength="10" maxlength="5000"></textarea>
+        <small class="field-error" role="alert" data-error-for="message"></small>
+        <div class="human-check" data-turnstile={siteKey}></div>
+      </div>
+
+      <!-- Honeypot: hidden from people, tempting to bots. -->
+      <label class="hp" aria-hidden="true">
+        Website <input name="website" type="text" tabindex="-1" autocomplete="off" />
+      </label>
+
+      <div class="form-actions">
+        <button class="form-submit" type="submit"><b data-form-next>Send enquiry</b> <span aria-hidden="true">→</span></button>
+        <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+      </div>
+
+      <div class="form-done" tabindex="-1" data-form-done hidden>
+        <span class="tick" aria-hidden="true">✓</span>
+        <h3>Thanks<span data-thanks></span>!</h3>
+        <p>We've got your message and will reply within one working day.</p>
+      </div>
+    </form>
+  </dialog>
+</div>
 
 <script>
+  import { leadFieldError, type LeadField } from "../lib/lead-fields";
+
+  type Turnstile = { render: (el: HTMLElement, options: object) => string; reset: (id?: string) => void };
+  const page = window as unknown as { turnstile?: Turnstile; skyvoxTrack?: (n: string, p?: object) => void };
+
   const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
-  if (form) {
-    const status = form.querySelector<HTMLElement>("[data-form-status]")!;
-    const button = form.querySelector<HTMLButtonElement>(".form-submit")!;
+  const dialog = document.querySelector<HTMLDialogElement>("[data-form-dialog]");
+  if (form && dialog) {
+    const find = <T extends HTMLElement>(selector: string) => form.querySelector<T>(selector)!;
+    const status = find("[data-form-status]");
+    const button = find<HTMLButtonElement>(".form-submit");
+    const back = find<HTMLButtonElement>("[data-form-back]");
+    const done = find("[data-form-done]");
+    const check = find("[data-turnstile]");
+    const slot = dialog.parentElement!;
+    const steps = [...form.querySelectorAll<HTMLElement>("[data-step]")];
+    let current = 0;
 
-    const clearErrors = () => {
-      form.querySelectorAll<HTMLElement>("[data-error-for]").forEach((el) => (el.textContent = ""));
-      form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-    };
+    const fieldOf = (step: HTMLElement) => step.dataset.step as LeadField;
+    const answer = (name: string) => String(new FormData(form).get(name) ?? "").trim();
+    const firstName = () => answer("name").split(/\s+/)[0].slice(0, 30);
 
-    const showStatus = (text: string, kind: "error" | "success" | "") => {
+    const showStatus = (text: string, kind: "error" | "" = "") => {
       status.textContent = text;
       status.dataset.kind = kind;
     };
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      clearErrors();
-      showStatus("Sending…", "");
+    const setError = (name: string, message: string) => {
+      const place = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (place) place.textContent = message;
+      form.querySelectorAll(`[name="${name}"]`).forEach((el) => {
+        if (message) el.setAttribute("aria-invalid", "true");
+        else el.removeAttribute("aria-invalid");
+      });
+    };
+
+    const updateButton = () => {
+      const step = steps[current];
+      const last = current === steps.length - 1;
+      find("[data-form-next]").textContent = last ? "Send enquiry" : "optional" in step.dataset && !answer(fieldOf(step)) ? "Skip" : "Next";
+    };
+
+    const focusStep = () => {
+      const step = steps[current];
+      const field = step.querySelector<HTMLElement>("input:checked") ?? step.querySelector<HTMLElement>("input, textarea");
+      field?.focus({ preventScroll: !dialog.matches(":modal") });
+    };
+
+    const show = (index: number, focus = true) => {
+      current = index;
+      steps.forEach((step, i) => step.classList.toggle("current", i === index));
+      back.hidden = index === 0;
+      find("[data-form-count]").textContent = `${index + 1} of ${steps.length}`;
+      find("[data-form-bar]").style.transform = `scaleX(${(index + 1) / steps.length})`;
+      find("[data-hello]").textContent = firstName() ? `Nice to meet you, ${firstName()}. ` : "";
+      showStatus("");
+      updateButton();
+      if (index === steps.length - 1) renderCheck();
+      if (focus) focusStep();
+    };
+
+    // ---------- "Are you human" check: fetched only once someone starts the form ----------
+    let token = "";
+    let widget: string | undefined;
+    let sendWhenChecked = false;
+    let loading = false;
+
+    const checkFailed = () => {
+      loading = false;
+      if (!sendWhenChecked) return;
+      sendWhenChecked = false;
+      button.disabled = false;
+      showStatus("The security check didn't load. Please try again, or message us on WhatsApp or email.", "error");
+    };
+
+    const loadCheck = () => {
+      if (loading || page.turnstile) return;
+      loading = true;
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.onload = () => {
+        if (current === steps.length - 1) renderCheck();
+      };
+      script.onerror = checkFailed;
+      document.head.append(script);
+    };
+
+    const renderCheck = () => {
+      if (!page.turnstile) return loadCheck();
+      if (widget !== undefined) return;
+      widget = page.turnstile.render(check, {
+        sitekey: check.dataset.turnstile,
+        theme: "light",
+        size: "flexible",
+        callback: (value: string) => {
+          token = value;
+          if (sendWhenChecked) void send();
+        },
+        "expired-callback": () => (token = ""),
+        "error-callback": checkFailed,
+      });
+    };
+
+    // ---------- Moving through the questions ----------
+    const next = () => {
+      const name = fieldOf(steps[current]);
+      const error = leadFieldError(name, answer(name));
+      setError(name, error);
+      if (error) return focusStep();
+      if (current < steps.length - 1) return show(current + 1);
+      // The check usually finishes while the last answer is typed. If not, send as soon as it does.
       button.disabled = true;
+      if (token) return void send();
+      sendWhenChecked = true;
+      showStatus("Checking you're human…");
+      renderCheck();
+    };
 
+    const send = async () => {
+      sendWhenChecked = false;
+      showStatus("Sending…");
       try {
-        const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
-        const data = (await res.json().catch(() => ({}))) as {
-          ok?: boolean;
-          error?: string;
-          fields?: Record<string, string>;
-        };
-
+        const body = new FormData(form);
+        body.set("cf-turnstile-response", token);
+        const res = await fetch(form.action, { method: "POST", body });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> };
         if (res.ok && data.ok) {
-          const service = (form.elements.namedItem("service") as HTMLSelectElement | null)?.value ?? "";
+          page.skyvoxTrack?.("lead_submitted", { service: answer("service"), page: location.pathname });
+          find("[data-thanks]").textContent = firstName() ? `, ${firstName()}` : "";
           form.reset();
-          (window as unknown as { skyvoxTrack?: (n: string, p?: object) => void }).skyvoxTrack?.("lead_submitted", { service, page: location.pathname });
-          showStatus("Thanks! We've got your message and will reply within one working day.", "success");
-        } else {
-          for (const [name, message] of Object.entries(data.fields ?? {})) {
-            const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
-            if (slot) slot.textContent = message;
-            form.querySelector(`[name="${name}"]`)?.setAttribute("aria-invalid", "true");
-          }
-          showStatus(data.error ?? "Something went wrong. Please try again or email us.", "error");
+          form.classList.add("sent");
+          done.hidden = false;
+          done.focus({ preventScroll: true });
+          return;
         }
+        const fields = data.fields ?? {};
+        const wrong = steps.findIndex((step) => fields[fieldOf(step)]);
+        if (wrong >= 0) show(wrong);
+        for (const [name, message] of Object.entries(fields)) setError(name, message);
+        showStatus(wrong >= 0 ? "" : (data.error ?? "Something went wrong. Please try again or email us."), "error");
       } catch {
         showStatus("We couldn't reach the server. Please check your connection and try again.", "error");
       } finally {
         button.disabled = false;
         // Turnstile tokens are single use; get a fresh one for any retry.
-        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+        token = "";
+        if (widget !== undefined) page.turnstile?.reset(widget);
       }
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!button.disabled) next();
     });
+    back.addEventListener("click", () => {
+      sendWhenChecked = false;
+      button.disabled = false;
+      show(current - 1);
+    });
+    form.addEventListener("focusin", loadCheck, { once: true });
+    form.addEventListener("input", (event) => {
+      setError((event.target as HTMLInputElement).name, "");
+      updateButton();
+    });
+    // Tapping a choice answers and moves on. Arrow keys only move the selection; Enter confirms it.
+    form.querySelectorAll<HTMLElement>(".choice").forEach((choice) =>
+      choice.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLInputElement) return;
+        event.preventDefault();
+        choice.querySelector("input")!.checked = true;
+        next();
+      }),
+    );
+    find<HTMLTextAreaElement>("textarea").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) form.requestSubmit();
+    });
+
+    // ---------- Pop-up ----------
+    const startAgain = () => {
+      form.classList.remove("sent");
+      done.hidden = true;
+      show(0, false);
+    };
+
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href="#contact"]') : null;
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (form.classList.contains("sent")) startAgain();
+      // Hold the form's place on the page so nothing jumps while it is in the pop-up.
+      slot.style.minHeight = `${slot.offsetHeight}px`;
+      dialog.removeAttribute("open");
+      dialog.showModal();
+      loadCheck();
+      focusStep();
+    });
+    find("[data-form-close]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog && dialog.matches(":modal")) dialog.close();
+    });
+    // Back to its place on the page, with the answers kept.
+    dialog.addEventListener("close", () => {
+      dialog.setAttribute("open", "");
+      slot.style.minHeight = "";
+    });
+
+    form.classList.add("stepped");
+    show(0, false);
   }
 </script>
 
 <style>
-  .contact-form { position: relative; z-index: 2; display: grid; gap: 14px; padding: 28px; border-radius: 16px; background: white; color: #2a1246; box-shadow: 0 30px 60px #1b144444; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  label { display: grid; gap: 6px; align-content: start; }
-  label > span { color: #5f4a6e; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
-  input, select, textarea { width: 100%; padding: 11px 13px; border: 1px solid #e8cdb9; border-radius: 10px; background: #fff5ec; color: #2a1246; font: inherit; font-size: 14px; }
-  textarea { resize: vertical; min-height: 96px; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid #a93a7555; border-color: #a93a75; }
-  [aria-invalid="true"] { border-color: #d6455d; }
-  .field-error { min-height: 0; color: #d6455d; font-size: 13px; }
+  .form-slot { position: relative; z-index: 2; min-width: 0; }
+  .form-dialog { position: static; width: auto; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 20px; background: white; color: #2a1246; box-shadow: 0 30px 60px #1b144444; }
+  .form-dialog:modal { position: fixed; inset: 0; width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; overflow: auto; animation: pop .25s ease-out; }
+  .form-dialog::backdrop { background: #1b1444cc; }
+  :global(html:has(.form-dialog:modal)) { overflow: hidden; }
+
+  .contact-form { position: relative; display: grid; gap: 22px; padding: 28px; }
+  .stepped { min-height: 370px; grid-template-rows: auto 1fr auto; }
+  .form-dialog:modal .contact-form { padding: 32px; }
+
+  .form-top { display: none; }
+  .stepped .form-top { display: flex; align-items: center; gap: 14px; min-height: 40px; flex-wrap: wrap; }
+  .form-back, .form-close { min-height: 40px; padding: 0; border: 0; background: none; color: #5f4a6e; font-size: 15px; font-weight: 600; }
+  .form-back:hover, .form-close:hover { color: #a93a75; }
+  .form-count { color: #5f4a6e; font-size: 15px; font-weight: 500; }
+  .form-close { display: none; width: 40px; margin: 0 -10px 0 auto; font-size: 28px; line-height: 1; }
+  .form-dialog:modal .form-close { display: block; }
+  .form-bar { flex: 0 0 100%; height: 6px; overflow: hidden; border-radius: 6px; background: #ffe2cc; }
+  .form-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a93a75, #ff9a66); transform: scaleX(0); transform-origin: left; transition: transform .3s ease-out; }
+
+  .step { display: grid; gap: 14px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .step > label, .step > legend { padding: 0; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.5px; }
+  .step > legend { margin-bottom: 14px; }
+  /* Hides the later questions before the script runs, so the form never flashes in full. */
+  @media (scripting: enabled) {
+    .step:not(.current) { display: none; }
+  }
+  .stepped .step.current { animation: step-in .25s ease-out; }
+
+  input, textarea { width: 100%; padding: 15px 16px; border: 2px solid #e8cdb9; border-radius: 14px; background: #fff5ec; color: #2a1246; font: inherit; font-size: 18px; }
+  input::placeholder, textarea::placeholder { color: #846f90; }
+  textarea { resize: vertical; min-height: 100px; }
+  input:focus, textarea:focus { outline: 3px solid #a93a7540; border-color: #a93a75; }
+  input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #c93550; }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice { position: relative; cursor: pointer; }
+  .choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; pointer-events: none; }
+  .choice span { display: block; padding: 13px 18px; border: 2px solid #e8cdb9; border-radius: 14px; background: #fff5ec; font-size: 17px; font-weight: 600; transition: border-color .15s, background .15s; }
+  .choice:hover span { border-color: #a93a75; }
+  .choice input:checked + span { border-color: #a93a75; background: #fde2ec; }
+  .choice input:focus-visible + span { outline: 3px solid #a93a7566; outline-offset: 2px; }
+
+  .human-check { min-height: 65px; }
+  .field-error { color: #c93550; font-size: 15px; }
   .field-error:empty { display: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .form-submit { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 0; border-radius: 999px; background: #2a1246; color: white; font-size: 14px; font-weight: 700; }
+
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .form-submit { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border: 0; border-radius: 14px; background: #2a1246; color: white; font-size: 17px; font-weight: 700; }
+  .form-submit:hover { background: #4b2170; }
+  .form-submit:focus-visible, .form-back:focus-visible, .form-close:focus-visible { outline: 3px solid #a93a75; outline-offset: 3px; }
   .form-submit span { color: #ffc06e; }
-  .form-submit:disabled { opacity: 0.6; cursor: progress; }
-  .form-status { margin: 0; font-size: 13px; color: #5f4a6e; }
+  .form-submit:disabled { opacity: .6; cursor: progress; }
+  .form-status { flex: 1 1 200px; margin: 0; color: #5f4a6e; font-size: 15px; }
   .form-status:empty { display: none; }
-  .form-status[data-kind="error"] { color: #d6455d; }
-  .form-status[data-kind="success"] { color: #2f7a3c; font-weight: 600; }
+  .form-status[data-kind="error"] { color: #c93550; }
+
+  .sent .step, .sent .form-actions, .sent .form-back, .sent .form-count, .sent .form-bar { display: none !important; }
+  .form-done { align-self: center; padding-bottom: 30px; text-align: center; outline: none; }
+  .form-done h3 { margin: 18px 0 8px; font-size: 30px; letter-spacing: -.5px; }
+  .form-done p { max-width: 320px; margin: 0 auto; color: #5f4a6e; font-size: 17px; line-height: 1.5; }
+  .tick { display: inline-grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #2f7a3c; color: white; font-size: 34px; animation: pop .35s ease-out; }
+
+  @keyframes step-in { from { opacity: 0; transform: translateX(24px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.94); } }
 
   @media (max-width: 640px) {
-    .contact-form { padding: 20px; }
-    .form-row { grid-template-columns: 1fr; }
+    .contact-form { padding: 22px 20px; }
+    /* Near the top, so the phone's keyboard doesn't cover the question. */
+    .form-dialog:modal { margin-top: 16px; }
+    .form-dialog:modal .contact-form { padding: 20px; }
+    .stepped { min-height: 340px; gap: 18px; }
+    .step > label, .step > legend { font-size: 23px; }
   }
 </style>
