@@ -1,10 +1,11 @@
 // Every page and subpage of the site, with the text and photos that can be edited in
 // Admin > Website. The values here are the originals, shown until something is edited.
 // To make more of a page editable, add a field here and use it in the page.
+// A page's `order` lists the blocks admin can move, by section key, in their original order.
 
 import { site } from "../config/site";
 import { services, type Service } from "../data/services";
-import { choice, lines, list, longText, photo, section, text, toggle, type Section } from "./fields";
+import { choice, lines, list, longText, order, photo, section, text, toggle, type Section } from "./fields";
 
 const hide = toggle("Hide this section");
 const wide = "A wide photo works best.";
@@ -81,7 +82,7 @@ const home = {
       hidePrices: toggle("Hide the prices", "Shows \"Ask us for a price\" instead."),
       hidden: hide,
     },
-    { hint: "The main offer, right below the top of the page." },
+    { hint: "The main offer." },
   ),
   work: section(
     "Results",
@@ -186,6 +187,7 @@ const home = {
     accent: text("Heading, coloured line", "free consultation."),
     text: longText("Text", "Tell us what you need, your business name, location and WhatsApp number. We'll message you to set it up."),
   }),
+  order: order(["package", "industries", "work", "process", "promises", "about", "testimonials", "services", "faqs", "contact"]),
   seo: seo(site.title, site.description),
 };
 
@@ -228,6 +230,10 @@ const servicePage = (s: Service) => ({
   faqs: section("Questions", {
     items: list("Questions", "question", "question", { question: text("Question"), answer: longText("Answer", "", { max: 1000 }) }, s.faqs),
     hidden: hide,
+  }),
+  order: order(["included", "pricing", "cases", "faqs", "others"], {
+    cases: { title: "Case studies", hint: "Appears once a case study on the Our work page uses this service." },
+    others: { title: "Other services", hint: "Links to the other service pages." },
   }),
   seo: section(
     "Google and link previews",
@@ -310,6 +316,9 @@ const about = {
     },
     { needs: "members", hint: "Home and About show two empty photo cards until you add people here." },
   ),
+  order: order(["story", "values", "team", "testimonials"], {
+    testimonials: { title: "Client testimonials", hint: "Appears once you add a quote. Edit the quotes under “On every page”." },
+  }),
   seo: seo(
     "About | SkyVoxDigital",
     "Meet SkyVoxDigital, a creative digital agency bringing design, development, marketing and automation together for growing businesses.",

@@ -106,6 +106,14 @@ const ADMIN_CSS = `
   details.part > summary { display: flex; align-items: center; gap: 8px; padding: 14px 18px; font-weight: 600; cursor: pointer; }
   details.part > summary::before { content: "▸"; color: var(--muted); }
   details.part[open] > summary::before { content: "▾"; }
+  .part-row { position: relative; margin-bottom: 12px; }
+  .part-row details.part { margin: 0; }
+  .part-row:has(.move) details.part > summary, .part.fixed { padding-right: 104px; }
+  .part.fixed { display: grid; gap: 2px; padding-block: 12px; padding-left: 18px; border: 1px dashed var(--line); border-radius: 12px; }
+  .move { position: absolute; top: 10px; right: 12px; display: flex; gap: 6px; }
+  .move .btn { min-width: 36px; min-height: 32px; }
+  .order-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .order-bar .pill { text-transform: none; }
   .part-body { padding: 0 18px 18px; }
   .part .field.short { min-height: 0; }
   .check { display: flex; align-items: center; gap: 8px; font-weight: 500; }

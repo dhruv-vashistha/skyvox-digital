@@ -188,6 +188,9 @@ const WEBSITE_SCRIPT = String.raw`
   let nextId = 0;
 
   const sectionIds = (p) => Object.keys(p.sections).map((key) => p.id + "." + key);
+  const orderId = (p) => p.id + ".order";
+  // The page's movable blocks as shown on the site, or null when it has nothing to move.
+  const blocks = (p) => p.sections.order ? values(orderId(p)).blocks : null;
   const allIds = () => PAGES.flatMap(sectionIds);
   const values = (id) => work[id] ?? sections[id].values;
   const definition = (id) => { const [p, s] = id.split("."); return PAGES.find((x) => x.id === p).sections[s]; };
@@ -322,8 +325,51 @@ const WEBSITE_SCRIPT = String.raw`
     }));
   }
 
-  function renderEditor(open = new Set()) {
-    const parts = sectionIds(page).map((id, i) => {
+  // Everything on the page from top to bottom, then what isn't a visible part of it.
+  function rows() {
+    const own = Object.keys(page.sections).filter((key) => key !== "order");
+    const movable = blocks(page) ?? [];
+    const top = own.filter((key) => key === "hero");
+    return [...top, ...movable, ...own.filter((key) => !top.includes(key) && !movable.includes(key))];
+  }
+
+  function arrows(key, title) {
+    const movable = blocks(page) ?? [];
+    const at = movable.indexOf(key);
+    if (at < 0) return null;
+    const move = (step) => {
+      const next = [...movable];
+      [next[at], next[at + step]] = [next[at + step], next[at]];
+      changed(orderId(page)).blocks = next;
+      render();
+      // The buttons were drawn again: keep the keyboard on the one just used, or its pair at the ends.
+      const pair = [...document.querySelectorAll('[data-move="' + key + '"]')];
+      (step < 0 ? pair : pair.reverse()).find((b) => !b.disabled)?.focus();
+    };
+    const button = (step, sign, words) => {
+      const b = el("button", { class: "btn light small", type: "button", "data-move": key, "aria-label": words + " " + title, title: words, onclick: () => move(step) }, sign);
+      b.disabled = !(at + step in movable);
+      return b;
+    };
+    return el("div", { class: "move" }, button(-1, "↑", "Move up"), button(1, "↓", "Move down"));
+  }
+
+  function orderBar() {
+    if (!blocks(page)) return null;
+    const id = orderId(page);
+    const reset = el("button", { class: "btn light small", type: "button", onclick: () => { delete work[id]; save([id], () => ({})); } }, "Go back to the original order");
+    return el("div", { class: "order-bar" }, el("span", { class: "hint" }, "Listed as on the page. Use the arrows to move a section."),
+      ...sectionPills(id), sections[id].edited || work[id] ? reset : null);
+  }
+
+  // open: the sections to show opened. Left out when a page is first shown, which opens the top one.
+  function renderEditor(open) {
+    const parts = rows().map((key, i) => {
+      const id = page.id + "." + key;
+      const elsewhere = page.sections.order?.fields.blocks.elsewhere[key];
+      if (elsewhere) {
+        return el("div", { class: "part-row" }, el("div", { class: "part fixed" }, el("strong", {}, elsewhere.title), el("span", { class: "hint" }, elsewhere.hint)), arrows(key, elsewhere.title));
+      }
       const { title, hint, fields } = definition(id);
       const pills = el("span", {}, ...sectionPills(id));
       const touched = () => { pills.replaceChildren(...sectionPills(id)); renderPages(); renderState(); };
@@ -337,12 +383,13 @@ const WEBSITE_SCRIPT = String.raw`
         el("div", { class: "part-body" }, hint ? el("p", { class: "hint", style: "margin: 0" }, hint) : null,
           ...Object.entries(fields).map(([key, field]) => fieldNode(field, () => values(id)[key], (value) => { changed(id)[key] = value; touched(); })),
           sections[id].edited ? el("div", { class: "actions" }, reset) : null));
-      part.open = open.size ? open.has(id) : i === 0;
-      return part;
+      part.open = open ? open.has(id) : i === 0;
+      return el("div", { class: "part-row" }, part, arrows(key, title));
     });
     $("editor").replaceChildren(
       el("div", { class: "page-head" }, el("h2", {}, page.title),
         page.path ? el("a", { href: page.path, target: "_blank", rel: "noopener" }, "View live page ↗") : el("span", { class: "hint" }, "Shared by all pages")),
+      orderBar() ?? "",
       ...parts,
       el("div", { class: "save-bar" },
         el("button", { class: "btn", id: "save", type: "button", onclick: () => save(Object.keys(work)) }, "Save"),

@@ -47,168 +47,172 @@ const schema = faqs.hidden ? [] : [{
       {hero.photo ? <div class="container hero-photo-wrap"><Photo id={hero.photo} class="page-photo" sizes="(max-width: 1208px) 100vw, 1160px" eager /></div> : <Street />}
     </section>
 
-    <!-- PACKAGE -->
-    {!pack.hidden && (
-      <section class="section container" id="package">
-        <div class="section-heading">
-          <div>
-            <h2>{pack.name}</h2>
-            <p class="package-text">{pack.text}</p>
-          </div>
-        </div>
-        <div class="package-parts">
-          <div class="setup">
-            <h3>{pack.setupTitle}</h3>
-            {!pack.hidePrices && <p class="price">{pack.setupPrice} <span>once</span></p>}
-            <ul>{pack.setup.map((item) => <li>{item}</li>)}</ul>
-          </div>
-          <div class="monthly">
-            <h3>{pack.monthlyTitle}</h3>
-            {!pack.hidePrices && <p class="price">{pack.monthlyPrice} <span>a month</span></p>}
-            <ul>{pack.monthly.map((item) => <li>{item}</li>)}</ul>
-          </div>
-        </div>
-        <p class="package-note">{pack.hidePrices && "Ask us for a price. "}{pack.note}</p>
-      </section>
-    )}
+    {/* In the order chosen in admin */}
+    {home.order.blocks.map((block) => (
+      <>
+        {block === "package" && !pack.hidden && (
+          <section class="section container" id="package">
+            <div class="section-heading">
+              <div>
+                <h2>{pack.name}</h2>
+                <p class="package-text">{pack.text}</p>
+              </div>
+            </div>
+            <div class="package-parts">
+              <div class="setup">
+                <h3>{pack.setupTitle}</h3>
+                {!pack.hidePrices && <p class="price">{pack.setupPrice} <span>once</span></p>}
+                <ul>{pack.setup.map((item) => <li>{item}</li>)}</ul>
+              </div>
+              <div class="monthly">
+                <h3>{pack.monthlyTitle}</h3>
+                {!pack.hidePrices && <p class="price">{pack.monthlyPrice} <span>a month</span></p>}
+                <ul>{pack.monthly.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            </div>
+            <p class="package-note">{pack.hidePrices && "Ask us for a price. "}{pack.note}</p>
+          </section>
+        )}
 
-    <!-- WHO WE HELP -->
-    {!industries.hidden && (
-      <section class="muted-band" id="who-we-help"><div class="section container">
-        <div class="section-heading">
-          <div>
-            <h2>{industries.heading}<br /><span class="muted-heading">{industries.heading2}</span></h2>
-          </div>
-          <p class="section-side-text">{industries.text}</p>
-        </div>
-        <TradeCards />
-      </div></section>
-    )}
+        {block === "industries" && !industries.hidden && (
+          <section class="muted-band" id="who-we-help"><div class="section container">
+            <div class="section-heading">
+              <div>
+                <h2>{industries.heading}<br /><span class="muted-heading">{industries.heading2}</span></h2>
+              </div>
+              <p class="section-side-text">{industries.text}</p>
+            </div>
+            <TradeCards />
+          </div></section>
+        )}
 
-    <!-- RESULTS: only real case studies -->
-    {homeCases.length > 0 && !home.work.hidden && (
-      <section class="section container" id="work">
-        <div class="section-heading">
-          <div>
-            <h2>{home.work.heading}<br /><span class="muted-heading">{home.work.heading2}</span></h2>
-          </div>
-          <p class="section-side-text">{home.work.text}</p>
-        </div>
-        <div class="card-grid">{homeCases.map((study) => <CaseCard study={study} />)}</div>
-        <p class="work-foot"><a class="text-link" href="/work/">See all case studies <span>↗</span></a></p>
-      </section>
-    )}
+        {/* Only real case studies */}
+        {block === "work" && homeCases.length > 0 && !home.work.hidden && (
+          <section class="section container" id="work">
+            <div class="section-heading">
+              <div>
+                <h2>{home.work.heading}<br /><span class="muted-heading">{home.work.heading2}</span></h2>
+              </div>
+              <p class="section-side-text">{home.work.text}</p>
+            </div>
+            <div class="card-grid">{homeCases.map((study) => <CaseCard study={study} />)}</div>
+            <p class="work-foot"><a class="text-link" href="/work/">See all case studies <span>↗</span></a></p>
+          </section>
+        )}
 
-    <!-- PROCESS -->
-    {!process.hidden && (
-      <section class="section container" id="how-it-works">
-        <div class="section-heading">
-          <div>
-            <h2>{process.heading}<br /><span class="muted-heading">{process.heading2}</span></h2>
-          </div>
-          <p class="section-side-text">{process.text}</p>
-        </div>
+        {block === "process" && !process.hidden && (
+          <section class="section container" id="how-it-works">
+            <div class="section-heading">
+              <div>
+                <h2>{process.heading}<br /><span class="muted-heading">{process.heading2}</span></h2>
+              </div>
+              <p class="section-side-text">{process.text}</p>
+            </div>
 
-        <div class="process-grid">
-          {process.steps.map((step) => (
-            <article class="process-card">
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- PROMISES -->
-    {!promises.hidden && (
-      <section class="promise-band" id="promises"><div class="section container">
-        <div class="section-heading">
-          <div>
-            <h2>{promises.heading}<br /><span class="muted-heading">{promises.heading2}</span></h2>
-          </div>
-        </div>
-        <div class="promises">
-          <div class="yes"><h3>{promises.yesTitle}</h3><ul>{promises.yes.map((item) => <li>{item}</li>)}</ul></div>
-          <div class="no"><h3>{promises.noTitle}</h3><ul>{promises.no.map((item) => <li>{item}</li>)}</ul></div>
-        </div>
-      </div></section>
-    )}
-
-    <!-- ABOUT -->
-    {!about.hidden && (
-      <section id="about">
-        <div class="section container about-section">
-          {about.photo ? <Photo id={about.photo} class="about-photo" sizes="(max-width: 650px) 100vw, 560px" /> : (
-            <div class="partners">
-              {team.slice(0, 2).map((m, i) => (
-                <figure><Portrait photo={m.photo} night={i % 2 === 1} /><figcaption><strong>{m.name}</strong>{m.role}</figcaption></figure>
+            <div class="process-grid">
+              {process.steps.map((step) => (
+                <article class="process-card">
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </article>
               ))}
             </div>
-          )}
-          <div class="about-copy">
-            <h2>{about.heading}<br /><span class="muted-heading">{about.highlight}</span></h2>
-            <p>{about.text}</p>
-            <p>{about.text2}</p>
-            <a href="/about/" class="button button-dark">Get to know us <span>↗</span></a>
-          </div>
-        </div>
-      </section>
-    )}
+          </section>
+        )}
 
-    <Testimonials
-      heading={home.testimonials.heading}
-      heading2={home.testimonials.heading2}
-      text={home.testimonials.text}
-    />
-
-    <!-- SERVICES -->
-    <section class="muted-band" id="services"><div class="section container">
-      <div class="section-heading">
-        <div>
-          <h2>{home.services.heading}<br /><span class="muted-heading">{home.services.heading2}</span></h2>
-        </div>
-        <p class="section-side-text">{home.services.text}</p>
-      </div>
-
-      <div class="service-grid">
-        {services.map((service) => (
-          <article class={`service-card ${service.color}`}>
-            <div class="service-top">
-              <span class="service-number">{service.number}</span>
-              <span class="service-icon">{service.icon}</span>
+        {block === "promises" && !promises.hidden && (
+          <section class="promise-band" id="promises"><div class="section container">
+            <div class="section-heading">
+              <div>
+                <h2>{promises.heading}<br /><span class="muted-heading">{promises.heading2}</span></h2>
+              </div>
             </div>
-            <h3><a href={`/services/${service.slug}/`} class="card-link">{service.title}</a></h3>
-            <p>{service.page.card.description}</p>
-            <div class="service-tags">
-              {service.page.card.tags.map((tag) => <span>{tag}</span>)}
+            <div class="promises">
+              <div class="yes"><h3>{promises.yesTitle}</h3><ul>{promises.yes.map((item) => <li>{item}</li>)}</ul></div>
+              <div class="no"><h3>{promises.noTitle}</h3><ul>{promises.no.map((item) => <li>{item}</li>)}</ul></div>
             </div>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </article>
-        ))}
-      </div>
-    </div></section>
+          </div></section>
+        )}
 
-    <!-- QUESTIONS -->
-    {!faqs.hidden && (
-      <section class="section container faq-section" id="questions">
-        <div class="section-heading">
-          <div>
-            <h2>Good to know.</h2>
-          </div>
-        </div>
-        <div class="faqs">
-          {faqs.items.map((f) => (
-            <details>
-              <summary>{f.question}</summary>
-              <p>{f.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-    )}
+        {block === "about" && !about.hidden && (
+          <section id="about">
+            <div class="section container about-section">
+              {about.photo ? <Photo id={about.photo} class="about-photo" sizes="(max-width: 650px) 100vw, 560px" /> : (
+                <div class="partners">
+                  {team.slice(0, 2).map((m, i) => (
+                    <figure><Portrait photo={m.photo} night={i % 2 === 1} /><figcaption><strong>{m.name}</strong>{m.role}</figcaption></figure>
+                  ))}
+                </div>
+              )}
+              <div class="about-copy">
+                <h2>{about.heading}<br /><span class="muted-heading">{about.highlight}</span></h2>
+                <p>{about.text}</p>
+                <p>{about.text2}</p>
+                <a href="/about/" class="button button-dark">Get to know us <span>↗</span></a>
+              </div>
+            </div>
+          </section>
+        )}
 
-    <ContactCTA heading={contact.heading} accent={contact.accent} text={contact.text} source="Home contact section" />
+        {block === "testimonials" && (
+          <Testimonials
+            heading={home.testimonials.heading}
+            heading2={home.testimonials.heading2}
+            text={home.testimonials.text}
+          />
+        )}
+
+        {block === "services" && (
+          <section class="muted-band" id="services"><div class="section container">
+            <div class="section-heading">
+              <div>
+                <h2>{home.services.heading}<br /><span class="muted-heading">{home.services.heading2}</span></h2>
+              </div>
+              <p class="section-side-text">{home.services.text}</p>
+            </div>
+
+            <div class="service-grid">
+              {services.map((service) => (
+                <article class={`service-card ${service.color}`}>
+                  <div class="service-top">
+                    <span class="service-number">{service.number}</span>
+                    <span class="service-icon">{service.icon}</span>
+                  </div>
+                  <h3><a href={`/services/${service.slug}/`} class="card-link">{service.title}</a></h3>
+                  <p>{service.page.card.description}</p>
+                  <div class="service-tags">
+                    {service.page.card.tags.map((tag) => <span>{tag}</span>)}
+                  </div>
+                  <span class="service-arrow" aria-hidden="true">↗</span>
+                </article>
+              ))}
+            </div>
+          </div></section>
+        )}
+
+        {block === "faqs" && !faqs.hidden && (
+          <section class="section container faq-section" id="questions">
+            <div class="section-heading">
+              <div>
+                <h2>Good to know.</h2>
+              </div>
+            </div>
+            <div class="faqs">
+              {faqs.items.map((f) => (
+                <details>
+                  <summary>{f.question}</summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {block === "contact" && (
+          <ContactCTA heading={contact.heading} accent={contact.accent} text={contact.text} source="Home contact section" />
+        )}
+      </>
+    ))}
   </main>
 
   <Footer />

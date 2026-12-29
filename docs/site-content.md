@@ -20,6 +20,13 @@ stays up. Pushing code to `main` rebuilds with the last published content, never
 Everything `/api/site-content` returns is already on the public site. Drafts are not included,
 and neither are photos that aren't used in published content.
 
+## Order of sections
+
+On Home, About and the service pages, arrows move sections up and down. The top of the page stays
+first, and the contact box stays last except on Home, where it can move too. The order is stored
+like any other section, as `<page>.order`. A new block needs its key in that page's `order` in the
+schema and a matching `block === "key"` part in the page file.
+
 ## Adding a field or section
 
 Everything editable is defined in `src/content/schema.ts`; the admin form is made from it.
