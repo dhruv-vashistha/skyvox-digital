@@ -54,7 +54,7 @@ const home = {
     text: longText("Text", "Websites, videos and Google presence for studios, clinics, property firms and high-end home services."),
     button: text("Button", "Get a free check"),
     whatsappButton: text("WhatsApp button", "WhatsApp us"),
-    photo: photo("Photo", "Replaces the avenue picture. A wide photo works best."),
+    photo: photo("Photo", "Replaces the street picture. A wide photo works best."),
   }),
   package: section(
     "Package",
@@ -121,7 +121,7 @@ const home = {
     items: list("Businesses", "business type", "title", {
       title: text("Name"),
       description: longText("Text", "", { max: 300 }),
-      picture: choice("Picture", ["None", "Interior studio", "Property", "Dental and skin", "Salon and spa", "Home cleaning", "Architect"]),
+      picture: choice("Picture", ["None", "Interior studio", "Property", "Dental and skin", "Salon and spa", "Home cleaning", "Architect", "Kitchen", "Furniture", "Gardens"]),
       details: longText("What you'd make for them", "", { hint: "One per line. Shown when someone opens the card. Leave empty for a card that doesn't open.", max: 600 }),
     }, [
       { title: "Interior designers", description: "Show finished homes room by room, and take project enquiries with the budget and location.", picture: "Interior studio", details: "A portfolio page for each finished home\nBefore-and-after videos for Instagram\nAn enquiry form that asks for the budget, the location and the size of the home\nA Google profile that shows your best rooms" },
