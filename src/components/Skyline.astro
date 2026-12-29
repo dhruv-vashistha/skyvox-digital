@@ -1,0 +1,19 @@
+---
+// Dusk rooftops with lit windows, along the bottom of every page heading.
+const houses = Array.from({ length: 34 }, (_, i) => ({ x: i * 72, h: 44 + ((i * 67) % 74), i }));
+---
+
+<svg class="skyline" viewBox="0 0 2448 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {houses.map(({ x, h, i }) => (
+    <g>
+      <rect x={x} y={130 - h} width="73" height={h} fill={i % 2 ? "#2a1246" : "#331657"} />
+      {i % 3 === 0 && <path d={`M${x - 4} ${130 - h}h81v-6h-81z`} fill="#4b2170" />}
+      {[12, 32, 52].map((wx, k) => <rect x={x + wx} y={142 - h} width="10" height="14" fill="#ffc98a" opacity={(i + k) % 3 ? 0.9 : 0.12} />)}
+    </g>
+  ))}
+</svg>
+
+<style>
+  .skyline { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: 118px; }
+  @media (max-width: 650px) { .skyline { height: 96px; } }
+</style>

@@ -5,7 +5,11 @@ const { photo, night = false } = Astro.props;
 ---
 
 {photo ? <Photo id={photo} class="portrait" sizes="(max-width: 650px) 45vw, 280px" /> : (
-  <div class:list={["portrait", { night }]}>
+  <div class:list={["portrait", { night }]} role="img" aria-label="Photo coming soon">
+    <svg viewBox="0 0 240 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="120" cy="118" r="46" fill="#fff" opacity=".85" />
+      <path d="M6 280v-4a114 96 0 0 1 228 0v4z" fill="#fff" opacity=".85" />
+    </svg>
     <span>Photo coming soon</span>
   </div>
 )}

@@ -1,16 +1,11 @@
 ---
 import Photo from "./Photo.astro";
-import Picture from "./Picture.astro";
-type Props = {
-  title: string; accent?: string; text?: string; photo?: string;
-  /** Name of the picture behind the heading, from src/lib/pictures.ts. */
-  background?: string; crumbs?: { href: string; label: string }[];
-};
-const { title, accent, text, photo, background = "Property", crumbs = [] } = Astro.props;
+import Skyline from "./Skyline.astro";
+type Props = { title: string; accent?: string; text?: string; photo?: string; crumbs?: { href: string; label: string }[] };
+const { title, accent, text, photo, crumbs = [] } = Astro.props;
 ---
 
 <section class="page-hero">
-  <Picture name={background} class="page-hero-back" eager decorative />
   <div class="container">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -23,4 +18,5 @@ const { title, accent, text, photo, background = "Property", crumbs = [] } = Ast
     <slot />
     {photo && <Photo id={photo} class="page-photo" sizes="(max-width: 1208px) 100vw, 1160px" eager />}
   </div>
+  <Skyline />
 </section>

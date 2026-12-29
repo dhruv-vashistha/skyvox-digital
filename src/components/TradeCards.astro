@@ -1,10 +1,11 @@
 ---
 // "Made for businesses" cards. A card with details opens a window showing what we would make.
-import Picture from "./Picture.astro";
+import { scenes } from "../lib/shops";
 import { home } from "../content";
 
 const items = home.industries.items.map((item) => ({
   ...item,
+  scene: scenes[item.picture] ?? "",
   points: item.details.split("\n").map((line) => line.trim()).filter(Boolean),
 }));
 const { button } = home.hero;
@@ -13,7 +14,7 @@ const { button } = home.hero;
 <div class="card-grid">
   {items.map((item, i) => (
     <article class={`plain-card trade ${item.points.length ? "opens" : ""}`}>
-      <Picture name={item.picture} class="trade-photo" sizes="(max-width: 760px) 100vw, 380px" />
+      {item.scene && <svg class="scene" viewBox="0 0 184 124" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={item.scene} />}
       <div class="trade-copy">
         <h3>{item.title}</h3>
         <p>{item.description}</p>
@@ -28,7 +29,7 @@ const { button } = home.hero;
 {items.map((item, i) => item.points.length > 0 && (
   <dialog class="trade-window" id={`trade-${i}`} aria-labelledby={`trade-${i}-title`}>
     <div class="trade-body">
-      <Picture name={item.picture} class="trade-photo" sizes="(max-width: 760px) 100vw, 580px" decorative />
+      {item.scene && <svg class="scene" viewBox="0 0 184 124" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={item.scene} />}
       <div class="trade-details">
         <h3 id={`trade-${i}-title`}>{item.title}</h3>
         <p>What we'd make for you:</p>
@@ -42,8 +43,8 @@ const { button } = home.hero;
 
 <style>
   .trade { position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-  .trade :global(.trade-photo), .trade-body :global(.trade-photo) { display: block; width: 100%; object-fit: cover; }
-  .trade > :global(.trade-photo) { height: auto; aspect-ratio: 16 / 10; }
+  .scene { display: block; width: 100%; }
+  .trade > .scene { height: auto; aspect-ratio: 184 / 108; }
   .trade-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px 26px 26px; }
   .trade-open { margin-top: auto; padding: 18px 0 0; border: 0; background: none; color: #a93a75; font: 600 16px "Outfit", sans-serif; cursor: pointer; }
   /* The whole card opens the window, not just the words. */
@@ -52,13 +53,13 @@ const { button } = home.hero;
   .trade-open:focus-visible::after { outline: 3px solid #2a1246; outline-offset: -3px; }
   .opens { transition: transform .25s, box-shadow .25s; }
   .opens:hover { transform: translateY(-6px); box-shadow: 0 22px 50px #4b217026; }
-  .opens > :global(.trade-photo) { transition: transform .5s; }
-  .opens:hover > :global(.trade-photo) { transform: scale(1.05); }
+  .opens > .scene { transition: transform .5s; }
+  .opens:hover > .scene { transform: scale(1.05); }
 
   .trade-window { width: min(1040px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 28px; background: #fff5ec; color: #2a1246; overflow: auto; }
   .trade-window::backdrop { background: #1b1444cc; }
   .trade-body { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; }
-  .trade-body > :global(.trade-photo) { height: 100%; min-height: 390px; }
+  .trade-body > .scene { height: 100%; min-height: 390px; }
   .trade-details { padding: 48px 34px 42px; }
   .trade-details h3 { margin: 0 34px 0 0; font: 700 32px/1.1 "Outfit", sans-serif; letter-spacing: -.8px; }
   .trade-details p { margin: 12px 0 0; color: #5f4a6e; font-size: 17px; }
@@ -67,20 +68,20 @@ const { button } = home.hero;
   .trade-details li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 14px; height: 7px; border: solid #a93a75; border-width: 0 0 3px 3px; transform: rotate(-45deg); }
   .trade-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #2a1246; color: white; font-size: 16px; cursor: pointer; }
   .trade-close:focus-visible { outline: 3px solid #a93a75; outline-offset: 3px; }
-  .trade-window[open] { animation: window-open .35s ease-out; }
+  .trade-window[open] { animation: window-open .35s cubic-bezier(.2, .9, .3, 1.1); }
   .trade-window[open]::backdrop { animation: shade .3s; }
-  @keyframes window-open { from { opacity: 0; transform: translateY(40px) scale(.97); } }
+  @keyframes window-open { from { opacity: 0; transform: translateY(40px) scale(.94); } }
   @keyframes shade { from { opacity: 0; } }
 
   @media (max-width: 760px) {
     .trade-body { grid-template-columns: 1fr; }
-    .trade-body > :global(.trade-photo) { height: 180px; min-height: 0; }
+    .trade-body > .scene { height: 180px; min-height: 0; }
     .trade-details { padding: 26px 24px 28px; }
     .trade-details h3 { margin-right: 0; font-size: 27px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .opens, .opens > :global(.trade-photo) { transition: none; }
-    .opens:hover, .opens:hover > :global(.trade-photo) { transform: none; }
+    .opens, .opens > .scene { transition: none; }
+    .opens:hover, .opens:hover > .scene { transform: none; }
     .trade-window[open], .trade-window[open]::backdrop { animation: none; }
   }
 </style>

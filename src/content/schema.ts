@@ -54,7 +54,7 @@ const home = {
     text: longText("Text", "Websites, videos and Google presence for studios, clinics, property firms and high-end home services."),
     button: text("Button", "Get a free check"),
     whatsappButton: text("WhatsApp button", "WhatsApp us"),
-    photo: photo("Photo", "Replaces the changing photos. A wide photo works best."),
+    photo: photo("Photo", "Replaces the avenue picture. A wide photo works best."),
   }),
   package: section(
     "Package",
