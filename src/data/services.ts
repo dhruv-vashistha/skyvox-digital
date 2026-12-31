@@ -11,7 +11,7 @@ export type Service = {
   title: string;
   description: string;
   tags: string[];
-  color: "blue" | "purple" | "pink" | "orange" | "gold";
+  color: "blue" | "purple" | "pink" | "orange" | "gold" | "green";
   metaDescription: string;
   headline: string;
   intro: string;
@@ -71,17 +71,47 @@ export const services: Service[] = [
     deliverables: [
       { title: "Content strategy", description: "Themes, channels and a calendar built around your goals." },
       { title: "Social media", description: "Content creation and scheduling across the platforms your audience uses." },
-      { title: "Campaigns", description: "Planned launches and paid campaigns with clear targets." },
+      { title: "Campaigns", description: "Planned launches and offers with clear targets." },
       { title: "Reporting", description: "Regular, plain-English reports on what worked and what's next." },
     ],
     faqs: [
       { question: "Which platforms do you cover?", answer: "We focus on the channels where your audience actually spends time, and we'll recommend which ones to prioritise." },
-      { question: "Do you run paid ads?", answer: "Campaign work can include paid social and search ads, planned around a budget you're comfortable with." },
+      { question: "Do you run paid ads?", answer: "Yes. Paid ads are part of our Performance Marketing service, which you can take on its own or together with this one." },
+    ],
+  },
+  {
+    slug: "performance-marketing",
+    number: "03",
+    icon: "₹",
+    title: "Performance Marketing",
+    description: "Paid ads aimed at enquiries and sales, with clear tracking of your spend.",
+    tags: ["Paid ads", "Lead generation", "Ad tracking"],
+    color: "green",
+    metaDescription:
+      "Performance marketing from SkyVoxDigital: paid ads planned around enquiries and sales, with clear tracking of what you spend and what comes back.",
+    headline: "Ads you can measure, not guess.",
+    intro:
+      "Performance marketing means paid ads judged by what they bring in, not by how many people saw them. We plan the ads, track the enquiries that come from them, and move your budget towards what works.",
+    idealFor: [
+      "Businesses that want enquiries sooner than organic growth allows",
+      "Owners who have paid for ads and couldn't tell what they got",
+      "Offers, launches and seasons with a clear goal",
+    ],
+    deliverables: [
+      { title: "Plan and budget", description: "We agree the goal, the audience and a budget you're comfortable with." },
+      { title: "Ads", description: "The words, pictures and videos, and the page people land on." },
+      { title: "Tracking", description: "Enquiries are linked back to the ad that brought them." },
+      { title: "Improvement", description: "We stop what isn't working, build on what is, and report it in plain words." },
+    ],
+    faqs: [
+      { question: "Is the ad budget included?", answer: "No. Ad spend is separate, and you pay the ad platform directly, so you always see what was spent." },
+      { question: "How is this different from digital marketing?", answer: "Digital marketing builds your presence over time with content and social media. Performance marketing uses paid ads to bring in enquiries, and measures each one. They work well together." },
+      { question: "Can you promise a number of enquiries?", answer: "No one can honestly promise that. It depends on your area, your offer and your prices. We show you the numbers as they come in." },
     ],
   },
   {
     slug: "seo-growth",
-    number: "03",
+    number: "04",
     icon: "⌕",
     title: "SEO & Growth",
     description: "Get discovered by the right audience and grow organically.",
@@ -110,36 +140,37 @@ export const services: Service[] = [
   },
   {
     slug: "automation",
-    number: "04",
+    number: "05",
     icon: "⌘",
     title: "Automation",
-    description: "Make everyday business processes smarter and more efficient.",
-    tags: ["Workflow automation", "AI solutions", "Integrations"],
+    description: "Customised voice agents and chatbots for your business, and less routine work for your team.",
+    tags: ["Voice agents", "Chatbots", "Workflow automation", "Integrations"],
     color: "orange",
     metaDescription:
-      "Workflow automation, AI solutions and integrations from SkyVoxDigital to make everyday business processes smarter.",
+      "Customised voice agents, chatbots and workflow automation from SkyVoxDigital, built around how your business works.",
     headline: "Spend less time on the busywork.",
     intro:
-      "Many teams lose hours to copying data, chasing follow-ups and repeating the same tasks. We connect your tools and automate routine work so your people can focus on clients.",
+      "Many teams lose hours to copying data, chasing follow-ups and repeating the same tasks. We build voice agents and chatbots customised to your business, connect your tools and automate routine work, so your people can focus on clients.",
     idealFor: [
+      "Businesses that miss calls or messages when they are busy",
       "Teams juggling enquiries across email, forms and spreadsheets",
-      "Businesses that want to try AI in a practical way",
       "Anyone whose tools don't talk to each other",
     ],
     deliverables: [
-      { title: "Process review", description: "We map how work flows today and spot what can be automated." },
-      { title: "Workflow automation", description: "Automated follow-ups, notifications and data entry." },
-      { title: "AI solutions", description: "Practical AI helpers for drafting, sorting and answering." },
+      { title: "Voice agents", description: "Customised for your business, to answer calls and note what each caller needs." },
+      { title: "Chatbots", description: "Customised for your business, to answer common questions and collect enquiries." },
+      { title: "Workflow automation", description: "We map how work flows today, then automate follow-ups, notifications and data entry." },
       { title: "Integrations", description: "Connections between your website, CRM, email and other tools." },
     ],
     faqs: [
+      { question: "Will the voice agent or chatbot suit my business?", answer: "Yes, each one is set up around your services and the questions your customers ask. We also agree with you when it should pass someone on to a person." },
       { question: "Do we need to change our tools?", answer: "Usually not. We start with the tools you already use and connect them." },
       { question: "Is our data safe?", answer: "We design automations with access kept to what each step needs, and we document what connects to what." },
     ],
   },
   {
     slug: "business-consulting",
-    number: "05",
+    number: "06",
     icon: "◎",
     title: "Business Consulting",
     description: "Clear, practical advice on what to do next to grow your business.",
