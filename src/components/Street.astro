@@ -7,15 +7,15 @@ import { shops } from "../lib/shops";
 const W = 280;
 const far = Array.from({ length: 37 }, (_, i) => ({ x: i * 68, h: 90 + ((i * 67) % 120), i }));
 const enquiries = [
-  { shop: 2, y: 226, w: 226, text: "Living room redesign" },
-  { shop: 3, y: 196, w: 206, text: "Site visit, Sunday" },
-  { shop: 4, y: 226, w: 214, text: "Check-up, 5:30 pm" },
-  { shop: 5, y: 196, w: 214, text: "Bridal make-up trial" },
-  { shop: 6, y: 226, w: 224, text: "Deep clean, Saturday" },
+  { shop: 2, y: 226, w: 226, title: "New enquiry", text: "Living room redesign" },
+  { shop: 3, y: 196, w: 222, title: "Site visit booked", text: "Sunday, 11 am" },
+  { shop: 4, y: 226, w: 248, title: "Appointment booked", text: "Check-up, 5:30 pm" },
+  { shop: 5, y: 196, w: 268, title: "New WhatsApp message", text: "Bridal make-up trial" },
+  { shop: 6, y: 226, w: 224, title: "New booking", text: "Deep clean, Saturday" },
 ];
 ---
 
-<div class="street" role="img" aria-label="Illustration: a street of businesses in the evening, from interiors and real estate to a doctors clinic, beauty and home services, each getting new enquiries">
+<div class="street" role="img" aria-label="Illustration: a street of businesses in the evening, from interiors and real estate to a doctors clinic, beauty and home services, each getting new enquiries, bookings and messages">
   <svg viewBox="0 150 2520 550" aria-hidden="true">
     <circle cx="1570" cy="330" r="92" fill="#ffd79a" />
     {far.map(({ x, h, i }) => (
@@ -79,7 +79,7 @@ const enquiries = [
           <path d={`M16 0h${e.w - 32}a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H52L34 90V70H16A16 16 0 0 1 0 54V16A16 16 0 0 1 16 0z`} fill="#fff" />
           <circle cx="32" cy="35" r="15" fill="#1f9d4d" />
           <path d="M25 35l5 6 10-11" stroke="#fff" stroke-width="3.5" fill="none" />
-          <text x="58" y="31" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#2a1246">New enquiry</text>
+          <text x="58" y="31" font-family="Outfit, sans-serif" font-weight="700" font-size="17" fill="#2a1246">{e.title}</text>
           <text x="58" y="52" font-family="Outfit, sans-serif" font-size="16" fill="#5a4470">{e.text}</text>
         </g>
       </g>
