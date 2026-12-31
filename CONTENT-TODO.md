@@ -6,7 +6,7 @@ clients, quotes and results. The exception is the team: Home and About show two 
 
 | What | Where to edit in Admin → Website pages |
 | --- | --- |
-| Team names, roles, short bios, photos | About → Team |
+| Team names, roles, short bios, photos | Home → Who we are → Founders, or About → Team (with bios) |
 | Agency story (when/why you started, where you're based, who you work with) | About → Your story |
 | 2–3 client testimonials, with permission to use them | On every page → Client testimonials |
 | Case studies (client, challenge, what you did, results) | Our work → Case studies |
