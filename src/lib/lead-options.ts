@@ -4,6 +4,7 @@ export const SERVICES = [
   "Digital Marketing",
   "SEO & Growth",
   "Automation",
+  "Business Consulting",
   "Performance Marketing",
   "Social Media Management",
   "Not sure yet",
