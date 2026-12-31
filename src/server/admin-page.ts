@@ -22,7 +22,7 @@ const ADMIN_CSS = `
   aside { background: var(--card); border-right: 1px solid var(--line); padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; }
   .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 16px; padding: 0 0 20px; }
   .brand span { color: var(--brand); }
-  .brand img { display: block; width: auto; height: 48px; padding: 5px 12px 5px 8px; border-radius: 10px; background: #1b1444; }
+  .brand img { display: block; width: auto; height: 84px; padding: 7px 9px; border-radius: 12px; background: #1b1444; }
   .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 500; }
   .nav-item.active { background: var(--brand-soft); color: var(--brand); }
   .nav-item .soon { font-size: 11px; border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
@@ -228,7 +228,7 @@ export function adminShell(page: {
 </head>
 <body>
 <aside>
-  <div class="brand"><img src="/logo.webp" alt="SkyVox" width="846" height="208" /><span>Admin</span></div>
+  <div class="brand"><img src="/logo.webp" alt="SkyVox" width="300" height="275" /><span>Admin</span></div>
   ${nav}
   <span class="nav-item">Projects <span class="soon">Soon</span></span>
   <div class="who">Signed in as<br />${escapeHtml(page.email)}
@@ -415,7 +415,7 @@ export function loginPage(error = ""): string {
   form { width: 100%; max-width: 380px; background: #fff; border: 1px solid #e7e6f3; border-radius: 14px; padding: 28px; }
   .brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 18px; }
   .brand span { color: #7057ef; }
-  .brand img { display: block; width: auto; height: 48px; padding: 5px 12px 5px 8px; border-radius: 10px; background: #1b1444; }
+  .brand img { display: block; width: auto; height: 84px; padding: 7px 9px; border-radius: 12px; background: #1b1444; }
   h1 { font-size: 20px; margin: 0 0 18px; }
   label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
   input { width: 100%; font: inherit; border: 1px solid #e7e6f3; border-radius: 8px; padding: 10px 12px; }
@@ -426,7 +426,7 @@ export function loginPage(error = ""): string {
 </head>
 <body>
 <form method="post" action="/admin/login">
-  <div class="brand"><img src="/logo.webp" alt="SkyVox" width="846" height="208" /><span>Admin</span></div>
+  <div class="brand"><img src="/logo.webp" alt="SkyVox" width="300" height="275" /><span>Admin</span></div>
   <h1>Sign in</h1>
   ${error ? `<div class="error" role="alert">${escapeHtml(error)}</div>` : ""}
   <label for="email">Email</label>

@@ -13,7 +13,7 @@ const CSS = `
   a { color: var(--brand); }
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .brand { display: inline-block; }
-  .brand img { display: block; width: auto; height: 48px; padding: 5px 12px 5px 8px; border-radius: 10px; background: #1b1444; }
+  .brand img { display: block; width: auto; height: 84px; padding: 7px 9px; border-radius: 12px; background: #1b1444; }
   header { background: #fff; border-bottom: 1px solid var(--line); }
   .bar { max-width: 1080px; margin: auto; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
   .bar form { margin-left: auto; }
@@ -117,7 +117,7 @@ ${script}})();
 </html>`;
 }
 
-const BRAND = `<a class="brand" href="/"><img src="/logo.webp" alt="SkyVox" width="846" height="208" /></a>`;
+const BRAND = `<a class="brand" href="/"><img src="/logo.webp" alt="SkyVox" width="300" height="275" /></a>`;
 
 export function portalLoginPage(): string {
   return page(

@@ -1,12 +1,12 @@
-html { scroll-padding-top: 90px; }
+html { scroll-padding-top: 104px; }
 /* Stops decorative hero shapes from causing sideways scrolling on phones */
 html, body { overflow-x: clip; }
 .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
 .site-header { position: sticky; top: 0; z-index: 20; background: #1b1444; color: white; }
-.nav { height: 78px; display: flex; align-items: center; justify-content: space-between; }
+.nav { height: 92px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; }
-.brand img { display: block; width: auto; height: 54px; }
-.site-footer .brand img { width: 210px; height: auto; }
+.brand img { display: block; width: auto; height: 76px; }
+.site-footer .brand img { width: 170px; height: auto; }
 .nav-links { display: flex; gap: 36px; color: #e9e0f5; font-size: 15px; font-weight: 600; }
 .nav-links a:hover { color: #ffc06e; }
 .text-link:hover { color: #a93a75; }
@@ -82,7 +82,8 @@ h1, h2, h3, p { margin-top: 0; }
 
 @media (max-width: 650px) {
   .container { width: min(100% - 36px, 500px); }
-  .nav { height: 68px; }
+  .nav { height: 80px; }
+  .brand img { height: 66px; }
   .section { padding-block: 78px; }
   .section-heading { display: block; margin-bottom: 32px; }
   .section-heading h2, .about-copy h2 { font-size: 38px; letter-spacing: -1.2px; }
