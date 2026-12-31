@@ -181,7 +181,7 @@ const home = {
       { question: "How many enquiries will I get?", answer: "Nobody can honestly promise a number. It depends on your area, your prices and your reviews. We show you every enquiry that comes in, so you can judge for yourself." },
       { question: "What do I pay for separately?", answer: "Ad spend if you want ads, your domain name, and any paid software. You pay for these directly, and we tell you before anything costs money." },
       { question: "How soon will I show up on Google?", answer: "Fixes to your Google profile and page can help quickly. Local SEO usually builds over several months, which is why it is part of the monthly work." },
-      { question: "Can I take only one service?", answer: "Yes. Websites, marketing, SEO, automation and business consulting are each available on their own. Tell us what you need in the form." },
+      { question: "Can I take only one service?", answer: "Yes. Websites, digital marketing, performance marketing, SEO, automation and business consulting are each available on their own. Tell us what you need in the form." },
       { question: "What do you need from me?", answer: "Your services and prices, photos of your own work, the areas you cover, and access to your Google Business Profile if you have one." },
       { question: "What is the free consultation?", answer: "We look at how customers find and contact you online, then talk you through the first thing we would fix. It's free, and there is no obligation." },
     ]),
@@ -205,7 +205,7 @@ const servicesIndex = {
   }),
   seo: seo(
     "Services | SkyVoxDigital",
-    "Website development, digital marketing, SEO, automation and business consulting from SkyVoxDigital, a creative digital agency.",
+    "Website development, digital and performance marketing, SEO, voice agents, chatbots and business consulting from SkyVoxDigital, a creative digital agency.",
   ),
 };
 

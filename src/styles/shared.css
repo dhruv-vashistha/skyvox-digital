@@ -35,10 +35,7 @@ h1, h2, h3, p { margin-top: 0; }
 .section-heading h2, .about-copy h2 { margin: 0; font: 700 clamp(36px, 4.6vw, 56px)/1.06 "Outfit", sans-serif; letter-spacing: -1.5px; }
 .muted-heading { color: #a93a75; }
 .section-side-text { max-width: 380px; margin: 0 0 5px; color: #5f4a6e; font-size: 17px; line-height: 1.8; }
-/* Five services: three in the first row, two wider ones below. */
-.service-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; }
-.service-grid > * { grid-column: span 2; }
-.service-grid > :nth-child(n + 4) { grid-column: span 3; }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
 .service-card { min-height: 285px; position: relative; padding: 26px 24px; border-radius: 22px; background: white; transition: transform .25s, box-shadow .25s; }
 .service-card:hover { transform: translateY(-7px); box-shadow: 0 20px 45px #4b217018; }
 .service-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 37px; }
@@ -48,6 +45,7 @@ h1, h2, h3, p { margin-top: 0; }
 .purple .service-icon { background: #ede0fa; color: #7a3fb0; }
 .pink .service-icon { background: #fde2ec; color: #a93a75; }
 .orange .service-icon { background: #ffe8cf; color: #a8590e; }
+.green .service-icon { background: #dcf1e0; color: #256b3c; }
 .gold .service-icon { background: #fff0bd; color: #7d5a00; }
 .service-card h3 { margin-bottom: 11px; font: 700 21px "Outfit", sans-serif; letter-spacing: -.3px; }
 .service-card > p { min-height: 62px; margin-bottom: 15px; color: #5f4a6e; font-size: 16px; line-height: 1.7; }
@@ -73,8 +71,6 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 900px) {
   .contact-card { grid-template-columns: 1fr; gap: 28px; }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-grid > :nth-child(n) { grid-column: auto; }
-  .service-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
@@ -93,7 +89,6 @@ h1, h2, h3, p { margin-top: 0; }
   .section-heading h2, .about-copy h2 { font-size: 38px; letter-spacing: -1.2px; }
   .section-side-text { margin-top: 16px; font-size: 17px; }
   .service-grid { grid-template-columns: 1fr; gap: 12px; }
-  .service-grid > :last-child:nth-child(odd) { grid-column: auto; }
   .service-card { min-height: 250px; }
   .service-top { margin-bottom: 25px; }
   .service-card > p { min-height: auto; }
