@@ -12,8 +12,8 @@ const CSS = `
   button, input, select, textarea { font: inherit; color: inherit; }
   a { color: var(--brand); }
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .brand { font: 700 20px "Space Grotesk", sans-serif; letter-spacing: -1px; color: var(--ink); text-decoration: none; }
-  .brand span { font-weight: 400; color: var(--muted); }
+  .brand { display: inline-block; }
+  .brand img { display: block; width: auto; height: 48px; padding: 5px 12px 5px 8px; border-radius: 10px; background: #1b1444; }
   header { background: #fff; border-bottom: 1px solid var(--line); }
   .bar { max-width: 1080px; margin: auto; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
   .bar form { margin-left: auto; }
@@ -99,6 +99,7 @@ function page(title: string, body: string, script: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>${title} | SkyVoxDigital</title>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -116,7 +117,7 @@ ${script}})();
 </html>`;
 }
 
-const BRAND = `<a class="brand" href="/">skyvox<span>digital</span></a>`;
+const BRAND = `<a class="brand" href="/"><img src="/logo.webp" alt="SkyVox" width="846" height="208" /></a>`;
 
 export function portalLoginPage(): string {
   return page(

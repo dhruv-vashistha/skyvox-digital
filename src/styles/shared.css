@@ -4,10 +4,9 @@ html, body { overflow-x: clip; }
 .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
 .site-header { position: sticky; top: 0; z-index: 20; background: #1b1444; color: white; }
 .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 20px "Space Grotesk", sans-serif; letter-spacing: -1px; }
-.brand-mark { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 11px; background: #ffb067; color: #1b1444; font-size: 20px; }
-.brand-mark span { color: #c2356b; }
-.brand-light { font-weight: 400; color: #d9cdea; }
+.brand { display: inline-flex; }
+.brand img { display: block; width: auto; height: 54px; }
+.site-footer .brand img { width: 210px; height: auto; }
 .nav-links { display: flex; gap: 36px; color: #e9e0f5; font-size: 15px; font-weight: 600; }
 .nav-links a:hover { color: #ffc06e; }
 .text-link:hover { color: #a93a75; }
