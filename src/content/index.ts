@@ -71,11 +71,16 @@ export async function photoFile(name: string): Promise<ArrayBuffer> {
 }
 
 /**
- * Two empty partner cards, shown until team members are added in Admin > Website pages > About.
- * The owner asked for these; other empty sections stay off the site.
+ * The people on Home and About. Each page prefers its own list (Home > Who we are, About > Team) and
+ * falls back to the other one. With both empty, two empty partner cards show. The owner asked for
+ * these; other empty sections stay off the site.
  */
 const partner = { name: "Partner", role: "Co-founder, SkyVoxDigital", bio: "", photo: "", linkedin: "" };
-export const team = about.team.members.length ? about.team.members : [partner, partner];
+const founders = home.about.founders.map((f) => ({ ...partner, ...f }));
+const members = about.team.members;
+const firstFilled = (...lists: (typeof members)[]) => lists.find((l) => l.length) ?? [partner, partner];
+export const team = firstFilled(members, founders);
+export const homeTeam = founders.length ? founders : firstFilled(members).slice(0, 2);
 
 /** The Our work page is linked and listed only once it has a real case study. */
 export const hasCases = work.cases.items.length > 0;

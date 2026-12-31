@@ -256,7 +256,7 @@ const WEBSITE_SCRIPT = String.raw`
     const wrap = el("fieldset");
     const update = (items) => { set(items); draw(); };
     const blank = () => Object.fromEntries(Object.entries(field.fields).map(([k, f]) =>
-      [k, f.kind === "toggle" ? false : f.kind === "choice" ? f.options[0] : ""]));
+      [k, f.kind === "toggle" ? false : f.kind === "choice" ? f.options[0] : f.default ?? ""]));
     function draw() {
       // Typing replaces the list without redrawing, so the buttons read it again with get().
       const items = get();

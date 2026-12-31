@@ -9,7 +9,7 @@ import Portrait from "../components/Portrait.astro";
 import Street from "../components/Street.astro";
 import TradeCards from "../components/TradeCards.astro";
 import CaseCard from "../components/CaseCard.astro";
-import { home, services, team, whatsappLink, work } from "../content";
+import { home, homeTeam, services, whatsappLink, work } from "../content";
 
 const { hero, industries, process, promises, about, faqs, contact } = home;
 const pack = home.package;
@@ -137,9 +137,9 @@ const schema = faqs.hidden ? [] : [{
         {block === "about" && !about.hidden && (
           <section id="about">
             <div class="section container about-section">
-              {about.photo ? <Photo id={about.photo} class="about-photo" sizes="(max-width: 650px) 100vw, 560px" /> : (
-                <div class="partners">
-                  {team.slice(0, 2).map((m, i) => (
+              {about.photo && !about.founders.length ? <Photo id={about.photo} class="about-photo" sizes="(max-width: 650px) 100vw, 560px" /> : (
+                <div class:list={["partners", { one: homeTeam.length === 1 }]}>
+                  {homeTeam.map((m, i) => (
                     <figure><Portrait photo={m.photo} night={i % 2 === 1} /><figcaption><strong>{m.name}</strong>{m.role}</figcaption></figure>
                   ))}
                 </div>
@@ -259,6 +259,7 @@ const schema = faqs.hidden ? [] : [{
 
   .about-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
   .partners { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .partners.one { grid-template-columns: minmax(0, 320px); }
   .partners figure { margin: 0; }
   .partners figure:nth-child(2) { margin-top: 44px; }
   .partners figcaption { margin-top: 14px; color: #5f4a6e; font-size: 16px; }

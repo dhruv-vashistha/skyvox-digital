@@ -158,7 +158,12 @@ const home = {
     highlight: text("Heading, coloured words", "run by two partners"),
     text: longText("Text", "We are new, and we would rather show you than promise you. You talk directly to the people doing the work."),
     text2: longText("Text, second paragraph", "That is why everyone starts with a free consultation: you see how we work before you pay for anything."),
-    photo: photo("Photo", "Replaces the partner cards beside the text."),
+    founders: list("Founders", "founder", "name", {
+      name: text("Name"),
+      role: text("Role", "Co-founder"),
+      photo: photo("Photo", "An upright photo works best."),
+    }),
+    photo: photo("One photo instead", "Shown only when no founders are added above. To show two people, add two founders."),
     hidden: hide,
   }),
   testimonials: section(
@@ -314,7 +319,7 @@ const about = {
       }),
       hidden: hide,
     },
-    { needs: "members", hint: "Home and About show two empty photo cards until you add people here." },
+    { needs: "members", hint: "Until you add people here, this shows the founders from Home, Who we are." },
   ),
   order: order(["story", "values", "team", "testimonials"], {
     testimonials: { title: "Client testimonials", hint: "Appears once you add a quote. Edit the quotes under “On every page”." },
