@@ -11,7 +11,7 @@ export type Service = {
   title: string;
   description: string;
   tags: string[];
-  color: "blue" | "purple" | "pink" | "orange";
+  color: "blue" | "purple" | "pink" | "orange" | "gold";
   metaDescription: string;
   headline: string;
   intro: string;
@@ -135,6 +135,35 @@ export const services: Service[] = [
     faqs: [
       { question: "Do we need to change our tools?", answer: "Usually not. We start with the tools you already use and connect them." },
       { question: "Is our data safe?", answer: "We design automations with access kept to what each step needs, and we document what connects to what." },
+    ],
+  },
+  {
+    slug: "business-consulting",
+    number: "05",
+    icon: "◎",
+    title: "Business Consulting",
+    description: "Clear, practical advice on what to do next to grow your business.",
+    tags: ["Business advice", "Growth planning", "Strategy"],
+    color: "gold",
+    metaDescription:
+      "Business advice and consulting from SkyVoxDigital: an honest look at your business and a clear plan for what to do next.",
+    headline: "Clear advice for your next step.",
+    intro:
+      "Running a business means making decisions every day, often with nobody to talk them through with. We look at how your business works today, listen to where you want to take it, and help you decide what to do first.",
+    idealFor: [
+      "Owners who want a second opinion before a big decision",
+      "Businesses that have stopped growing and want to know why",
+      "New businesses deciding where to begin",
+    ],
+    deliverables: [
+      { title: "Business review", description: "We talk through your services, your customers, your prices and how enquiries reach you." },
+      { title: "Priorities", description: "We agree what matters most now, and what can wait." },
+      { title: "Action plan", description: "Clear next steps in plain words, in the order to do them." },
+      { title: "Ongoing advice", description: "Someone to talk to as you put the plan to work and things change." },
+    ],
+    faqs: [
+      { question: "Do I need to take another service too?", answer: "No. Business consulting is available on its own. If the plan includes a website or marketing, you decide who does that work." },
+      { question: "Can you promise results?", answer: "No one can honestly promise that. We give you clear advice and our reasons for it, and the decisions stay yours." },
     ],
   },
 ];
